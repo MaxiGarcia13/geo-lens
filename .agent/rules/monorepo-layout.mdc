@@ -1,0 +1,49 @@
+---
+description: apps/ and packages/ folder roles and import boundaries
+globs: "{apps,packages}/**"
+alwaysApply: false
+---
+
+# Monorepo layout
+
+```text
+geo-lens/
+├── apps/
+│   ├── desktop/     # Tauri 2 + React entry; secure key storage
+│   └── mcp/         # MCP server (stdio)
+├── packages/
+│   ├── shared/      # Types + en/es UI copy keys
+│   ├── analysis/    # crawl + score + llm-probe + runAudit()
+│   ├── db/          # SQLite schema, migrations, queries
+│   ├── ui/          # Presentational screens and chrome
+│   └── report/      # HTML/PDF export
+├── pnpm-workspace.yaml
+├── turbo.json
+└── package.json
+```
+
+| Location | Put here | Not here |
+| -------- | -------- | -------- |
+| `packages/shared` | Shared types, dimension ids, `en`/`es` user-facing strings | Crawl logic, React, DB access |
+| `packages/analysis` | Fetch HTML/robots/schema/`llms.txt`, scoring, LLM probes, `runAudit` | UI components, SQLite, Tauri commands |
+| `packages/db` | Schema, migrations, list/get/save audits | Scoring, LLM calls, secrets |
+| `packages/ui` | Screens and visual report chrome consuming `AuditResult` | Crawl internals, direct DB drivers |
+| `packages/report` | Export builders from `AuditResult` | Live crawling or UI state |
+| `apps/desktop` | Tauri commands, window shell, secure storage bridge | Rubric math duplicated from analysis |
+| `apps/mcp` | MCP tool handlers calling analysis/db | Custom scoring forks |
+
+```text
+// ❌ BAD — UI imports crawler internals
+packages/ui/src/result-screen.tsx → packages/analysis/src/crawl.ts
+
+// ✅ GOOD — UI only takes typed results
+packages/ui/src/result-screen.tsx → packages/shared (AuditResult)
+
+// ❌ BAD — secrets in SQLite
+packages/db → store openaiApiKey
+
+// ✅ GOOD — keys in OS secure storage via desktop settings
+apps/desktop → secure storage; analysis receives keys at call time
+```
+
+Workspace packages depend inward toward `shared`. Do not create circular imports between `ui`, `analysis`, and `db`.

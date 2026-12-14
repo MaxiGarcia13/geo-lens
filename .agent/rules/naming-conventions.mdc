@@ -1,0 +1,29 @@
+---
+description: File and identifier naming conventions
+alwaysApply: true
+---
+
+# Naming conventions
+
+- **Files and folders**: kebab-case (`run-audit.ts`, `gap-card.tsx`, `audit-result.ts`)
+- **React components**: PascalCase exports from kebab-case files (`export function GapCard`)
+- **Functions and local/const variables**: camelCase (`runAudit`, `scoreDimensions`)
+- **Types**: PascalCase (`AuditResult`, `Finding`, `Impact`)
+- **Global constants**: UPPER_SNAKE_CASE (`MAX_PROBE_PROMPTS`, `DEFAULT_SCORE_WEIGHTS`)
+- **Names must be descriptive**: prefer clear intent over abbreviations or vague names (`data`, `temp`, `handle`, `fn`)
+
+```typescript
+// ❌ BAD
+const MaxScore = 100;
+const d = fetch();
+function Run_Audit() {}
+function doStuff(x) {}
+// file: GapCard.tsx
+
+// ✅ GOOD
+const MAX_SCORE = 100;
+const auditInput = parseUrl(raw);
+function runAudit() {}
+function rankFindingsByImpact(findings) {}
+// file: gap-card.tsx
+```

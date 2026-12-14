@@ -1,0 +1,52 @@
+---
+description: Geo Lens stack, monorepo boundaries, and MVP product constraints
+alwaysApply: true
+---
+
+# Architecture
+
+## Stack
+
+- TypeScript monorepo: **pnpm workspaces** + **Turborepo**
+- Surfaces: **Tauri 2 desktop** (`apps/desktop`) + **MCP server** (`apps/mcp`) on one analysis core
+- Persistence: **SQLite** via `packages/db` in the app data directory (no cloud API / Postgres in MVP)
+- LLM keys: user-supplied in Settings (OS secure storage); on-page audit runs without keys
+- Code, docs, and MCP tool names/descriptions: **English**
+- Desktop UI locales: **English** and **Spanish** (`en` | `es`) via shared copy keys
+
+## Packages
+
+| Package | Responsibility |
+| -------- | ---------------- |
+| `packages/shared` | Types (`AuditInput`, `AuditResult`, `Finding`, `Impact`), dimension ids, `en`/`es` UI copy |
+| `packages/analysis` | Crawl + deterministic scorer + optional LLM probe + `runAudit()` |
+| `packages/db` | SQLite schema, migrations, save/list/get; no secrets in DB |
+| `packages/ui` | Screens: home, analyzing, result, action plan, history, settings |
+| `packages/report` | HTML/PDF export from `AuditResult` |
+| `apps/desktop` | Tauri shell wiring UI ↔ analysis / db / report |
+| `apps/mcp` | Tools: `audit_url`, `probe_brand`, `list_audits`, `get_audit` |
+
+## Boundaries
+
+- `ui` never imports crawl/scorer internals — only typed `AuditResult` (and related shared types)
+- `analysis` owns fetch, rubric, probes, and orchestration; apps call it, they do not reimplement scoring
+- `db` stores audit data only — API keys stay in OS secure storage, never in SQLite
+- Desktop and MCP share `analysis` + `db`; do not fork business logic per surface
+- Keep `packages/analysis` compact for MVP (crawler + scorer + llm-probe + orchestration); split later only when needed
+
+## Pipeline
+
+`URL/brand` → crawl signals → deterministic score + findings → optional LLM probes → composite result → SQLite + UI/MCP
+
+## Do not
+
+- Add cloud sync, accounts, Electron, or a remote API for MVP
+- Put secrets (API keys) in the database, repo, or client-visible config files
+- Hard-code desktop UI strings in components — use shared `en`/`es` copy keys
+- Let UI components scrape HTML or compute rubric scores themselves
+- Invent multi-engine fleets or full classic SEO (CWV/backlinks) in MVP
+
+## Testing
+
+- Prefer unit tests for `packages/analysis` scorers and pure helpers in `packages/shared`
+- Skip pixel-perfect UI tests unless behavior is non-trivial

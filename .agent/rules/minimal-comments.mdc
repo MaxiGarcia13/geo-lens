@@ -1,0 +1,59 @@
+---
+description: Prefer minimal comments; ban JSDoc; only // for non-obvious intent
+alwaysApply: true
+---
+
+# Minimal comments
+
+Comment only when the code cannot say it clearly. Prefer better names over narration.
+Types and signatures are the documentation — do not duplicate them in comments.
+
+**Never** write:
+
+- `/** ... */` block comments or JSDoc (`@param`, `@returns`, `@example`, etc.)
+- Blocks that restate the function, type, or file name
+- Input → output examples the reader can infer from the body
+- "What this does" prose when the signature and implementation are obvious
+
+**Do** comment (short `//` only):
+
+- Non-obvious constraints, invariants, or trade-offs
+- Why a surprising approach was chosen (not what the next line does)
+- Cross-cutting intent that would otherwise be missed
+
+```typescript
+// BAD — JSDoc / block comment
+/**
+ * Map impact labels for sorting.
+ * @param impact — finding severity
+ */
+export function impactRank(impact: Impact): number {
+  if (impact === 'high') {
+    return 0;
+  }
+  if (impact === 'medium') {
+    return 1;
+  }
+  return 2;
+}
+
+// BAD — narrating one-liner
+/** Whether the audit included LLM probes. */
+export function hasAiVisibility(result: AuditResult): boolean {
+  return result.dimensions.some((d) => d.id === 'ai-visibility');
+}
+
+// GOOD — no comment when the name and body are enough
+export function hasAiVisibility(result: AuditResult): boolean {
+  return result.dimensions.some((d) => d.id === 'ai-visibility');
+}
+
+// GOOD — non-obvious constraint as //
+export function compositeScore(site: number, ai: number | null): number {
+  // AI visibility is omitted from the composite when no keys/probes ran.
+  if (ai == null) {
+    return site;
+  }
+  return Math.round(site * 0.7 + ai * 0.3);
+}
+```

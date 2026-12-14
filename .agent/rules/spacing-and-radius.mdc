@@ -1,0 +1,46 @@
+---
+description: Spacing scale and corner radius conventions
+alwaysApply: true
+---
+
+# Spacing and radius
+
+## Spacing
+
+Prefer even spacing steps: `2`, `4`, `6`, `8`, `10`, `12`, … (Tailwind scale or equivalent tokens).
+
+- Use for `gap`, `p`/`px`/`py`, `m`/`mx`/`my`/`mt`/`mb`, and positioning offsets
+- Prefer `gap-4` / `p-4` for section blocks; denser control clusters may use `gap-2`
+
+```html
+<!-- ❌ BAD -->
+<div class="flex flex-col gap-3 p-5">
+  <p class="mt-1.5">…</p>
+</div>
+
+<!-- ✅ GOOD -->
+<div class="flex flex-col gap-4 p-4">
+  <p class="mt-2">…</p>
+</div>
+```
+
+## Radius
+
+Default to `rounded-md` for panels, inputs, and cards.
+
+Exceptions:
+
+- `rounded-full` — circles / pills (badges, icon buttons)
+- `rounded-lg` — larger dialog shells
+- `rounded-l-none` / `rounded-r-none` — joined control groups
+
+```html
+<!-- ❌ BAD -->
+<section class="rounded-sm p-4">…</section>
+<button class="rounded-xl px-4 py-2">…</button>
+
+<!-- ✅ GOOD -->
+<section class="rounded-md p-4">…</section>
+<button class="rounded-md px-4 py-2">…</button>
+<span class="size-2 rounded-full">…</span>
+```
