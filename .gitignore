@@ -1,0 +1,8 @@
+node_modules
+
+.cursor
+.opencode
+.openai
+CLAUDE.md
+.claude/
+.codegraph
