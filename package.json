@@ -1,0 +1,20 @@
+{
+  "name": "geo-lens",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Desktop app and MCP server to audit GEO/AEO readiness and AI search visibility — clear scores, visual gaps, local history.",
+  "packageManager": "pnpm@12.6.0",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.4"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
