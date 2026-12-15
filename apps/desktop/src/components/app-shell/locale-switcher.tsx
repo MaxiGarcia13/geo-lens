@@ -1,33 +1,31 @@
-import type { AppLocale } from './types.js';
-import {
-  SegmentedControl,
-  SegmentedControlItem,
-} from '@geo-lens/ui';
+import type { AppLocale } from '#/i18n/locales.js';
+import { cn, SegmentedControl, SegmentedControlItem } from '@geo-lens/ui';
+import { useTranslation } from 'react-i18next';
+import { useSettingsStore } from '#/stores/settings-store.js';
 
 export interface LocaleSwitcherProps {
-  locale: AppLocale;
-  onLocaleChange: (locale: AppLocale) => void;
-  groupLabel: string;
   className?: string;
 }
 
-export function LocaleSwitcher({
-  locale,
-  onLocaleChange,
-  groupLabel,
-  className,
-}: LocaleSwitcherProps) {
+export function LocaleSwitcher({ className }: LocaleSwitcherProps) {
+  const { t } = useTranslation();
+  const locale = useSettingsStore((state) => state.locale);
+  const setLocale = useSettingsStore((state) => state.setLocale);
+
   return (
-    <SegmentedControl groupLabel={groupLabel} className={className}>
+    <SegmentedControl
+      groupLabel={t('shell.localeGroup')}
+      className={cn(className)}
+    >
       <SegmentedControlItem
         pressed={locale === 'en'}
-        onClick={() => onLocaleChange('en')}
+        onClick={() => setLocale('en' satisfies AppLocale)}
       >
         EN
       </SegmentedControlItem>
       <SegmentedControlItem
         pressed={locale === 'es'}
-        onClick={() => onLocaleChange('es')}
+        onClick={() => setLocale('es' satisfies AppLocale)}
       >
         ES
       </SegmentedControlItem>

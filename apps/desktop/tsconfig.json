@@ -4,7 +4,9 @@
     "jsx": "react-jsx",
     "lib": ["ES2024", "DOM", "DOM.Iterable"],
     "rootDir": "src",
+    "types": ["vite/client"],
     "noEmit": true
   },
+  "references": [{ "path": "./tsconfig.node.json" }],
   "include": ["src"]
 }

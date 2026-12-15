@@ -1,29 +1,41 @@
 import type { AppNavId } from './types.js';
 import { Button, cn } from '@geo-lens/ui';
-import { Database, Globe, History, KeyRound, Radar } from 'lucide-react';
+import appIconUrl from '@geo-lens/ui/icons/app-icon.png';
+import { Database, History, KeyRound, Radar } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { useLocation, useNavigate } from 'react-router';
 import { NavItem } from './nav-item.js';
 
+function navIdFromPath(pathname: string): AppNavId {
+  if (pathname.startsWith('/history')) {
+    return 'history';
+  }
+  if (pathname.startsWith('/settings')) {
+    return 'settings';
+  }
+  return 'home';
+}
+
+function pathForNav(id: AppNavId): string {
+  if (id === 'history') {
+    return '/history';
+  }
+  if (id === 'settings') {
+    return '/settings';
+  }
+  return '/';
+}
+
 export interface NavRailProps {
-  activeNav: AppNavId;
-  onNavigate: (id: AppNavId) => void;
-  brandLabel: string;
-  homeLabel: string;
-  historyLabel: string;
-  settingsLabel: string;
-  statusLabel: string;
   className?: string;
 }
 
-export function NavRail({
-  activeNav,
-  onNavigate,
-  brandLabel,
-  homeLabel,
-  historyLabel,
-  settingsLabel,
-  statusLabel,
-  className,
-}: NavRailProps) {
+export function NavRail({ className }: NavRailProps) {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const activeNav = navIdFromPath(location.pathname);
+
   return (
     <aside
       aria-label="Primary navigation"
@@ -33,31 +45,30 @@ export function NavRail({
       )}
     >
       <div className="flex flex-col items-center gap-6">
-        <div
-          title={brandLabel}
-          aria-label={brandLabel}
-          className="flex size-10 items-center justify-center rounded-md border border-border bg-muted text-primary"
-        >
-          <Globe className="size-5" aria-hidden="true" />
-        </div>
+        <img
+          src={appIconUrl}
+          alt={t('shell.brand')}
+          title={t('shell.brand')}
+          className="size-10 rounded-md"
+        />
 
         <nav className="flex flex-col items-center gap-2">
           <NavItem
-            label={homeLabel}
+            label={t('shell.home')}
             active={activeNav === 'home'}
-            onClick={() => onNavigate('home')}
+            onClick={() => navigate(pathForNav('home'))}
             icon={<Radar className="size-5" aria-hidden="true" />}
           />
           <NavItem
-            label={historyLabel}
+            label={t('shell.history')}
             active={activeNav === 'history'}
-            onClick={() => onNavigate('history')}
+            onClick={() => navigate(pathForNav('history'))}
             icon={<History className="size-5" aria-hidden="true" />}
           />
           <NavItem
-            label={settingsLabel}
+            label={t('shell.settings')}
             active={activeNav === 'settings'}
-            onClick={() => onNavigate('settings')}
+            onClick={() => navigate(pathForNav('settings'))}
             icon={<KeyRound className="size-5" aria-hidden="true" />}
           />
         </nav>
@@ -67,8 +78,8 @@ export function NavRail({
         type="button"
         variant="ghost"
         size="icon"
-        title={statusLabel}
-        aria-label={statusLabel}
+        title={t('shell.sqliteStatus')}
+        aria-label={t('shell.sqliteStatus')}
         className="text-primary hover:bg-muted"
       >
         <Database className="size-5" aria-hidden="true" />

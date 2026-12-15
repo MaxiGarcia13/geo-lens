@@ -10,7 +10,8 @@
   },
   "scripts": {
     "build": "turbo run build",
-    "dev": "turbo run dev",
+    "dev:desktop": "turbo run dev --filter=@geo-lens/desktop",
+    "dev:desktop:tauri": "turbo run dev:tauri --filter=@geo-lens/desktop",
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
     "test": "turbo run test",

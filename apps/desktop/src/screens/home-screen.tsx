@@ -8,77 +8,69 @@ import {
   Input,
   Label,
 } from '@geo-lens/ui';
-
-export interface HomeScreenLabels {
-  title: string;
-  description: string;
-  brandLabel: string;
-  brandPlaceholder: string;
-  urlLabel: string;
-  urlPlaceholder: string;
-  includeAiLabel: string;
-  submitLabel: string;
-}
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router';
+import { useAuditStore } from '#/stores/audit-store.js';
 
 export interface HomeScreenProps {
-  brand: string;
-  url: string;
-  includeAiVisibility: boolean;
-  labels: HomeScreenLabels;
-  submitting?: boolean;
-  onBrandChange: (brand: string) => void;
-  onUrlChange: (url: string) => void;
-  onIncludeAiVisibilityChange: (include: boolean) => void;
-  onSubmit: () => void;
   className?: string;
 }
 
-export function HomeScreen({
-  brand,
-  url,
-  includeAiVisibility,
-  labels,
-  submitting = false,
-  onBrandChange,
-  onUrlChange,
-  onIncludeAiVisibilityChange,
-  onSubmit,
-  className,
-}: HomeScreenProps) {
+export function HomeScreen({ className }: HomeScreenProps) {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const brand = useAuditStore((state) => state.brand);
+  const url = useAuditStore((state) => state.url);
+  const includeAiVisibility = useAuditStore((state) => state.includeAiVisibility);
+  const isRunning = useAuditStore((state) => state.isRunning);
+  const auditError = useAuditStore((state) => state.auditError);
+  const setBrand = useAuditStore((state) => state.setBrand);
+  const setUrl = useAuditStore((state) => state.setUrl);
+  const setIncludeAiVisibility = useAuditStore((state) => state.setIncludeAiVisibility);
+  const clearAuditError = useAuditStore((state) => state.clearAuditError);
+  const runAudit = useAuditStore((state) => state.runAudit);
+
+  async function handleSubmit() {
+    clearAuditError();
+    void navigate('/analyzing');
+    const ok = await runAudit();
+    void navigate(ok ? '/result' : '/');
+  }
+
   return (
     <div className={cn('flex w-full max-w-xl flex-col gap-8', className)}>
       <div className="flex flex-col gap-2 text-center">
         <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground">
-          Geo Lens
+          {t('shell.brand')}
         </h1>
-        <p className="text-base text-muted-foreground">{labels.description}</p>
+        <p className="text-base text-muted-foreground">{t('home.description')}</p>
       </div>
 
       <Card>
         <CardHeader className="gap-2 p-6">
-          <CardTitle>{labels.title}</CardTitle>
+          <CardTitle>{t('home.title')}</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-6 p-6 pt-0">
           <div className="flex flex-col gap-2">
-            <Label htmlFor="home-brand">{labels.brandLabel}</Label>
+            <Label htmlFor="home-brand">{t('home.brandLabel')}</Label>
             <Input
               id="home-brand"
               value={brand}
-              placeholder={labels.brandPlaceholder}
+              placeholder={t('home.brandPlaceholder')}
               autoComplete="organization"
-              onChange={(event) => onBrandChange(event.target.value)}
+              onChange={(event) => setBrand(event.target.value)}
             />
           </div>
 
           <div className="flex flex-col gap-2">
-            <Label htmlFor="home-url">{labels.urlLabel}</Label>
+            <Label htmlFor="home-url">{t('home.urlLabel')}</Label>
             <Input
               id="home-url"
               type="url"
               value={url}
-              placeholder={labels.urlPlaceholder}
+              placeholder={t('home.urlPlaceholder')}
               autoComplete="url"
-              onChange={(event) => onUrlChange(event.target.value)}
+              onChange={(event) => setUrl(event.target.value)}
             />
           </div>
 
@@ -86,22 +78,32 @@ export function HomeScreen({
             <input
               type="checkbox"
               checked={includeAiVisibility}
-              onChange={(event) => onIncludeAiVisibilityChange(event.target.checked)}
+              onChange={(event) => setIncludeAiVisibility(event.target.checked)}
               className="size-4 rounded-sm border border-input accent-primary"
             />
-            {labels.includeAiLabel}
+            {t('home.includeAiLabel')}
           </label>
 
           <Button
             type="button"
             size="lg"
-            disabled={submitting || brand.trim() === '' || url.trim() === ''}
-            onClick={onSubmit}
+            disabled={isRunning || brand.trim() === '' || url.trim() === ''}
+            onClick={() => {
+              void handleSubmit();
+            }}
           >
-            {labels.submitLabel}
+            {t('home.submitLabel')}
           </Button>
         </CardContent>
       </Card>
+
+      {auditError
+        ? (
+            <p className="text-sm text-destructive" role="alert">
+              {t('auditError')}
+            </p>
+          )
+        : null}
     </div>
   );
 }

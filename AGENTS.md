@@ -16,15 +16,15 @@ Classic SEO suite (on-page, CWV, backlinks) is **post-MVP**; do not expand MVP s
 
 ## Monorepo layout
 
-| Path                | Role                                                                                    |
-| ------------------- | --------------------------------------------------------------------------------------- |
-| `apps/desktop`      | Screens, app shell, i18n; Tauri; secure keys; bundles MCP binary; Copy MCP config       |
-| `apps/mcp`          | Stdio MCP: `audit_url`, `probe_brand`, `list_audits`, `get_audit`                       |
-| `packages/shared`   | Types (`AuditInput`, `AuditResult`, `Finding`, …), dimension ids                        |
-| `packages/analysis` | Crawl, deterministic scorer, LLM probes, `runAudit()`                                   |
-| `packages/db`       | SQLite schema, migrations, save/list/get — no secrets                                   |
-| `packages/ui`       | Design system: tokens, fonts, small primitives (shadcn + Editorial); no screens or i18n |
-| `packages/report`   | HTML/PDF export from `AuditResult`                                                      |
+| Path                | Role                                                                                       |
+| ------------------- | ------------------------------------------------------------------------------------------ |
+| `apps/desktop`      | Screens, app shell, i18n; Vite + Tauri 2; secure keys; bundles MCP binary; Copy MCP config |
+| `apps/mcp`          | Stdio MCP: `audit_url`, `probe_brand`, `list_audits`, `get_audit`                          |
+| `packages/shared`   | Types (`AuditInput`, `AuditResult`, `Finding`, …), dimension ids                           |
+| `packages/analysis` | Crawl, deterministic scorer, LLM probes, `runAudit()`                                      |
+| `packages/db`       | SQLite schema, migrations, save/list/get — no secrets                                      |
+| `packages/ui`       | Design system: tokens, fonts, small primitives (shadcn + Editorial); no screens or i18n    |
+| `packages/report`   | HTML/PDF export from `AuditResult`                                                         |
 
 Package manager: **pnpm** (`packageManager` in root `package.json`). Workspace: `apps/*`, `packages/*`.
 

@@ -1,5 +1,4 @@
-import type { AuditResult, DimensionId, Impact, ScoreBand } from '@geo-lens/shared';
-import type { AiEvidenceCardLabels } from './ai-evidence-card.js';
+import type { DimensionId, Impact, ScoreBand } from '@geo-lens/shared';
 import { scoreBandFromScore } from '@geo-lens/shared';
 import {
   Button,
@@ -8,38 +7,31 @@ import {
   GapCard,
   ScoreHero,
 } from '@geo-lens/ui';
+import { useTranslation } from 'react-i18next';
+import { Navigate, useNavigate } from 'react-router';
+import { useAuditStore } from '#/stores/audit-store.js';
 import { rankFindingsByImpact } from '#/utils/rank-findings-by-impact.js';
 import { AiEvidenceCard } from './ai-evidence-card.js';
 
 const TOP_GAP_COUNT = 3;
 
-export interface ResultScreenLabels {
-  bandLabels: Record<ScoreBand, string>;
-  dimensionLabels: Record<DimensionId, string>;
-  impactLabels: Record<Impact, string>;
-  gapsTitle: string;
-  evidenceTitle: string;
-  actionPlanLabel: string;
-  exportLabel: string;
-  evidence: AiEvidenceCardLabels;
-}
-
 export interface ResultScreenProps {
-  result: AuditResult;
-  labels: ResultScreenLabels;
-  onOpenActionPlan: () => void;
-  onExport?: () => void;
   className?: string;
 }
 
-export function ResultScreen({
-  result,
-  labels,
-  onOpenActionPlan,
-  onExport,
-  className,
-}: ResultScreenProps) {
+export function ResultScreen({ className }: ResultScreenProps) {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const result = useAuditStore((state) => state.result);
+
+  if (!result) {
+    return <Navigate to="/" replace />;
+  }
+
   const band = scoreBandFromScore(result.score);
+  const bandLabels = t('result.bandLabels', { returnObjects: true }) as Record<ScoreBand, string>;
+  const dimensionLabels = t('dimensionLabels', { returnObjects: true }) as Record<DimensionId, string>;
+  const impactLabels = t('result.impactLabels', { returnObjects: true }) as Record<Impact, string>;
   const topGaps = rankFindingsByImpact(result.findings).slice(0, TOP_GAP_COUNT);
   const evidence = result.aiEvidence ?? [];
 
@@ -48,14 +40,14 @@ export function ResultScreen({
       <ScoreHero
         score={result.score}
         verdict={result.verdict}
-        bandLabel={labels.bandLabels[band]}
+        bandLabel={bandLabels[band]}
       />
 
       <section className="flex flex-col gap-4">
         {result.dimensions.map((dimension) => (
           <DimensionBar
             key={dimension.id}
-            label={labels.dimensionLabels[dimension.id]}
+            label={dimensionLabels[dimension.id]}
             score={dimension.score}
           />
         ))}
@@ -65,14 +57,14 @@ export function ResultScreen({
         ? (
             <section className="flex flex-col gap-4">
               <h2 className="font-display text-lg font-semibold text-foreground">
-                {labels.gapsTitle}
+                {t('result.gapsTitle')}
               </h2>
               <div className="flex flex-col gap-4">
                 {topGaps.map((finding) => (
                   <GapCard
                     key={finding.id}
                     impact={finding.impact}
-                    impactLabel={labels.impactLabels[finding.impact]}
+                    impactLabel={impactLabels[finding.impact]}
                     problem={finding.problem}
                     whatToDo={finding.whatToDo}
                   />
@@ -86,14 +78,13 @@ export function ResultScreen({
         ? (
             <section className="flex flex-col gap-4">
               <h2 className="font-display text-lg font-semibold text-foreground">
-                {labels.evidenceTitle}
+                {t('result.evidenceTitle')}
               </h2>
               <div className="flex flex-col gap-4">
                 {evidence.map((item) => (
                   <AiEvidenceCard
                     key={`${item.providerLabel}-${item.prompt}`}
                     evidence={item}
-                    labels={labels.evidence}
                   />
                 ))}
               </div>
@@ -102,16 +93,9 @@ export function ResultScreen({
         : null}
 
       <div className="flex flex-wrap gap-4">
-        <Button type="button" onClick={onOpenActionPlan}>
-          {labels.actionPlanLabel}
+        <Button type="button" onClick={() => void navigate('/action-plan')}>
+          {t('result.actionPlanLabel')}
         </Button>
-        {onExport
-          ? (
-              <Button type="button" variant="outline" onClick={onExport}>
-                {labels.exportLabel}
-              </Button>
-            )
-          : null}
       </div>
     </div>
   );

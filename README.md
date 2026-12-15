@@ -72,6 +72,7 @@ Package manager: **pnpm**. UI design source: Stitch _Geo Lens Editorial_ (tokens
 
 - Node.js **≥ 26**
 - **pnpm** `12.29.0` (see `packageManager` in root `package.json`)
+- **Rust** toolchain for the desktop shell ([Tauri prerequisites](https://tauri.app/start/prerequisites/))
 
 ### Install and check the monorepo
 
@@ -92,7 +93,16 @@ pnpm clean        # clean packages + root artifacts
 pnpm phoenix      # clean + reinstall
 ```
 
-Desktop (Tauri) and MCP runtimes are still being wired. When the desktop app is installable, register the bundled MCP in Cursor:
+### Desktop app
+
+```bash
+pnpm --filter @geo-lens/desktop dev          # Vite UI only
+pnpm --filter @geo-lens/desktop tauri:dev    # Tauri window (needs Rust)
+```
+
+Audits that crawl remote sites should run under `tauri:dev` so HTTP uses the Tauri plugin (no browser CORS). History persistence and secure key storage land in later tasks.
+
+When the desktop app is installable, register the bundled MCP in Cursor:
 
 ```json
 {

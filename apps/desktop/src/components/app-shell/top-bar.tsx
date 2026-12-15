@@ -1,28 +1,15 @@
-import type { AppLocale } from './types.js';
 import { cn, StatusChip } from '@geo-lens/ui';
+import { useTranslation } from 'react-i18next';
 import { LocaleSwitcher } from './locale-switcher.js';
 
 export interface TopBarProps {
-  title: string;
-  mcpStatusLabel: string;
-  sqliteStatusLabel: string;
   mcpReady?: boolean;
-  locale: AppLocale;
-  onLocaleChange: (locale: AppLocale) => void;
-  localeGroupLabel: string;
   className?: string;
 }
 
-export function TopBar({
-  title,
-  mcpStatusLabel,
-  sqliteStatusLabel,
-  mcpReady = true,
-  locale,
-  onLocaleChange,
-  localeGroupLabel,
-  className,
-}: TopBarProps) {
+export function TopBar({ mcpReady = true, className }: TopBarProps) {
+  const { t } = useTranslation();
+
   return (
     <header
       className={cn(
@@ -31,19 +18,21 @@ export function TopBar({
       )}
     >
       <div className="flex items-center gap-4">
-        <span className="font-display text-base font-semibold text-foreground">{title}</span>
-        <StatusChip label={mcpStatusLabel} ready={mcpReady} className="hidden sm:inline-flex" />
+        <span className="font-display text-base font-semibold text-foreground">
+          {t('shell.brand')}
+        </span>
+        <StatusChip
+          label={t('shell.mcpStatus')}
+          ready={mcpReady}
+          className="hidden sm:inline-flex"
+        />
       </div>
 
       <div className="flex items-center gap-4">
         <span className="hidden font-mono text-xs text-muted-foreground md:inline">
-          {sqliteStatusLabel}
+          {t('shell.sqliteStatus')}
         </span>
-        <LocaleSwitcher
-          locale={locale}
-          onLocaleChange={onLocaleChange}
-          groupLabel={localeGroupLabel}
-        />
+        <LocaleSwitcher />
       </div>
     </header>
   );

@@ -1,39 +1,37 @@
-import type { AuditResult, Impact } from '@geo-lens/shared';
+import type { Impact } from '@geo-lens/shared';
 import { cn, GapCard } from '@geo-lens/ui';
+import { useTranslation } from 'react-i18next';
+import { Navigate } from 'react-router';
+import { useAuditStore } from '#/stores/audit-store.js';
 import { rankFindingsByImpact } from '#/utils/rank-findings-by-impact.js';
 
-export interface ActionPlanScreenLabels {
-  title: string;
-  description: string;
-  empty: string;
-  impactLabels: Record<Impact, string>;
-}
-
 export interface ActionPlanScreenProps {
-  result: AuditResult;
-  labels: ActionPlanScreenLabels;
   className?: string;
 }
 
-export function ActionPlanScreen({
-  result,
-  labels,
-  className,
-}: ActionPlanScreenProps) {
+export function ActionPlanScreen({ className }: ActionPlanScreenProps) {
+  const { t } = useTranslation();
+  const result = useAuditStore((state) => state.result);
+
+  if (!result) {
+    return <Navigate to="/" replace />;
+  }
+
+  const impactLabels = t('actionPlan.impactLabels', { returnObjects: true }) as Record<Impact, string>;
   const findings = rankFindingsByImpact(result.findings);
 
   return (
     <div className={cn('flex w-full max-w-3xl flex-col gap-8', className)}>
       <div className="flex flex-col gap-2">
         <h1 className="font-display text-2xl font-bold tracking-tight text-foreground">
-          {labels.title}
+          {t('actionPlan.title')}
         </h1>
-        <p className="text-base text-muted-foreground">{labels.description}</p>
+        <p className="text-base text-muted-foreground">{t('actionPlan.description')}</p>
       </div>
 
       {findings.length === 0
         ? (
-            <p className="text-sm text-muted-foreground">{labels.empty}</p>
+            <p className="text-sm text-muted-foreground">{t('actionPlan.empty')}</p>
           )
         : (
             <ol className="flex flex-col gap-4">
@@ -45,7 +43,7 @@ export function ActionPlanScreen({
                   <GapCard
                     className="flex-1"
                     impact={finding.impact}
-                    impactLabel={labels.impactLabels[finding.impact]}
+                    impactLabel={impactLabels[finding.impact]}
                     problem={finding.problem}
                     whatToDo={finding.whatToDo}
                   />

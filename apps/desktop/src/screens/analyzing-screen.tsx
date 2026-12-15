@@ -1,47 +1,47 @@
 import { cn } from '@geo-lens/ui';
+import { useTranslation } from 'react-i18next';
+import { Navigate } from 'react-router';
+import { useAuditStore } from '#/stores/audit-store.js';
 
-export interface AnalyzingStep {
-  id: string;
-  label: string;
-}
-
-export interface AnalyzingScreenLabels {
-  title: string;
-  description: string;
-}
+const STEP_IDS = ['crawl', 'score'] as const;
 
 export interface AnalyzingScreenProps {
-  steps: AnalyzingStep[];
-  activeStepId: string;
-  labels: AnalyzingScreenLabels;
   className?: string;
 }
 
-export function AnalyzingScreen({
-  steps,
-  activeStepId,
-  labels,
-  className,
-}: AnalyzingScreenProps) {
-  const activeIndex = steps.findIndex((step) => step.id === activeStepId);
+export function AnalyzingScreen({ className }: AnalyzingScreenProps) {
+  const { t } = useTranslation();
+  const isRunning = useAuditStore((state) => state.isRunning);
+  const activeStepId = useAuditStore((state) => state.activeStepId);
+  const result = useAuditStore((state) => state.result);
+
+  if (!isRunning && result) {
+    return <Navigate to="/result" replace />;
+  }
+
+  if (!isRunning && !result) {
+    return <Navigate to="/" replace />;
+  }
+
+  const activeIndex = STEP_IDS.indexOf(activeStepId);
 
   return (
     <div className={cn('flex w-full max-w-xl flex-col gap-8', className)}>
       <div className="flex flex-col gap-2">
         <h1 className="font-display text-2xl font-bold tracking-tight text-foreground">
-          {labels.title}
+          {t('analyzing.title')}
         </h1>
-        <p className="text-base text-muted-foreground">{labels.description}</p>
+        <p className="text-base text-muted-foreground">{t('analyzing.description')}</p>
       </div>
 
       <ol className="flex flex-col gap-4">
-        {steps.map((step, index) => {
+        {STEP_IDS.map((stepId, index) => {
           const done = activeIndex > index;
-          const active = step.id === activeStepId;
+          const active = stepId === activeStepId;
 
           return (
             <li
-              key={step.id}
+              key={stepId}
               className={cn(
                 'flex items-center gap-4 text-sm',
                 active && 'font-medium text-foreground',
@@ -60,7 +60,7 @@ export function AnalyzingScreen({
               >
                 {index + 1}
               </span>
-              <span>{step.label}</span>
+              <span>{t(`analyzing.steps.${stepId}`)}</span>
             </li>
           );
         })}

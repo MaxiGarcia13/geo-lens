@@ -1,0 +1,4 @@
+@import '@geo-lens/ui/styles.css';
+
+@source './**/*.{ts,tsx}';
+@source '../../../packages/ui/src/**/*.{ts,tsx}';
