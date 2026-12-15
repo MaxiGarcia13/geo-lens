@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { useAuditStore } from '#/stores/audit-store.js';
+import { auditResultPath } from '#/utils/audit-paths.js';
 
 export interface HistoryScreenProps {
   className?: string;
@@ -26,7 +27,7 @@ export function HistoryScreen({ className }: HistoryScreenProps) {
   async function handleSelect(id: string) {
     const opened = await openHistoryAudit(id);
     if (opened) {
-      void navigate('/result');
+      void navigate(auditResultPath(id));
     }
   }
 

@@ -2,14 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { breadcrumbTrailForPath } from '../src/components/app-shell/breadcrumb-trail.js';
 
 describe('breadcrumbTrailForPath', () => {
-  it('returns no crumbs on home', () => {
+  it('returns no crumbs on audit home', () => {
     expect(breadcrumbTrailForPath('/')).toEqual([]);
+    expect(breadcrumbTrailForPath('/audit')).toEqual([]);
   });
 
-  it('links action plan back through result', () => {
-    expect(breadcrumbTrailForPath('/action-plan')).toEqual([
-      { labelKey: 'shell.home', to: '/' },
-      { labelKey: 'shell.breadcrumbs.result', to: '/result' },
+  it('links action plan back through result with audit id', () => {
+    expect(breadcrumbTrailForPath('/audit/abc123/action-plan')).toEqual([
+      { labelKey: 'shell.home', to: '/audit' },
+      { labelKey: 'shell.breadcrumbs.result', to: '/audit/abc123/result' },
       { labelKey: 'actionPlan.title' },
     ]);
   });

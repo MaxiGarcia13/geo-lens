@@ -1,3 +1,9 @@
+import {
+  auditHomePath,
+  auditResultPath,
+  parseAuditIdFromPath,
+} from '#/utils/audit-paths.js';
+
 export const BREADCRUMB_LABEL_KEYS = [
   'shell.home',
   'shell.breadcrumbs.result',
@@ -22,28 +28,41 @@ export interface BreadcrumbTrailItem {
 }
 
 export function breadcrumbTrailForPath(pathname: string): BreadcrumbTrailItem[] {
-  if (pathname === '/' || pathname.length === 0) {
+  if (pathname === '/' || pathname === '/audit' || pathname.length === 0) {
     return [];
   }
 
-  if (pathname.startsWith('/analyzing')) {
+  if (pathname.startsWith('/audit/analyzing')) {
     return [
-      { labelKey: 'shell.home', to: '/' },
+      {
+        labelKey: 'shell.home',
+        to: auditHomePath(),
+      },
       { labelKey: 'analyzing.title' },
     ];
   }
 
-  if (pathname.startsWith('/action-plan')) {
+  const auditId = parseAuditIdFromPath(pathname);
+  if (auditId && pathname.includes('/action-plan')) {
     return [
-      { labelKey: 'shell.home', to: '/' },
-      { labelKey: 'shell.breadcrumbs.result', to: '/result' },
+      {
+        labelKey: 'shell.home',
+        to: auditHomePath(),
+      },
+      {
+        labelKey: 'shell.breadcrumbs.result',
+        to: auditResultPath(auditId),
+      },
       { labelKey: 'actionPlan.title' },
     ];
   }
 
-  if (pathname.startsWith('/result')) {
+  if (auditId && pathname.includes('/result')) {
     return [
-      { labelKey: 'shell.home', to: '/' },
+      {
+        labelKey: 'shell.home',
+        to: auditHomePath(),
+      },
       { labelKey: 'shell.breadcrumbs.result' },
     ];
   }

@@ -11,6 +11,11 @@ import {
 import { Trans, useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
 import { useAuditStore } from '#/stores/audit-store.js';
+import {
+  auditAnalyzingPath,
+  auditHomePath,
+  auditResultPath,
+} from '#/utils/audit-paths.js';
 
 export interface HomeScreenProps {
   className?: string;
@@ -32,9 +37,11 @@ export function HomeScreen({ className }: HomeScreenProps) {
 
   async function handleSubmit() {
     clearAuditError();
-    void navigate('/analyzing');
-    const ok = await runAudit();
-    void navigate(ok ? '/result' : '/');
+    void navigate(auditAnalyzingPath());
+    const auditId = await runAudit();
+    void navigate(auditId
+      ? auditResultPath(auditId)
+      : auditHomePath());
   }
 
   return (
@@ -89,7 +96,7 @@ export function HomeScreen({ className }: HomeScreenProps) {
                   keysLink: (
                     <Link
                       to="/settings/api-keys"
-                      className="underline-offset-2 transition-colors duration-100 ease-out hover:underline"
+                      className="font-medium text-primary underline underline-offset-2 transition-colors duration-100 ease-out hover:text-primary/80"
                     />
                   ),
                 }}

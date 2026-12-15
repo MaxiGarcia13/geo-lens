@@ -4,6 +4,7 @@ import appIconUrl from '@geo-lens/ui/icons/app-icon.png';
 import { BookOpen, Database, History, Radar, Settings } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router';
+import { auditHomePath } from '#/utils/audit-paths.js';
 import { NavItem } from './nav-item.js';
 
 function navIdFromPath(pathname: string): AppNavId {
@@ -29,7 +30,7 @@ function pathForNav(id: AppNavId): string {
   if (id === 'settings') {
     return '/settings/general';
   }
-  return '/';
+  return auditHomePath();
 }
 
 export interface NavRailProps {

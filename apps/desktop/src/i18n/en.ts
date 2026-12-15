@@ -10,6 +10,7 @@ export const en = {
     mcpStatus: 'MCP ready',
     sqliteStatus: 'Local SQLite',
     localeGroup: 'Language',
+    back: 'Back',
     breadcrumbs: {
       navLabel: 'Breadcrumb',
       result: 'Result',
@@ -51,6 +52,7 @@ export const en = {
     },
     gapsTitle: 'Top gaps',
     evidenceTitle: 'AI answer evidence',
+    howScoresLink: 'How scores are calculated',
     actionPlanLabel: 'View action plan',
     exportHtmlLabel: 'Export HTML',
     exportPdfLabel: 'Export PDF',

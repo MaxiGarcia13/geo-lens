@@ -19,7 +19,7 @@ interface AuditState {
   setUrl: (url: string) => void;
   setIncludeAiVisibility: (include: boolean) => void;
   clearAuditError: () => void;
-  runAudit: () => Promise<boolean>;
+  runAudit: () => Promise<string | null>;
   loadHistory: () => Promise<void>;
   openHistoryAudit: (id: string) => Promise<boolean>;
 }
@@ -44,6 +44,7 @@ export const useAuditStore = create<AuditState>((set, get) => ({
       auditError: null,
       activeStepId: 'crawl',
       isRunning: true,
+      result: null,
     });
 
     try {
@@ -68,14 +69,14 @@ export const useAuditStore = create<AuditState>((set, get) => ({
         historyLoaded: true,
         isRunning: false,
       });
-      return true;
+      return saved.id ?? null;
     } catch (error) {
       console.error('Audit failed', error);
       set({
         isRunning: false,
         auditError: 'failed',
       });
-      return false;
+      return null;
     }
   },
   loadHistory: async () => {

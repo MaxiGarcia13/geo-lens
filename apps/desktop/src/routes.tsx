@@ -23,10 +23,11 @@ export const router = createBrowserRouter([
     path: '/',
     element: <AppLayout />,
     children: [
-      { index: true, element: <HomeScreen /> },
-      { path: 'analyzing', element: <AnalyzingScreen /> },
-      { path: 'result', element: <ResultScreen /> },
-      { path: 'action-plan', element: <ActionPlanScreen /> },
+      { index: true, element: <Navigate to="/audit" replace /> },
+      { path: 'audit', element: <HomeScreen /> },
+      { path: 'audit/analyzing', element: <AnalyzingScreen /> },
+      { path: 'audit/:auditId/result', element: <ResultScreen /> },
+      { path: 'audit/:auditId/action-plan', element: <ActionPlanScreen /> },
       { path: 'history', element: <HistoryScreen /> },
       {
         path: 'guide',
@@ -48,7 +49,7 @@ export const router = createBrowserRouter([
           { path: 'api-keys', element: <SettingsApiKeysPanel /> },
         ],
       },
-      { path: '*', element: <Navigate to="/" replace /> },
+      { path: '*', element: <Navigate to="/audit" replace /> },
     ],
   },
 ]);

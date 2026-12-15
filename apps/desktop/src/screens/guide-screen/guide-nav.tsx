@@ -1,7 +1,7 @@
 import type { GuideSectionId } from './guide-section-ids.js';
 import { cn } from '@geo-lens/ui';
 import { useTranslation } from 'react-i18next';
-import { NavLink } from 'react-router';
+import { NavLink, useLocation } from 'react-router';
 import { GUIDE_SECTION_IDS } from './guide-section-ids.js';
 
 const SECTION_LABEL_KEYS = {
@@ -16,6 +16,7 @@ export interface GuideNavProps {
 
 export function GuideNav({ className }: GuideNavProps) {
   const { t } = useTranslation();
+  const location = useLocation();
 
   return (
     <nav
@@ -30,6 +31,7 @@ export function GuideNav({ className }: GuideNavProps) {
           <li key={sectionId}>
             <NavLink
               to={`/guide/${sectionId}`}
+              state={location.state}
               className={({ isActive }) => cn(
                 'flex w-full rounded-md px-4 py-2 text-left text-sm transition-colors duration-100 ease-out',
                 isActive

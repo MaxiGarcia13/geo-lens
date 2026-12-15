@@ -1,4 +1,5 @@
 import type { ScoreBand } from '@geo-lens/shared';
+import type { ReactNode } from 'react';
 import { scoreBandFromScore } from '@geo-lens/shared';
 import { ScoreBandBadge } from '#/components/score-band-badge/index.js';
 import { scoreBandTextClass } from '#/components/score-band-badge/score-band-variants.js';
@@ -10,6 +11,7 @@ export interface ScoreHeroProps {
   bandLabel: string;
   maxLabel?: string;
   band?: ScoreBand;
+  children?: ReactNode;
   className?: string;
 }
 
@@ -19,6 +21,7 @@ export function ScoreHero({
   bandLabel,
   maxLabel = '/ 100',
   band = scoreBandFromScore(score),
+  children,
   className,
 }: ScoreHeroProps) {
   return (
@@ -38,6 +41,7 @@ export function ScoreHero({
         <ScoreBandBadge band={band} label={bandLabel} className="mb-2" />
       </div>
       <p className="max-w-xl text-base text-muted-foreground">{verdict}</p>
+      {children}
     </section>
   );
 }

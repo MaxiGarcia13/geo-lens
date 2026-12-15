@@ -8,6 +8,7 @@ export interface DesktopMessages {
     mcpStatus: string;
     sqliteStatus: string;
     localeGroup: string;
+    back: string;
     breadcrumbs: {
       navLabel: string;
       result: string;
@@ -49,6 +50,7 @@ export interface DesktopMessages {
     };
     gapsTitle: string;
     evidenceTitle: string;
+    howScoresLink: string;
     actionPlanLabel: string;
     exportHtmlLabel: string;
     exportPdfLabel: string;
