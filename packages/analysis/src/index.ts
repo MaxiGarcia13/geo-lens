@@ -28,6 +28,11 @@ export {
   type SiteSignals,
 } from './crawl/index.js';
 export {
+  type AuditProgressStep,
+  runAudit,
+  type RunAuditOptions,
+} from './run-audit.js';
+export {
   type CheckResult,
   impactRank,
   runSiteReadinessChecks,
