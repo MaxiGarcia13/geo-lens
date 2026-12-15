@@ -11,11 +11,12 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
-    "lint": "eslint . && turbo run lint",
+    "lint": "eslint .",
     "lint:fix": "eslint --fix .",
     "test": "turbo run test",
-    "typecheck": "turbo run typecheck",
-    "phoenix": "rm -rf .turbo node_modules pnpm-lock.yaml && pnpm i"
+    "typecheck": "pnpm -r exec tsc --noEmit -p tsconfig.json",
+    "clean": "pnpm -r --if-present run clean && rm -rf .turbo node_modules pnpm-lock.yaml",
+    "phoenix": "pnpm clean && pnpm i"
   },
   "devDependencies": {
     "@eslint-react/eslint-plugin": "^5.30.9",

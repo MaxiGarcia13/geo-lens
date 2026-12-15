@@ -3,7 +3,7 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**"]
+      "outputs": []
     },
     "dev": {
       "cache": false,
@@ -13,9 +13,6 @@
       "dependsOn": ["^build"]
     },
     "test": {
-      "dependsOn": ["^build"]
-    },
-    "typecheck": {
       "dependsOn": ["^build"]
     }
   }
