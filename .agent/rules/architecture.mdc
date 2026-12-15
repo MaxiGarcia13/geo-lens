@@ -48,5 +48,6 @@ alwaysApply: true
 
 ## Testing
 
+- Put tests in a **`tests/`** folder per package or app (e.g. `packages/analysis/tests/`) — not co-located with `src/`
 - Prefer unit tests for `packages/analysis` scorers and pure helpers in `packages/shared`
 - Skip pixel-perfect UI tests unless behavior is non-trivial

@@ -1,0 +1,73 @@
+# AGENTS.md
+
+Guidance for coding agents working on this repo.
+
+Humans: product narrative and setup live in [README.md](README.md). Visual tokens (when present): [packages/ui/DESIGN.md](packages/ui/DESIGN.md).
+
+## Purpose (MVP)
+
+- Local-first **GEO/AEO** audits: site readiness for AI citation + optional AI visibility probes
+- Two surfaces on one core: **Tauri desktop** (`apps/desktop`) and **stdio MCP** (`apps/mcp` / `geo-lens-mcp`)
+- Non-technical UX: hero score, plain-English gaps, action plan — not crawl dumps
+- Persistence: **one shared SQLite** in the OS app data directory (desktop and MCP resolve the same path)
+- No cloud API, accounts, or remote MCP host in MVP
+
+Classic SEO suite (on-page, CWV, backlinks) is **post-MVP**; do not expand MVP scope into that unless asked.
+
+## Monorepo layout
+
+| Path                | Role                                                                               |
+| ------------------- | ---------------------------------------------------------------------------------- |
+| `apps/desktop`      | Tauri shell, secure key storage, bundles MCP binary, Copy MCP config               |
+| `apps/mcp`          | Stdio MCP: `audit_url`, `probe_brand`, `list_audits`, `get_audit`                  |
+| `packages/shared`   | Types (`AuditInput`, `AuditResult`, `Finding`, …), dimension ids, `en` / `es` copy |
+| `packages/analysis` | Crawl, deterministic scorer, LLM probes, `runAudit()`                              |
+| `packages/db`       | SQLite schema, migrations, save/list/get — no secrets                              |
+| `packages/ui`       | Presentational screens (shadcn + Geo Lens Editorial); consumes typed results only  |
+| `packages/report`   | HTML/PDF export from `AuditResult`                                                 |
+
+Package manager: **pnpm** (`packageManager` in root `package.json`). Workspace: `apps/*`, `packages/*`.
+
+## Commands (from repo root)
+
+```bash
+pnpm install
+pnpm typecheck    # tsc --noEmit in each workspace package
+pnpm lint         # eslint .
+pnpm lint:fix    # eslint --fix .
+pnpm build        # turbo run build
+pnpm clean        # package cleans + root artifacts
+pnpm phoenix      # clean + reinstall
+```
+
+## Hard invariants
+
+- **Language:** code, docs, MCP tool names/descriptions, and logs in **English**. Desktop UI strings via shared **`en` | `es`** copy keys — do not hard-code UI copy in components.
+- **`packages/ui`** never imports crawl/scorer internals — only typed `AuditResult` (and related shared types).
+- **`packages/analysis`** owns fetch, rubric, probes, and orchestration; apps call it, they do not reimplement scoring.
+- **`packages/db`** stores audit data only. API keys stay in OS secure storage (desktop Settings); never in SQLite, the repo, or client-visible config files.
+- Desktop and MCP share `analysis` + `db` and the **same SQLite file** — do not fork business logic or data paths per surface.
+- Prefer extending types in `packages/shared` before duplicating shapes across packages.
+- UI follows **Geo Lens Editorial** (Stitch): themed shadcn + Lucide + self-hosted Manrope / Work Sans / Roboto Mono — not default shadcn chrome.
+- Keep modules small; kebab-case files; PascalCase types; camelCase functions.
+
+## Where to put new work
+
+| Change                                               | Put it in           |
+| ---------------------------------------------------- | ------------------- |
+| Types, copy keys, dimension ids                      | `packages/shared`   |
+| Crawl, scoring, LLM probes                           | `packages/analysis` |
+| Persistence / queries                                | `packages/db`       |
+| Screens, chrome, visual report                       | `packages/ui`       |
+| PDF/HTML export                                      | `packages/report`   |
+| Tauri commands, secure storage, installer/MCP bundle | `apps/desktop`      |
+| MCP tool handlers                                    | `apps/mcp`          |
+| Unit / integration tests                             | `<package>/tests/`  |
+
+## Testing
+
+- Put tests in a **`tests/`** folder inside each package or app (e.g. `packages/analysis/tests/`, `packages/shared/tests/`) — not co-located next to source files.
+- Prefer unit tests for scorers and pure helpers in `packages/analysis` / `packages/shared`.
+- Skip pixel-perfect UI tests unless behavior is non-trivial.
+
+Do not commit secrets. Do not commit unless the user asks. Keep [README.md](README.md) accurate when scripts or package boundaries change.
