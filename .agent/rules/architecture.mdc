@@ -13,7 +13,7 @@ alwaysApply: true
 - Persistence: **SQLite** via `packages/db` in a **shared** OS app data directory used by both desktop and MCP (no cloud API / Postgres in MVP)
 - LLM keys: user-supplied in Settings (OS secure storage); on-page audit runs without keys; MCP uses the same key access path
 - Code, docs, and MCP tool names/descriptions: **English**
-- Desktop UI language (`en` | `es`) via i18n in the desktop/UI layer — not in `packages/shared`
+- Desktop UI language (`en` | `es`) via i18n in **`apps/desktop`** — not in `packages/shared` or `packages/ui`
 
 ## Packages
 
@@ -22,14 +22,21 @@ alwaysApply: true
 | `packages/shared` | Types (`AuditInput`, `AuditResult`, `Finding`, `Impact`), dimension ids |
 | `packages/analysis` | Crawl + deterministic scorer + optional LLM probe + `runAudit()` |
 | `packages/db` | SQLite schema, migrations, save/list/get; no secrets in DB |
-| `packages/ui` | Screens: home, analyzing, result, action plan, history, settings |
+| `packages/ui` | Design system: tokens, fonts, styles, small primitives, UI utilities (`cn`) |
 | `packages/report` | HTML/PDF export from `AuditResult` |
-| `apps/desktop` | Tauri shell wiring UI ↔ analysis / db / report; bundles MCP binary; Copy MCP config |
+| `apps/desktop` | Screens, app shell/chrome, i18n; Tauri wiring to analysis / db / report; MCP binary; Copy MCP config |
 | `apps/mcp` | Stdio tools: `audit_url`, `probe_brand`, `list_audits`, `get_audit` (same data dir as desktop) |
+
+## UI boundary (`packages/ui` vs apps)
+
+- **`packages/ui`**: shared look — Button, Card, Input, SegmentedControl, ScoreHero, DimensionBar, GapCard, theme CSS. Props-only; no routing, persistence, or platform APIs
+- **`apps/desktop`**: screens (home, analyzing, result, action plan, history, settings), layout shells, navigation, i18n catalogs, and Tauri wiring
+- Desktop composes primitives from `@geo-lens/ui` so product screens stay in the app while buttons/cards/score chrome stay shared
+- Do not put full screens or app-only chrome in `packages/ui`
 
 ## Boundaries
 
-- `ui` never imports crawl/scorer internals — only typed `AuditResult` (and related shared types)
+- `ui` never imports crawl/scorer internals — only typed shared types when a primitive needs them (e.g. `ScoreBand`, `Impact`)
 - `analysis` owns fetch, rubric, probes, and orchestration; apps call it, they do not reimplement scoring
 - `db` stores audit data only — API keys stay in OS secure storage, never in SQLite
 - Desktop and MCP share `analysis` + `db` and the **same SQLite file**; do not fork business logic or data paths per surface
@@ -44,7 +51,8 @@ alwaysApply: true
 
 - Add cloud sync, accounts, Electron, or a remote API for MVP
 - Put secrets (API keys) in the database, repo, or client-visible config files
-- Put UI language/i18n catalogs in `packages/shared` — keep them in desktop/UI
+- Put UI language/i18n catalogs in `packages/shared` or `packages/ui` — keep them in `apps/desktop`
+- Put product screens or app shells in `packages/ui`
 - Let UI components scrape HTML or compute rubric scores themselves
 - Invent multi-engine fleets or full classic SEO (CWV/backlinks) in MVP
 

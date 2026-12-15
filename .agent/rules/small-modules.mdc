@@ -8,5 +8,5 @@ alwaysApply: true
 - Keep components and functions small, with a single clear responsibility.
 - Prefer splitting into focused files over growing one large file.
 - Extract helpers, hooks, and subcomponents when a unit does more than one job.
-- Keep crawl/fetch, scoring, LLM probes, UI screens, and DB access in separate modules — do not mix those concerns in one file.
+- Keep crawl/fetch, scoring, LLM probes, app screens, design-system primitives, and DB access in separate modules — do not mix those concerns in one file.
 - In `packages/analysis`, prefer focused files (`crawl`, `score`, `llm-probe`, `run-audit`) over one mega-orchestrator file that also renders UI or talks to SQLite.

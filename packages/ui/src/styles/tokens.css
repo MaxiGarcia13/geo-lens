@@ -94,8 +94,14 @@
   --ring: var(--color-primary);
   --success: var(--color-success);
   --success-foreground: var(--color-on-success);
+  --success-container: var(--color-success-container);
+  --success-container-foreground: var(--color-on-success-container);
   --warning: var(--color-warning);
   --warning-foreground: var(--color-on-warning);
+  --warning-container: var(--color-warning-container);
+  --warning-container-foreground: var(--color-on-warning-container);
+  --destructive-container: var(--color-error-container);
+  --destructive-container-foreground: var(--color-on-error-container);
 }
 
 .dark {

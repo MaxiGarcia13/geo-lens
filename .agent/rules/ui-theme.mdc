@@ -5,9 +5,9 @@ alwaysApply: true
 
 # UI theme
 
-## Product surfaces (`packages/ui`)
+## Product surfaces (apps)
 
-MVP screens, one job each:
+MVP screens live in **`apps/desktop`**, one job each — composed from `@geo-lens/ui` primitives:
 
 1. **Home** — brand + URL → Analyze
 2. **Analyzing** — plain-language progress steps (localized)
@@ -17,6 +17,12 @@ MVP screens, one job each:
 6. **Settings** — API keys, model defaults, and UI language (`en` | `es`)
 
 Export (HTML/PDF) lives in `packages/report`, triggered from result/history — not a separate cluttered marketing page.
+
+## Design system (`packages/ui`)
+
+- Tokens, fonts, and themed primitives (Button, Card, Input, score/gap chrome, …)
+- Keep components small and props-driven so the app can compose screens without baking layout into the design system
+- Do not add product screens, routing, or i18n catalogs here
 
 ## Score and gaps
 
@@ -35,7 +41,7 @@ Export (HTML/PDF) lives in `packages/report`, triggered from result/history — 
 ## Brand and copy
 
 - Product name: **Geo Lens**
-- Desktop UI supports **English** and **Spanish** via i18n in the desktop/UI layer
+- Desktop UI supports **English** and **Spanish** via i18n in `apps/desktop` (not in `packages/ui`)
 - First viewport of a screen: brand/context, primary action or score, short supporting text — no promo strips or stat-cluster clutter
 
 ## Do not

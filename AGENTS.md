@@ -16,15 +16,15 @@ Classic SEO suite (on-page, CWV, backlinks) is **post-MVP**; do not expand MVP s
 
 ## Monorepo layout
 
-| Path                | Role                                                                               |
-| ------------------- | ---------------------------------------------------------------------------------- |
-| `apps/desktop`      | Tauri shell, secure key storage, bundles MCP binary, Copy MCP config               |
-| `apps/mcp`          | Stdio MCP: `audit_url`, `probe_brand`, `list_audits`, `get_audit`                  |
-| `packages/shared`   | Types (`AuditInput`, `AuditResult`, `Finding`, …), dimension ids                   |
-| `packages/analysis` | Crawl, deterministic scorer, LLM probes, `runAudit()`                              |
-| `packages/db`       | SQLite schema, migrations, save/list/get — no secrets                              |
-| `packages/ui`       | Presentational screens + UI i18n (shadcn + Editorial); consumes typed results only |
-| `packages/report`   | HTML/PDF export from `AuditResult`                                                 |
+| Path                | Role                                                                                    |
+| ------------------- | --------------------------------------------------------------------------------------- |
+| `apps/desktop`      | Screens, app shell, i18n; Tauri; secure keys; bundles MCP binary; Copy MCP config       |
+| `apps/mcp`          | Stdio MCP: `audit_url`, `probe_brand`, `list_audits`, `get_audit`                       |
+| `packages/shared`   | Types (`AuditInput`, `AuditResult`, `Finding`, …), dimension ids                        |
+| `packages/analysis` | Crawl, deterministic scorer, LLM probes, `runAudit()`                                   |
+| `packages/db`       | SQLite schema, migrations, save/list/get — no secrets                                   |
+| `packages/ui`       | Design system: tokens, fonts, small primitives (shadcn + Editorial); no screens or i18n |
+| `packages/report`   | HTML/PDF export from `AuditResult`                                                      |
 
 Package manager: **pnpm** (`packageManager` in root `package.json`). Workspace: `apps/*`, `packages/*`.
 
@@ -42,8 +42,8 @@ pnpm phoenix      # clean + reinstall
 
 ## Hard invariants
 
-- **Language:** code, docs, MCP tool names/descriptions, and logs in **English**. Desktop UI language (`en` | `es`) lives in the desktop/UI layer (i18n) — not in `packages/shared`.
-- **`packages/ui`** never imports crawl/scorer internals — only typed `AuditResult` (and related shared types).
+- **Language:** code, docs, MCP tool names/descriptions, and logs in **English**. Desktop UI language (`en` | `es`) lives in **`apps/desktop`** (i18n) — not in `packages/shared` or `packages/ui`.
+- **`packages/ui`** is the design system only (primitives + styles). Screens, shells, and i18n catalogs live in **`apps/desktop`**. `ui` never imports crawl/scorer internals.
 - **`packages/analysis`** owns fetch, rubric, probes, and orchestration; apps call it, they do not reimplement scoring.
 - **`packages/db`** stores audit data only. API keys stay in OS secure storage (desktop Settings); never in SQLite, the repo, or client-visible config files.
 - Desktop and MCP share `analysis` + `db` and the **same SQLite file** — do not fork business logic or data paths per surface.
@@ -53,17 +53,18 @@ pnpm phoenix      # clean + reinstall
 
 ## Where to put new work
 
-| Change                                               | Put it in               |
-| ---------------------------------------------------- | ----------------------- |
-| Types, dimension ids                                 | `packages/shared`       |
-| UI strings / i18n (`en` \| `es`)                     | `packages/ui` / desktop |
-| Crawl, scoring, LLM probes                           | `packages/analysis`     |
-| Persistence / queries                                | `packages/db`           |
-| Screens, chrome, visual report                       | `packages/ui`           |
-| PDF/HTML export                                      | `packages/report`       |
-| Tauri commands, secure storage, installer/MCP bundle | `apps/desktop`          |
-| MCP tool handlers                                    | `apps/mcp`              |
-| Unit / integration tests                             | `<package>/tests/`      |
+| Change                                               | Put it in           |
+| ---------------------------------------------------- | ------------------- |
+| Types, dimension ids                                 | `packages/shared`   |
+| UI strings / i18n (`en` \| `es`)                     | `apps/desktop`      |
+| Crawl, scoring, LLM probes                           | `packages/analysis` |
+| Persistence / queries                                | `packages/db`       |
+| Design tokens, primitives, shared score/gap chrome   | `packages/ui`       |
+| Screens, app shell, navigation                       | `apps/desktop`      |
+| PDF/HTML export                                      | `packages/report`   |
+| Tauri commands, secure storage, installer/MCP bundle | `apps/desktop`      |
+| MCP tool handlers                                    | `apps/mcp`          |
+| Unit / integration tests                             | `<package>/tests/`  |
 
 ## Testing
 

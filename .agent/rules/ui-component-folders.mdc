@@ -50,15 +50,16 @@ export * from './button-variants.js';
 - Keep non-shareable helpers in the same folder; do **not** `export *` them from the folder or package index
 
 ```text
-components/app-shell/
-  app-shell.tsx      → public
-  nav-rail.tsx       → public
-  nav-item.tsx       → private to app-shell (omit from index)
-  locale-switcher.tsx → public (composes SegmentedControl)
+components/gap-card/
+  gap-card.tsx       → public
+  impact-badge.tsx   → public
+  impact-variants.ts → public (shared styling map)
   index.ts           → export * from public modules only
 ```
 
-Prefer shared primitives (`Button`, `SegmentedControl`, …) over one-off styled controls inside feature folders.
+`packages/ui` is the **design system** only — primitives, variants, and styles. Product screens, app shells, and i18n catalogs belong in **`apps/desktop`** (see architecture / monorepo-layout).
+
+Prefer shared primitives (`Button`, `SegmentedControl`, …) over one-off styled controls duplicated in the app.
 
 ## Naming
 

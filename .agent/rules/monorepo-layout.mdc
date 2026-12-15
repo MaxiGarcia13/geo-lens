@@ -9,13 +9,13 @@ alwaysApply: false
 ```text
 geo-lens/
 ├── apps/
-│   ├── desktop/     # Tauri 2 + React entry; secure key storage
-│   └── mcp/         # MCP server (stdio)
+│   ├── desktop/     # Screens, shell, i18n; Tauri; secure keys; bundles geo-lens-mcp
+│   └── mcp/         # MCP server (stdio); same app data dir as desktop
 ├── packages/
 │   ├── shared/      # Shared types + dimension ids
 │   ├── analysis/    # crawl + score + llm-probe + runAudit()
 │   ├── db/          # SQLite schema, migrations, queries
-│   ├── ui/          # Presentational screens, chrome, i18n
+│   ├── ui/          # Design system: tokens, primitives, styles
 │   └── report/      # HTML/PDF export
 ├── pnpm-workspace.yaml
 ├── turbo.json
@@ -27,17 +27,21 @@ geo-lens/
 | `packages/shared` | Shared types, dimension ids | Crawl logic, React, DB access, UI i18n |
 | `packages/analysis` | Fetch HTML/robots/schema/`llms.txt`, scoring, LLM probes, `runAudit` | UI components, SQLite, Tauri commands |
 | `packages/db` | Schema, migrations, list/get/save audits | Scoring, LLM calls, secrets |
-| `packages/ui` | Screens, visual chrome, UI i18n consuming `AuditResult` | Crawl internals, direct DB drivers |
+| `packages/ui` | Design tokens, fonts, small primitives, `cn` / style helpers | Screens, app shells, i18n catalogs, routing, DB/Tauri |
 | `packages/report` | Export builders from `AuditResult` | Live crawling or UI state |
-| `apps/desktop` | Tauri commands, window shell, secure storage bridge | Rubric math duplicated from analysis |
-| `apps/mcp` | MCP tool handlers calling analysis/db | Custom scoring forks |
+| `apps/desktop` | Screens, layout shell, i18n, Tauri commands, secure storage, MCP binary bundle | Rubric math duplicated from analysis; redesign of shared primitives |
+| `apps/mcp` | Stdio MCP handlers calling analysis/db; shared data dir | Custom scoring forks, separate DB path |
 
 ```text
-// ❌ BAD — UI imports crawler internals
-packages/ui/src/result-screen.tsx → packages/analysis/src/crawl.ts
+// ❌ BAD — design system imports crawler internals
+packages/ui → packages/analysis/src/crawl.ts
 
-// ✅ GOOD — UI only takes typed results
-packages/ui/src/result-screen.tsx → packages/shared (AuditResult)
+// ✅ GOOD — app screen takes typed results; composes ui primitives
+apps/desktop/src/screens/result-screen.tsx → @geo-lens/shared (AuditResult)
+apps/desktop/src/screens/result-screen.tsx → @geo-lens/ui (ScoreHero, GapCard)
+
+// ❌ BAD — full product screen inside the design system
+packages/ui/src/screens/result-screen.tsx
 
 // ❌ BAD — secrets in SQLite
 packages/db → store openaiApiKey
@@ -46,4 +50,4 @@ packages/db → store openaiApiKey
 apps/desktop → secure storage; analysis receives keys at call time
 ```
 
-Workspace packages depend inward toward `shared`. Do not create circular imports between `ui`, `analysis`, and `db`.
+Workspace packages depend inward toward `shared`. Do not create circular imports between `ui`, `analysis`, and `db`. Apps may depend on `ui`, `analysis`, `db`, `report`, and `shared`.

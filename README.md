@@ -54,15 +54,15 @@ Install the desktop app and you also get **`geo-lens-mcp`**. Cursor launches it 
 
 ## Monorepo map
 
-| Path                | Role                                               |
-| ------------------- | -------------------------------------------------- |
-| `apps/desktop`      | Tauri 2 shell, secure API keys, bundles MCP binary |
-| `apps/mcp`          | Local stdio MCP server (`geo-lens-mcp`)            |
-| `packages/shared`   | Shared types + dimension ids                       |
-| `packages/analysis` | Crawl, scorer, LLM probes, `runAudit()`            |
-| `packages/db`       | SQLite schema and save/list/get (no secrets)       |
-| `packages/ui`       | Screens (shadcn + Geo Lens Editorial theme)        |
-| `packages/report`   | HTML / PDF export from `AuditResult`               |
+| Path                | Role                                                               |
+| ------------------- | ------------------------------------------------------------------ |
+| `apps/desktop`      | Screens, shell, i18n; Tauri 2; secure API keys; bundles MCP binary |
+| `apps/mcp`          | Local stdio MCP server (`geo-lens-mcp`)                            |
+| `packages/shared`   | Shared types + dimension ids                                       |
+| `packages/analysis` | Crawl, scorer, LLM probes, `runAudit()`                            |
+| `packages/db`       | SQLite schema and save/list/get (no secrets)                       |
+| `packages/ui`       | Design system (shadcn + Geo Lens Editorial theme)                  |
+| `packages/report`   | HTML / PDF export from `AuditResult`                               |
 
 Package manager: **pnpm**. UI design source: Stitch _Geo Lens Editorial_ (tokens land in `packages/ui/DESIGN.md` as the UI is built).
 
