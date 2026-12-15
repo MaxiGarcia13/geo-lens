@@ -8,6 +8,7 @@ import {
   Input,
   Label,
 } from '@geo-lens/ui';
+import { useEffect } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
 import { useAuditStore } from '#/stores/audit-store.js';
@@ -16,6 +17,7 @@ import {
   auditHomePath,
   auditResultPath,
 } from '#/utils/audit-paths.js';
+import { HomeRecentAudits } from './home-recent-audits.js';
 
 export interface HomeScreenProps {
   className?: string;
@@ -24,16 +26,22 @@ export interface HomeScreenProps {
 export function HomeScreen({ className }: HomeScreenProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const brand = useAuditStore((state) => state.brand);
   const url = useAuditStore((state) => state.url);
   const includeAiVisibility = useAuditStore((state) => state.includeAiVisibility);
   const isRunning = useAuditStore((state) => state.isRunning);
   const auditError = useAuditStore((state) => state.auditError);
-  const setBrand = useAuditStore((state) => state.setBrand);
+  const historyItems = useAuditStore((state) => state.historyItems);
+  const historyLoaded = useAuditStore((state) => state.historyLoaded);
   const setUrl = useAuditStore((state) => state.setUrl);
   const setIncludeAiVisibility = useAuditStore((state) => state.setIncludeAiVisibility);
   const clearAuditError = useAuditStore((state) => state.clearAuditError);
   const runAudit = useAuditStore((state) => state.runAudit);
+  const loadHistory = useAuditStore((state) => state.loadHistory);
+  const openHistoryAudit = useAuditStore((state) => state.openHistoryAudit);
+
+  useEffect(() => {
+    void loadHistory();
+  }, [loadHistory]);
 
   async function handleSubmit() {
     clearAuditError();
@@ -44,8 +52,15 @@ export function HomeScreen({ className }: HomeScreenProps) {
       : auditHomePath());
   }
 
+  async function handleOpenRecent(id: string) {
+    const opened = await openHistoryAudit(id);
+    if (opened) {
+      void navigate(auditResultPath(id));
+    }
+  }
+
   return (
-    <div className={cn('flex w-full max-w-xl flex-col gap-8', className)}>
+    <div className={cn('flex w-full max-w-3xl flex-col gap-8', className)}>
       <div className="flex flex-col gap-2 text-center">
         <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground">
           {t('shell.brand')}
@@ -58,17 +73,6 @@ export function HomeScreen({ className }: HomeScreenProps) {
           <CardTitle>{t('home.title')}</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-6 p-6 pt-0">
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="home-brand">{t('home.brandLabel')}</Label>
-            <Input
-              id="home-brand"
-              value={brand}
-              placeholder={t('home.brandPlaceholder')}
-              autoComplete="organization"
-              onChange={(event) => setBrand(event.target.value)}
-            />
-          </div>
-
           <div className="flex flex-col gap-2">
             <Label htmlFor="home-url">{t('home.urlLabel')}</Label>
             <Input
@@ -107,7 +111,7 @@ export function HomeScreen({ className }: HomeScreenProps) {
           <Button
             type="button"
             size="lg"
-            disabled={isRunning || brand.trim() === '' || url.trim() === ''}
+            disabled={isRunning || url.trim() === ''}
             onClick={() => {
               void handleSubmit();
             }}
@@ -124,6 +128,14 @@ export function HomeScreen({ className }: HomeScreenProps) {
             </p>
           )
         : null}
+
+      <HomeRecentAudits
+        items={historyItems}
+        loaded={historyLoaded}
+        onOpen={(id) => {
+          void handleOpenRecent(id);
+        }}
+      />
     </div>
   );
 }

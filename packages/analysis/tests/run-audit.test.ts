@@ -54,6 +54,29 @@ describe('runAudit', () => {
     expect(fetchImpl).toHaveBeenCalled();
   });
 
+  it('derives brand from the URL when omitted', async () => {
+    const fetchImpl = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.endsWith('/robots.txt')) {
+        return textResponse(url, robots);
+      }
+      if (url.endsWith('/llms.txt')) {
+        return textResponse(url, llms);
+      }
+      return htmlResponse('https://www.acme.com/', pageHtml);
+    });
+
+    const result = await runAudit(
+      {
+        url: 'https://www.acme.com/',
+        includeAiVisibility: false,
+      },
+      { fetchImpl },
+    );
+
+    expect(result.input.brand).toBe('Acme');
+  });
+
   it('rejects empty and non-http URLs', async () => {
     await expect(
       runAudit({ url: '   ', brand: 'Acme', includeAiVisibility: false }),

@@ -19,6 +19,8 @@ export function createOpenAiCompatibleClient(
     baseURL: options.baseUrl,
     fetch: options.fetchImpl,
     defaultHeaders: options.headers,
+    // Desktop/Vite run in a webview; keys stay in the user's local secure store.
+    dangerouslyAllowBrowser: true,
   });
 
   return {

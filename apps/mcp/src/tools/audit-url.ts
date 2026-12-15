@@ -5,7 +5,7 @@ import { toolError, toolJson } from '../format.js';
 
 export interface AuditUrlArgs {
   url: string;
-  brand: string;
+  brand?: string;
   includeAiVisibility?: boolean;
 }
 

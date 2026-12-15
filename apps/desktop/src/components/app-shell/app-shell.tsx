@@ -15,12 +15,12 @@ export function AppShell({
   className,
 }: AppShellProps) {
   return (
-    <div className={cn('flex min-h-screen bg-background', className)}>
+    <div className={cn('flex h-dvh overflow-hidden bg-background', className)}>
       <NavRail />
 
-      <div className="flex min-h-screen min-w-0 flex-1 flex-col">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         <TopBar mcpReady={mcpReady} />
-        <main className="flex flex-1 flex-col items-center px-8 py-10">
+        <main className="flex min-h-0 flex-1 flex-col items-center overflow-y-auto px-8 py-10">
           {children}
         </main>
       </div>

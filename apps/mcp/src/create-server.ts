@@ -18,7 +18,10 @@ export function createGeoLensMcpServer(): McpServer {
         'Crawl a URL, score GEO/AEO site readiness, optionally probe AI visibility, and save the audit to local SQLite.',
       inputSchema: {
         url: z.string().describe('Website URL to audit'),
-        brand: z.string().describe('Brand name to evaluate'),
+        brand: z
+          .string()
+          .optional()
+          .describe('Optional brand name; defaults from the URL hostname'),
         includeAiVisibility: z
           .boolean()
           .optional()

@@ -1,6 +1,7 @@
 import type { AuditInput, AuditResult } from '@geo-lens/shared';
 import type { FetchHtmlOptions } from './crawl/fetch-html.js';
 import type { LlmProbeCredentials } from './llm-probe/types.js';
+import { brandFromUrl } from '@geo-lens/shared';
 import { collectSiteSignals } from './crawl/collect-site-signals.js';
 import { crawlPageHtml } from './crawl/crawl-page-html.js';
 import { hasAnyApiKey } from './llm-probe/has-any-api-key.js';
@@ -18,7 +19,7 @@ export interface RunAuditOptions extends FetchHtmlOptions {
 }
 
 export async function runAudit(
-  input: AuditInput,
+  input: Omit<AuditInput, 'brand'> & { brand?: string },
   options: RunAuditOptions = {},
 ): Promise<AuditResult> {
   const {
@@ -28,6 +29,7 @@ export async function runAudit(
     ...fetchOptions
   } = options;
   const url = normalizeAuditUrl(input.url);
+  const brand = input.brand?.trim() || brandFromUrl(url);
 
   onProgress?.('crawl');
   const page = await crawlPageHtml(url, fetchOptions);
@@ -50,7 +52,7 @@ export async function runAudit(
   if (shouldProbe && llmCredentials) {
     onProgress?.('probe');
     const probeResult = await runLlmProbes({
-      brand: input.brand.trim(),
+      brand,
       url,
       credentials: llmCredentials,
       fetchImpl: fetchOptions.fetchImpl,
@@ -77,8 +79,9 @@ export async function runAudit(
 
   return {
     input: {
-      ...input,
       url,
+      brand,
+      includeAiVisibility: input.includeAiVisibility,
     },
     score,
     verdict,

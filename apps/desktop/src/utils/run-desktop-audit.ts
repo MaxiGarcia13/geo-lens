@@ -10,7 +10,7 @@ export interface RunDesktopAuditOptions {
 }
 
 export async function runDesktopAudit(
-  input: AuditInput,
+  input: Omit<AuditInput, 'brand'> & { brand?: string },
   options: RunDesktopAuditOptions = {},
 ): Promise<AuditResult> {
   const fetchImpl = await resolveFetchImpl();

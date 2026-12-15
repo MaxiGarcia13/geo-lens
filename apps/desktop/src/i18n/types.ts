@@ -17,12 +17,19 @@ export interface DesktopMessages {
   home: {
     title: string;
     description: string;
-    brandLabel: string;
-    brandPlaceholder: string;
     urlLabel: string;
     urlPlaceholder: string;
     includeAiLabel: string;
     submitLabel: string;
+    recentTitle: string;
+    viewHistory: string;
+    recentEmpty: string;
+    colBrand: string;
+    colScore: string;
+    colChecked: string;
+    colAction: string;
+    scoreValue: string;
+    openLabel: string;
   };
   analyzing: {
     title: string;

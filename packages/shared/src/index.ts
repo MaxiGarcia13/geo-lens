@@ -1,6 +1,7 @@
 export type { AiEvidence } from './ai-evidence.js';
 export type { AuditInput } from './audit-input.js';
 export type { AuditResult } from './audit-result.js';
+export { brandFromUrl } from './brand-from-url.js';
 export {
   DIMENSION_IDS,
   type DimensionId,
