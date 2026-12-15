@@ -8,8 +8,8 @@ import {
   Input,
   Label,
 } from '@geo-lens/ui';
-import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router';
+import { Trans, useTranslation } from 'react-i18next';
+import { Link, useNavigate } from 'react-router';
 import { useAuditStore } from '#/stores/audit-store.js';
 
 export interface HomeScreenProps {
@@ -74,15 +74,28 @@ export function HomeScreen({ className }: HomeScreenProps) {
             />
           </div>
 
-          <label className="flex items-center gap-2 text-sm text-foreground">
+          <div className="flex items-center gap-2 text-sm text-foreground">
             <input
+              id="home-include-ai"
               type="checkbox"
               checked={includeAiVisibility}
               onChange={(event) => setIncludeAiVisibility(event.target.checked)}
-              className="size-4 rounded-sm border border-input accent-primary"
+              className="size-4 shrink-0 rounded-sm border border-input accent-primary"
             />
-            {t('home.includeAiLabel')}
-          </label>
+            <span>
+              <Trans
+                i18nKey="home.includeAiLabel"
+                components={{
+                  keysLink: (
+                    <Link
+                      to="/settings/api-keys"
+                      className="underline-offset-2 transition-colors duration-100 ease-out hover:underline"
+                    />
+                  ),
+                }}
+              />
+            </span>
+          </div>
 
           <Button
             type="button"

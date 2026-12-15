@@ -22,7 +22,7 @@ export const es = {
     brandPlaceholder: 'Acme',
     urlLabel: 'URL del sitio',
     urlPlaceholder: 'https://ejemplo.com',
-    includeAiLabel: 'También medir visibilidad en IA (necesita claves API)',
+    includeAiLabel: 'También medir visibilidad en IA (necesita <keysLink>claves API</keysLink>)',
     submitLabel: 'Ejecutar auditoría GEO y AEO',
   },
   analyzing: {
