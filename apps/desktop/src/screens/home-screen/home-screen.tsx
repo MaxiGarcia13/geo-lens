@@ -1,23 +1,19 @@
-import {
-  Button,
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  cn,
-  Input,
-  Label,
-} from '@geo-lens/ui';
-import { useEffect } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
-import { Link, useNavigate } from 'react-router';
+import { brandFromUrl } from '@geo-lens/shared';
+import { cn } from '@geo-lens/ui';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router';
 import { useAuditStore } from '#/stores/audit-store.js';
 import {
   auditAnalyzingPath,
   auditHomePath,
   auditResultPath,
 } from '#/utils/audit-paths.js';
+import { HomeAiOptionsForm } from './home-ai-options-form.js';
 import { HomeRecentAudits } from './home-recent-audits.js';
+import { HomeUrlForm } from './home-url-form.js';
+
+type HomeStep = 'url' | 'options';
 
 export interface HomeScreenProps {
   className?: string;
@@ -26,13 +22,16 @@ export interface HomeScreenProps {
 export function HomeScreen({ className }: HomeScreenProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const [step, setStep] = useState<HomeStep>('url');
   const url = useAuditStore((state) => state.url);
+  const brand = useAuditStore((state) => state.brand);
   const includeAiVisibility = useAuditStore((state) => state.includeAiVisibility);
   const isRunning = useAuditStore((state) => state.isRunning);
   const auditError = useAuditStore((state) => state.auditError);
   const historyItems = useAuditStore((state) => state.historyItems);
   const historyLoaded = useAuditStore((state) => state.historyLoaded);
   const setUrl = useAuditStore((state) => state.setUrl);
+  const setBrand = useAuditStore((state) => state.setBrand);
   const setIncludeAiVisibility = useAuditStore((state) => state.setIncludeAiVisibility);
   const clearAuditError = useAuditStore((state) => state.clearAuditError);
   const runAudit = useAuditStore((state) => state.runAudit);
@@ -50,6 +49,7 @@ export function HomeScreen({ className }: HomeScreenProps) {
     void navigate(auditId
       ? auditResultPath(auditId)
       : auditHomePath());
+    setStep('url');
   }
 
   async function handleOpenRecent(id: string) {
@@ -68,58 +68,40 @@ export function HomeScreen({ className }: HomeScreenProps) {
         <p className="text-base text-muted-foreground">{t('home.description')}</p>
       </div>
 
-      <Card>
-        <CardHeader className="gap-2 p-6">
-          <CardTitle>{t('home.title')}</CardTitle>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-6 p-6 pt-0">
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="home-url">{t('home.urlLabel')}</Label>
-            <Input
-              id="home-url"
-              type="url"
-              value={url}
-              placeholder={t('home.urlPlaceholder')}
-              autoComplete="url"
-              onChange={(event) => setUrl(event.target.value)}
+      {step === 'url'
+        ? (
+            <HomeUrlForm
+              url={url}
+              disabled={isRunning}
+              onUrlChange={setUrl}
+              onContinue={() => {
+                clearAuditError();
+                if (brand.trim() === '') {
+                  setBrand(brandFromUrl(url.trim()));
+                }
+                setStep('options');
+              }}
             />
-          </div>
-
-          <div className="flex items-center gap-2 text-sm text-foreground">
-            <input
-              id="home-include-ai"
-              type="checkbox"
-              checked={includeAiVisibility}
-              onChange={(event) => setIncludeAiVisibility(event.target.checked)}
-              className="size-4 shrink-0 rounded-sm border border-input accent-primary"
+          )
+        : (
+            <HomeAiOptionsForm
+              url={url}
+              brand={brand}
+              includeAiVisibility={includeAiVisibility}
+              disabled={isRunning}
+              onBrandChange={setBrand}
+              onIncludeAiVisibilityChange={(include) => {
+                setIncludeAiVisibility(include);
+                if (include && brand.trim() === '') {
+                  setBrand(brandFromUrl(url.trim()));
+                }
+              }}
+              onBack={() => setStep('url')}
+              onSubmit={() => {
+                void handleSubmit();
+              }}
             />
-            <span>
-              <Trans
-                i18nKey="home.includeAiLabel"
-                components={{
-                  keysLink: (
-                    <Link
-                      to="/settings/api-keys"
-                      className="font-medium text-primary underline underline-offset-2 transition-colors duration-100 ease-out hover:text-primary/80"
-                    />
-                  ),
-                }}
-              />
-            </span>
-          </div>
-
-          <Button
-            type="button"
-            size="lg"
-            disabled={isRunning || url.trim() === ''}
-            onClick={() => {
-              void handleSubmit();
-            }}
-          >
-            {t('home.submitLabel')}
-          </Button>
-        </CardContent>
-      </Card>
+          )}
 
       {auditError
         ? (

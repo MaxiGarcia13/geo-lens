@@ -19,7 +19,14 @@ export interface DesktopMessages {
     description: string;
     urlLabel: string;
     urlPlaceholder: string;
+    continueLabel: string;
+    step2Title: string;
+    step2Description: string;
     includeAiLabel: string;
+    brandLabel: string;
+    brandPlaceholder: string;
+    brandHint: string;
+    brandRequired: string;
     submitLabel: string;
     recentTitle: string;
     viewHistory: string;

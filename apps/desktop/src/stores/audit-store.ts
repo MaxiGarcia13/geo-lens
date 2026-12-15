@@ -7,6 +7,7 @@ import { runDesktopAudit } from '#/utils/run-desktop-audit.js';
 
 interface AuditState {
   url: string;
+  brand: string;
   includeAiVisibility: boolean;
   activeStepId: AuditProgressStep;
   result: AuditResult | null;
@@ -15,6 +16,7 @@ interface AuditState {
   historyItems: AuditListItem[];
   historyLoaded: boolean;
   setUrl: (url: string) => void;
+  setBrand: (brand: string) => void;
   setIncludeAiVisibility: (include: boolean) => void;
   clearAuditError: () => void;
   runAudit: () => Promise<string | null>;
@@ -24,6 +26,7 @@ interface AuditState {
 
 export const useAuditStore = create<AuditState>((set, get) => ({
   url: '',
+  brand: '',
   includeAiVisibility: false,
   activeStepId: 'crawl',
   result: null,
@@ -32,10 +35,11 @@ export const useAuditStore = create<AuditState>((set, get) => ({
   historyItems: [],
   historyLoaded: false,
   setUrl: (url) => set({ url }),
+  setBrand: (brand) => set({ brand }),
   setIncludeAiVisibility: (includeAiVisibility) => set({ includeAiVisibility }),
   clearAuditError: () => set({ auditError: null }),
   runAudit: async () => {
-    const { url, includeAiVisibility } = get();
+    const { url, brand, includeAiVisibility } = get();
     set({
       auditError: null,
       activeStepId: 'crawl',
@@ -47,6 +51,9 @@ export const useAuditStore = create<AuditState>((set, get) => ({
       const result = await runDesktopAudit(
         {
           url: url.trim(),
+          brand: includeAiVisibility
+            ? brand.trim()
+            : undefined,
           includeAiVisibility,
         },
         {
@@ -93,6 +100,7 @@ export const useAuditStore = create<AuditState>((set, get) => ({
       set({
         result,
         url: result.input.url,
+        brand: result.input.brand,
         includeAiVisibility: result.input.includeAiVisibility,
         auditError: null,
       });

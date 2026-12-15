@@ -9,7 +9,7 @@ import {
   GuideScreen,
 } from '#/screens/guide-screen/index.js';
 import { HistoryScreen } from '#/screens/history-screen.js';
-import { HomeScreen } from '#/screens/home-screen.js';
+import { HomeScreen } from '#/screens/home-screen/index.js';
 import { ResultScreen } from '#/screens/result-screen/index.js';
 import {
   SettingsApiKeysPanel,
