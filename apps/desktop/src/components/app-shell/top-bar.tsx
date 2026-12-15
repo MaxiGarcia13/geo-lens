@@ -1,7 +1,6 @@
 import type { AppLocale } from './types.js';
-import { cn } from '#/utils/cn.js';
+import { cn, StatusChip } from '@geo-lens/ui';
 import { LocaleSwitcher } from './locale-switcher.js';
-import { StatusChip } from './status-chip.js';
 
 export interface TopBarProps {
   title: string;

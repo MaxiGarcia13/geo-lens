@@ -12,9 +12,14 @@
     "@geo-lens/db": "workspace:*",
     "@geo-lens/report": "workspace:*",
     "@geo-lens/shared": "workspace:*",
-    "@geo-lens/ui": "workspace:*"
+    "@geo-lens/ui": "workspace:*",
+    "lucide-react": "^1.92.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "typescript": "~6.0.3"
   }
 }

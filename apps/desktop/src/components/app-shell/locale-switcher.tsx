@@ -2,7 +2,7 @@ import type { AppLocale } from './types.js';
 import {
   SegmentedControl,
   SegmentedControlItem,
-} from '#/components/segmented-control/index.js';
+} from '@geo-lens/ui';
 
 export interface LocaleSwitcherProps {
   locale: AppLocale;

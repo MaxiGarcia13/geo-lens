@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
-import { cn } from '#/utils/cn.js';
-import { Button } from '../button/index.js';
+import { Button, cn } from '@geo-lens/ui';
 
 export interface NavItemProps {
   label: string;

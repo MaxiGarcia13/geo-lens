@@ -1,7 +1,6 @@
 import type { AppNavId } from './types.js';
+import { Button, cn } from '@geo-lens/ui';
 import { Database, Globe, History, KeyRound, Radar } from 'lucide-react';
-import { cn } from '#/utils/cn.js';
-import { Button } from '../button/index.js';
 import { NavItem } from './nav-item.js';
 
 export interface NavRailProps {

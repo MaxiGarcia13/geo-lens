@@ -1,4 +1,3 @@
-export * from './components/app-shell/index.js';
 export * from './components/button/index.js';
 export * from './components/card/index.js';
 export * from './components/dimension-bar/index.js';
@@ -8,4 +7,5 @@ export * from './components/label.js';
 export * from './components/score-band-badge/index.js';
 export * from './components/score-hero/index.js';
 export * from './components/segmented-control/index.js';
+export * from './components/status-chip/index.js';
 export * from './utils/cn.js';

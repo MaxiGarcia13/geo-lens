@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { AppLocale, AppNavId, AppShellLabels } from './types.js';
-import { cn } from '#/utils/cn.js';
+import { cn } from '@geo-lens/ui';
 import { NavRail } from './nav-rail.js';
 import { TopBar } from './top-bar.js';
 
