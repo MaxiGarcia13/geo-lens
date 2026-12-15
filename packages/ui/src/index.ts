@@ -1,17 +1,7 @@
-export {
-  Button,
-  type ButtonProps,
-  type ButtonVariantProps,
-  buttonVariants,
-} from './components/button/index.js';
-export {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from './components/card.js';
-export { Input, type InputProps } from './components/input.js';
-export { Label } from './components/label.js';
-export { cn } from './utils/cn.js';
+export * from './components/app-shell/index.js';
+export * from './components/button/index.js';
+export * from './components/card/index.js';
+export * from './components/input.js';
+export * from './components/label.js';
+export * from './components/segmented-control/index.js';
+export * from './utils/cn.js';
