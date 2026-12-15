@@ -1,0 +1,20 @@
+{
+  "name": "@geo-lens/desktop",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json",
+    "clean": "rm -rf node_modules dist .turbo *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@geo-lens/analysis": "workspace:*",
+    "@geo-lens/db": "workspace:*",
+    "@geo-lens/report": "workspace:*",
+    "@geo-lens/shared": "workspace:*",
+    "@geo-lens/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

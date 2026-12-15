@@ -1,0 +1,22 @@
+{
+  "name": "@geo-lens/mcp",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "bin": {
+    "geo-lens-mcp": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json",
+    "clean": "rm -rf node_modules dist .turbo *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@geo-lens/analysis": "workspace:*",
+    "@geo-lens/db": "workspace:*",
+    "@geo-lens/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^5.9.3"
+  }
+}
