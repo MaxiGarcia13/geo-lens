@@ -1,7 +1,7 @@
 node_modules
 dist
 .turbo
-tsconfig.tsbuildinfo
+*.tsbuildinfo
 *.local
 .DS_Store
 
