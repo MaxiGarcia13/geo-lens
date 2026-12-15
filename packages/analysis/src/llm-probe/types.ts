@@ -23,7 +23,7 @@ export interface LlmProbeRequest {
 }
 
 export interface LlmProbeResult {
-  score: number;
+  score: number | null;
   verdict: string;
   evidence: AiEvidence[];
   findings: Finding[];

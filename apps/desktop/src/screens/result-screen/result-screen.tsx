@@ -1,5 +1,5 @@
 import type { DimensionId, Impact, ScoreBand } from '@geo-lens/shared';
-import { scoreBandFromScore } from '@geo-lens/shared';
+import { isSiteGapFinding, scoreBandFromScore } from '@geo-lens/shared';
 import {
   Button,
   cn,
@@ -13,8 +13,10 @@ import { ScreenShell } from '#/components/app-shell/screen-shell.js';
 import { useRoutedAudit } from '#/hooks/use-routed-audit.js';
 import { auditActionPlanPath, auditHomePath } from '#/utils/audit-paths.js';
 import { exportAuditReport } from '#/utils/export-audit-report.js';
+import { localizeFinding } from '#/utils/localize-finding.js';
 import { rankFindingsByImpact } from '#/utils/rank-findings-by-impact.js';
 import { AiEvidenceCard } from './ai-evidence-card.js';
+import { AiProbeNotice } from './ai-probe-notice.js';
 
 const TOP_GAP_COUNT = 3;
 
@@ -40,8 +42,10 @@ export function ResultScreen({ className }: ResultScreenProps) {
   const bandLabels = t('result.bandLabels', { returnObjects: true }) as Record<ScoreBand, string>;
   const dimensionLabels = t('dimensionLabels', { returnObjects: true }) as Record<DimensionId, string>;
   const impactLabels = t('result.impactLabels', { returnObjects: true }) as Record<Impact, string>;
-  const topGaps = rankFindingsByImpact(auditResult.findings).slice(0, TOP_GAP_COUNT);
+  const siteGaps = rankFindingsByImpact(auditResult.findings.filter(isSiteGapFinding));
+  const topGaps = siteGaps.slice(0, TOP_GAP_COUNT);
   const evidence = auditResult.aiEvidence ?? [];
+  const aiProbeFailed = auditResult.findings.some((finding) => finding.id === 'ai-probe-empty');
 
   async function handleExport(format: 'html' | 'pdf') {
     await exportAuditReport(auditResult, format, {
@@ -82,8 +86,14 @@ export function ResultScreen({ className }: ResultScreenProps) {
               key={dimension.id}
               label={dimensionLabels[dimension.id]}
               score={dimension.score}
+              valueLabel={dimension.score == null
+                ? t('result.dimensionUnmeasured')
+                : undefined}
             />
           ))}
+          {aiProbeFailed
+            ? <AiProbeNotice />
+            : null}
         </section>
 
         {topGaps.length > 0
@@ -93,15 +103,18 @@ export function ResultScreen({ className }: ResultScreenProps) {
                   {t('result.gapsTitle')}
                 </h2>
                 <div className="flex flex-col gap-4">
-                  {topGaps.map((finding) => (
-                    <GapCard
-                      key={finding.id}
-                      impact={finding.impact}
-                      impactLabel={impactLabels[finding.impact]}
-                      problem={finding.problem}
-                      whatToDo={finding.whatToDo}
-                    />
-                  ))}
+                  {topGaps.map((finding) => {
+                    const copy = localizeFinding(finding, t);
+                    return (
+                      <GapCard
+                        key={finding.id}
+                        impact={finding.impact}
+                        impactLabel={impactLabels[finding.impact]}
+                        problem={copy.problem}
+                        whatToDo={copy.whatToDo}
+                      />
+                    );
+                  })}
                 </div>
               </section>
             )

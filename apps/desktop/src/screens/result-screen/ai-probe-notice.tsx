@@ -1,0 +1,34 @@
+import { cn } from '@geo-lens/ui';
+import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
+
+export interface AiProbeNoticeProps {
+  className?: string;
+}
+
+export function AiProbeNotice({ className }: AiProbeNoticeProps) {
+  const { t } = useTranslation();
+
+  return (
+    <aside
+      role="status"
+      className={cn(
+        'flex w-full flex-col gap-2 rounded-md border border-border bg-muted/60 p-4',
+        className,
+      )}
+    >
+      <p className="text-sm font-medium text-foreground">
+        {t('findings.ai-probe-empty.problem')}
+      </p>
+      <p className="text-sm text-muted-foreground">
+        {t('findings.ai-probe-empty.whatToDo')}
+      </p>
+      <Link
+        to="/settings/api-keys"
+        className="w-fit text-sm font-medium text-primary underline underline-offset-2 transition-colors duration-100 ease-out hover:text-primary/80"
+      >
+        {t('result.aiProbeKeysLink')}
+      </Link>
+    </aside>
+  );
+}

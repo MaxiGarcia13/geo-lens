@@ -1,5 +1,6 @@
 import type { AuditResult } from '@geo-lens/shared';
 import type { ReportLabels } from './report-labels.js';
+import { isSiteGapFinding } from '@geo-lens/shared';
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 import {
   DEFAULT_REPORT_LABELS,
@@ -76,17 +77,18 @@ export async function buildAuditReportPdf(
   drawText(labels.dimensionsTitle, 14, true);
   for (const dimension of result.dimensions) {
     drawText(
-      `${labels.dimensionLabels[dimension.id]}: ${dimension.score}`,
+      `${labels.dimensionLabels[dimension.id]}: ${dimension.score ?? '—'}`,
       11,
     );
   }
   y -= lineGap;
 
+  const siteGaps = result.findings.filter(isSiteGapFinding);
   drawText(labels.gapsTitle, 14, true);
-  if (result.findings.length === 0) {
+  if (siteGaps.length === 0) {
     drawText('No gaps recorded.', 11, false, rgb(0.24, 0.29, 0.28));
   } else {
-    for (const finding of result.findings) {
+    for (const finding of siteGaps) {
       drawText(labels.impactLabels[finding.impact], 9, true, rgb(0.66, 0.22, 0.09));
       drawText(finding.problem, 11, true);
       drawText(finding.whatToDo, 11);

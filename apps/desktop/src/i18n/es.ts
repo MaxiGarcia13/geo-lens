@@ -66,6 +66,8 @@ export const es = {
     reportTitle: 'Informe de auditoría Geo Lens',
     reportScoreLabel: 'Puntuación general',
     reportDimensionsTitle: 'Dimensiones',
+    dimensionUnmeasured: 'Sin medir',
+    aiProbeKeysLink: 'Abrir ajustes de claves API',
     evidence: {
       promptLabel: 'Prompt',
       answerLabel: 'Fragmento de respuesta',
@@ -73,6 +75,23 @@ export const es = {
       brandNotMentioned: 'Marca no mencionada',
       domainCited: 'Dominio citado',
       domainNotCited: 'Dominio no citado',
+    },
+  },
+  findings: {
+    'ai-probe-empty': {
+      problem: 'No se pudo medir la visibilidad en IA.',
+      whatToDo:
+        'Ninguno de los proveedores de IA configurados devolvió una respuesta. Revisa tus claves API en Ajustes y vuelve a ejecutar la auditoría con la visibilidad en IA activada.',
+    },
+    'brand-not-mentioned': {
+      problem: 'Las respuestas de IA sondeadas no mencionaron esta marca.',
+      whatToDo:
+        'Publica páginas claras de entidad de marca y gana menciones de terceros de las que los modelos puedan aprender.',
+    },
+    'domain-not-cited': {
+      problem: 'Los modelos mencionaron la marca pero no citaron el sitio.',
+      whatToDo:
+        'Refuerza las señales del dominio oficial (About, schema, llms.txt) para que las respuestas puedan citar tu URL.',
     },
   },
   actionPlan: {

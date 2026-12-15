@@ -66,6 +66,8 @@ export const en = {
     reportTitle: 'Geo Lens audit report',
     reportScoreLabel: 'Overall score',
     reportDimensionsTitle: 'Dimensions',
+    dimensionUnmeasured: 'Not measured',
+    aiProbeKeysLink: 'Open API keys settings',
     evidence: {
       promptLabel: 'Prompt',
       answerLabel: 'Answer snippet',
@@ -73,6 +75,23 @@ export const en = {
       brandNotMentioned: 'Brand not mentioned',
       domainCited: 'Domain cited',
       domainNotCited: 'Domain not cited',
+    },
+  },
+  findings: {
+    'ai-probe-empty': {
+      problem: 'AI visibility could not be measured.',
+      whatToDo:
+        'None of the configured AI providers returned an answer. Check your API keys in Settings, then run the audit again with AI visibility enabled.',
+    },
+    'brand-not-mentioned': {
+      problem: 'Probed AI answers did not mention this brand.',
+      whatToDo:
+        'Publish clear brand entity pages and earn third-party mentions AI models can learn from.',
+    },
+    'domain-not-cited': {
+      problem: 'Models mentioned the brand but did not cite the site.',
+      whatToDo:
+        'Strengthen official domain signals (About, schema, llms.txt) so answers can cite your URL.',
     },
   },
   actionPlan: {

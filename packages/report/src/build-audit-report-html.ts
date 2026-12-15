@@ -1,5 +1,6 @@
 import type { AuditResult } from '@geo-lens/shared';
 import type { ReportLabels } from './report-labels.js';
+import { isSiteGapFinding } from '@geo-lens/shared';
 import { escapeHtml } from './escape-html.js';
 import {
   DEFAULT_REPORT_LABELS,
@@ -28,7 +29,8 @@ export function buildAuditReportHtml(
   };
 
   const evidence = result.aiEvidence ?? [];
-  const findingsHtml = result.findings.map((finding) => `
+  const siteGaps = result.findings.filter(isSiteGapFinding);
+  const findingsHtml = siteGaps.map((finding) => `
     <article class="gap">
       <p class="impact">${escapeHtml(labels.impactLabels[finding.impact])}</p>
       <h3>${escapeHtml(finding.problem)}</h3>
@@ -39,7 +41,7 @@ export function buildAuditReportHtml(
   const dimensionsHtml = result.dimensions.map((dimension) => `
     <li>
       <span>${escapeHtml(labels.dimensionLabels[dimension.id])}</span>
-      <strong>${dimension.score}</strong>
+      <strong>${dimension.score ?? '—'}</strong>
     </li>
   `).join('\n');
 

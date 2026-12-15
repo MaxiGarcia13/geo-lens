@@ -64,6 +64,8 @@ export interface DesktopMessages {
     reportTitle: string;
     reportScoreLabel: string;
     reportDimensionsTitle: string;
+    dimensionUnmeasured: string;
+    aiProbeKeysLink: string;
     evidence: {
       promptLabel: string;
       answerLabel: string;
@@ -71,6 +73,20 @@ export interface DesktopMessages {
       brandNotMentioned: string;
       domainCited: string;
       domainNotCited: string;
+    };
+  };
+  findings: {
+    'ai-probe-empty': {
+      problem: string;
+      whatToDo: string;
+    };
+    'brand-not-mentioned': {
+      problem: string;
+      whatToDo: string;
+    };
+    'domain-not-cited': {
+      problem: string;
+      whatToDo: string;
     };
   };
   actionPlan: {

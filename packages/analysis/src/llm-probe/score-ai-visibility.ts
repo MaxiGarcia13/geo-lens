@@ -5,7 +5,7 @@ import { aiVisibilityVerdict } from '../score/ai-visibility-verdict.js';
 export function scoreAiVisibility(evidence: AiEvidence[]): LlmProbeResult {
   if (evidence.length === 0) {
     return {
-      score: 0,
+      score: null,
       verdict: aiVisibilityVerdict(0),
       evidence: [],
       findings: [
@@ -54,8 +54,9 @@ function missingProbeFinding(): Finding {
     id: 'ai-probe-empty',
     dimensionId: 'ai-visibility',
     impact: 'high',
-    problem: 'AI visibility probes returned no usable answers.',
-    whatToDo: 'Check API keys and model settings, then run the audit again with AI visibility enabled.',
+    problem: 'AI visibility could not be measured.',
+    whatToDo:
+      'None of the configured AI providers returned an answer. Check your API keys in Settings, then run the audit again with AI visibility enabled.',
     status: 'pending',
   };
 }

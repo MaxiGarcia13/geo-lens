@@ -15,6 +15,7 @@ export {
   type FindingStatus,
 } from './finding.js';
 export { type Impact, IMPACT_LEVELS } from './impact.js';
+export { isSiteGapFinding } from './is-site-gap-finding.js';
 export {
   SCORE_BAND_THRESHOLDS,
   SCORE_BANDS,

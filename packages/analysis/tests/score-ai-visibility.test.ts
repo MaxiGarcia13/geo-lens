@@ -2,6 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { scoreAiVisibility } from '../src/llm-probe/score-ai-visibility.js';
 
 describe('scoreAiVisibility', () => {
+  it('marks visibility as unmeasured when no answers were collected', () => {
+    const result = scoreAiVisibility([]);
+
+    expect(result.score).toBeNull();
+    expect(result.evidence).toEqual([]);
+    expect(result.findings.some((finding) => finding.id === 'ai-probe-empty')).toBe(true);
+  });
+
   it('scores mention and citation rates', () => {
     const result = scoreAiVisibility([
       {
