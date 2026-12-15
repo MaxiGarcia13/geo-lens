@@ -16,15 +16,15 @@ Classic SEO suite (on-page, CWV, backlinks) is **post-MVP**; do not expand MVP s
 
 ## Monorepo layout
 
-| Path                | Role                                                                              |
-| ------------------- | --------------------------------------------------------------------------------- |
-| `apps/desktop`      | Tauri shell, secure key storage, bundles MCP binary, Copy MCP config              |
-| `apps/mcp`          | Stdio MCP: `audit_url`, `probe_brand`, `list_audits`, `get_audit`                 |
-| `packages/shared`   | Types (`AuditInput`, `AuditResult`, `Finding`, …), dimension ids                  |
-| `packages/analysis` | Crawl, deterministic scorer, LLM probes, `runAudit()`                             |
-| `packages/db`       | SQLite schema, migrations, save/list/get — no secrets                             |
+| Path                | Role                                                                               |
+| ------------------- | ---------------------------------------------------------------------------------- |
+| `apps/desktop`      | Tauri shell, secure key storage, bundles MCP binary, Copy MCP config               |
+| `apps/mcp`          | Stdio MCP: `audit_url`, `probe_brand`, `list_audits`, `get_audit`                  |
+| `packages/shared`   | Types (`AuditInput`, `AuditResult`, `Finding`, …), dimension ids                   |
+| `packages/analysis` | Crawl, deterministic scorer, LLM probes, `runAudit()`                              |
+| `packages/db`       | SQLite schema, migrations, save/list/get — no secrets                              |
 | `packages/ui`       | Presentational screens + UI i18n (shadcn + Editorial); consumes typed results only |
-| `packages/report`   | HTML/PDF export from `AuditResult`                                                |
+| `packages/report`   | HTML/PDF export from `AuditResult`                                                 |
 
 Package manager: **pnpm** (`packageManager` in root `package.json`). Workspace: `apps/*`, `packages/*`.
 
