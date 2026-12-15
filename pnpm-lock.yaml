@@ -187,10 +187,10 @@ importers:
     devDependencies:
       '@eslint-react/eslint-plugin':
         specifier: ^5.30.9
-        version: 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+        version: 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       '@maxigarcia/eslint-config':
         specifier: ^1.17.0
-        version: 1.17.0(@eslint-react/eslint-plugin@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(@typescript-eslint/typescript-estree@8.75.0(typescript@5.9.3))(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(@vue/compiler-sfc@3.5.47)(eslint-plugin-react-refresh@0.5.8(eslint@10.17.0(jiti@2.7.0)))(jiti@2.7.0)(tailwindcss@4.3.5)(typescript@5.9.3)(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))
+        version: 1.17.0(@eslint-react/eslint-plugin@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@typescript-eslint/typescript-estree@8.75.0(typescript@6.0.3))(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@vue/compiler-sfc@3.5.47)(eslint-plugin-react-refresh@0.5.8(eslint@10.17.0(jiti@2.7.0)))(jiti@2.7.0)(tailwindcss@4.3.5)(typescript@6.0.3)(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))
       eslint:
         specifier: ^10.17.0
         version: 10.17.0(jiti@2.7.0)
@@ -201,8 +201,8 @@ importers:
         specifier: ^2.11.14
         version: 2.11.14
       typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
+        specifier: ~6.0.3
+        version: 6.0.3
 
   apps/desktop:
     dependencies:
@@ -223,8 +223,8 @@ importers:
         version: link:../../packages/ui
     devDependencies:
       typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
+        specifier: ~6.0.3
+        version: 6.0.3
 
   apps/mcp:
     dependencies:
@@ -242,8 +242,8 @@ importers:
         specifier: ^26.6.12
         version: 26.6.12
       typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
+        specifier: ~6.0.3
+        version: 6.0.3
 
   packages/analysis:
     dependencies:
@@ -252,8 +252,8 @@ importers:
         version: link:../shared
     devDependencies:
       typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
+        specifier: ~6.0.3
+        version: 6.0.3
 
   packages/db:
     dependencies:
@@ -262,8 +262,8 @@ importers:
         version: link:../shared
     devDependencies:
       typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
+        specifier: ~6.0.3
+        version: 6.0.3
 
   packages/report:
     dependencies:
@@ -272,14 +272,14 @@ importers:
         version: link:../shared
     devDependencies:
       typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
+        specifier: ~6.0.3
+        version: 6.0.3
 
   packages/shared:
     devDependencies:
       typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
+        specifier: ~6.0.3
+        version: 6.0.3
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.12)(vite@8.4.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
@@ -291,8 +291,8 @@ importers:
         version: link:../shared
     devDependencies:
       typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
+        specifier: ~6.0.3
+        version: 6.0.3
 
 packages:
 
@@ -2325,8 +2325,8 @@ packages:
     resolution: {integrity: sha512-XleUoc9uwGXqjWwXaUTZAmzMcFZ5858QA2vvx1Ur5xIcixXIP+8LnFDgRplU30us6teqdlskFfu+ae4K79Ooew==}
     engines: {node: '>= 0.8.0'}
 
-  typescript@5.9.3:
-    resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
+  typescript@6.0.3:
+    resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
     engines: {node: '>=14.17'}
     hasBin: true
 
@@ -2500,7 +2500,7 @@ packages:
 
 snapshots:
 
-  '@antfu/eslint-config@10.0.0(@eslint-react/eslint-plugin@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(@typescript-eslint/typescript-estree@8.75.0(typescript@5.9.3))(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(@vue/compiler-sfc@3.5.47)(eslint-plugin-format@2.0.1(eslint@10.17.0(jiti@2.7.0)))(eslint-plugin-react-refresh@0.5.8(eslint@10.17.0(jiti@2.7.0)))(eslint@10.17.0(jiti@2.7.0))(prettier-plugin-astro@1.1.2(prettier@3.10.3))(typescript@5.9.3)(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))':
+  '@antfu/eslint-config@10.0.0(@eslint-react/eslint-plugin@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@typescript-eslint/typescript-estree@8.75.0(typescript@6.0.3))(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@vue/compiler-sfc@3.5.47)(eslint-plugin-format@2.0.1(eslint@10.17.0(jiti@2.7.0)))(eslint-plugin-react-refresh@0.5.8(eslint@10.17.0(jiti@2.7.0)))(eslint@10.17.0(jiti@2.7.0))(prettier-plugin-astro@1.1.2(prettier@3.10.3))(typescript@6.0.3)(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))':
     dependencies:
       '@antfu/install-pkg': 2.1.0
       '@clack/prompts': 1.9.0
@@ -2508,9 +2508,9 @@ snapshots:
       '@eslint-community/eslint-plugin-eslint-comments': 4.8.1(eslint@10.17.0(jiti@2.7.0))
       '@eslint/markdown': 8.0.3
       '@stylistic/eslint-plugin': 5.10.0(eslint@10.17.0(jiti@2.7.0))
-      '@typescript-eslint/eslint-plugin': 8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@typescript-eslint/parser': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@vitest/eslint-plugin': 1.6.28(@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))
+      '@typescript-eslint/eslint-plugin': 8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@typescript-eslint/parser': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@vitest/eslint-plugin': 1.6.28(@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))
       ansis: 4.5.0
       cac: 7.1.1
       eslint: 10.17.0(jiti@2.7.0)
@@ -2518,19 +2518,19 @@ snapshots:
       eslint-flat-config-utils: 3.2.0
       eslint-merge-processors: 2.0.0(eslint@10.17.0(jiti@2.7.0))
       eslint-plugin-antfu: 3.3.2(eslint@10.17.0(jiti@2.7.0))
-      eslint-plugin-command: 4.0.0(@typescript-eslint/typescript-estree@8.75.0(typescript@5.9.3))(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.17.0(jiti@2.7.0))
+      eslint-plugin-command: 4.0.0(@typescript-eslint/typescript-estree@8.75.0(typescript@6.0.3))(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))
       eslint-plugin-import-lite: 0.6.0(eslint@10.17.0(jiti@2.7.0))
-      eslint-plugin-jsdoc: 65.8.2(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      eslint-plugin-jsdoc: 65.8.2(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       eslint-plugin-jsonc: 3.4.2(eslint@10.17.0(jiti@2.7.0))
-      eslint-plugin-n: 18.6.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      eslint-plugin-n: 18.6.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       eslint-plugin-no-only-tests: 3.4.0
-      eslint-plugin-perfectionist: 5.14.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      eslint-plugin-perfectionist: 5.14.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       eslint-plugin-pnpm: 1.9.1(eslint@10.17.0(jiti@2.7.0))
       eslint-plugin-regexp: 3.3.3(eslint@10.17.0(jiti@2.7.0))
       eslint-plugin-toml: 1.5.1(eslint@10.17.0(jiti@2.7.0))
-      eslint-plugin-unicorn: 78.0.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      eslint-plugin-unused-imports: 4.4.1(@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.17.0(jiti@2.7.0))
-      eslint-plugin-vue: 10.13.0(@stylistic/eslint-plugin@5.10.0(eslint@10.17.0(jiti@2.7.0)))(@typescript-eslint/parser@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.17.0(jiti@2.7.0))(vue-eslint-parser@10.5.1(eslint@10.17.0(jiti@2.7.0)))
+      eslint-plugin-unicorn: 78.0.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      eslint-plugin-unused-imports: 4.4.1(@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))
+      eslint-plugin-vue: 10.13.0(@stylistic/eslint-plugin@5.10.0(eslint@10.17.0(jiti@2.7.0)))(@typescript-eslint/parser@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(vue-eslint-parser@10.5.1(eslint@10.17.0(jiti@2.7.0)))
       eslint-plugin-yml: 3.10.1(eslint@10.17.0(jiti@2.7.0))
       eslint-processor-vue-blocks: 2.0.0(@vue/compiler-sfc@3.5.47)(eslint@10.17.0(jiti@2.7.0))
       globals: 17.15.0
@@ -2540,7 +2540,7 @@ snapshots:
       vue-eslint-parser: 10.5.1(eslint@10.17.0(jiti@2.7.0))
       yaml-eslint-parser: 2.1.0
     optionalDependencies:
-      '@eslint-react/eslint-plugin': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/eslint-plugin': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       eslint-plugin-format: 2.0.1(eslint@10.17.0(jiti@2.7.0))
       eslint-plugin-react-refresh: 0.5.8(eslint@10.17.0(jiti@2.7.0))
       prettier-plugin-astro: 1.1.2(prettier@3.10.3)
@@ -2728,86 +2728,86 @@ snapshots:
 
   '@eslint-community/regexpp@4.12.4': {}
 
-  '@eslint-react/ast@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)':
+  '@eslint-react/ast@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)':
     dependencies:
       '@typescript-eslint/types': 8.75.0
-      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       '@typescript-eslint/visitor-keys': 8.75.0
-      typescript: 5.9.3
+      typescript: 6.0.3
     optionalDependencies:
       eslint: 10.17.0(jiti@2.7.0)
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
 
-  '@eslint-react/core@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)':
+  '@eslint-react/core@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)':
     dependencies:
-      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/jsx': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/shared': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/var': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/jsx': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/shared': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/var': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       '@typescript-eslint/types': 8.75.0
-      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       ts-pattern: 5.9.2
-      typescript: 5.9.3
+      typescript: 6.0.3
     optionalDependencies:
       eslint: 10.17.0(jiti@2.7.0)
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
 
-  '@eslint-react/eslint-plugin@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)':
+  '@eslint-react/eslint-plugin@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)':
     dependencies:
-      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/shared': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/shared': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       '@typescript-eslint/scope-manager': 8.75.0
       '@typescript-eslint/types': 8.75.0
-      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      eslint-plugin-react-dom: 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      eslint-plugin-react-jsx: 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      eslint-plugin-react-naming-convention: 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      eslint-plugin-react-rsc: 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      eslint-plugin-react-web-api: 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      eslint-plugin-react-x: 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      typescript: 5.9.3
+      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      eslint-plugin-react-dom: 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      eslint-plugin-react-jsx: 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      eslint-plugin-react-naming-convention: 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      eslint-plugin-react-rsc: 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      eslint-plugin-react-web-api: 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      eslint-plugin-react-x: 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      typescript: 6.0.3
     optionalDependencies:
       eslint: 10.17.0(jiti@2.7.0)
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
 
-  '@eslint-react/eslint@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)':
+  '@eslint-react/eslint@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)':
     dependencies:
       '@typescript-eslint/types': 8.75.0
-      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      typescript: 5.9.3
+      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      typescript: 6.0.3
     optionalDependencies:
       eslint: 10.17.0(jiti@2.7.0)
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
 
-  '@eslint-react/jsx@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)':
+  '@eslint-react/jsx@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)':
     dependencies:
-      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       '@typescript-eslint/types': 8.75.0
-      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      typescript: 5.9.3
+      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      typescript: 6.0.3
     optionalDependencies:
       eslint: 10.17.0(jiti@2.7.0)
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
 
-  '@eslint-react/shared@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)':
+  '@eslint-react/shared@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)':
     dependencies:
-      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       ts-pattern: 5.9.2
-      typescript: 5.9.3
+      typescript: 6.0.3
       zod: 4.6.7
     optionalDependencies:
       eslint: 10.17.0(jiti@2.7.0)
@@ -2815,15 +2815,15 @@ snapshots:
       - '@typescript/native'
       - supports-color
 
-  '@eslint-react/var@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)':
+  '@eslint-react/var@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)':
     dependencies:
-      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       '@typescript-eslint/scope-manager': 8.75.0
       '@typescript-eslint/types': 8.75.0
-      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       ts-pattern: 5.9.2
-      typescript: 5.9.3
+      typescript: 6.0.3
     optionalDependencies:
       eslint: 10.17.0(jiti@2.7.0)
     transitivePeerDependencies:
@@ -2919,12 +2919,12 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@maxigarcia/eslint-config@1.17.0(@eslint-react/eslint-plugin@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(@typescript-eslint/typescript-estree@8.75.0(typescript@5.9.3))(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(@vue/compiler-sfc@3.5.47)(eslint-plugin-react-refresh@0.5.8(eslint@10.17.0(jiti@2.7.0)))(jiti@2.7.0)(tailwindcss@4.3.5)(typescript@5.9.3)(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))':
+  '@maxigarcia/eslint-config@1.17.0(@eslint-react/eslint-plugin@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@typescript-eslint/typescript-estree@8.75.0(typescript@6.0.3))(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@vue/compiler-sfc@3.5.47)(eslint-plugin-react-refresh@0.5.8(eslint@10.17.0(jiti@2.7.0)))(jiti@2.7.0)(tailwindcss@4.3.5)(typescript@6.0.3)(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))':
     dependencies:
-      '@antfu/eslint-config': 10.0.0(@eslint-react/eslint-plugin@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(@typescript-eslint/typescript-estree@8.75.0(typescript@5.9.3))(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(@vue/compiler-sfc@3.5.47)(eslint-plugin-format@2.0.1(eslint@10.17.0(jiti@2.7.0)))(eslint-plugin-react-refresh@0.5.8(eslint@10.17.0(jiti@2.7.0)))(eslint@10.17.0(jiti@2.7.0))(prettier-plugin-astro@1.1.2(prettier@3.10.3))(typescript@5.9.3)(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))
+      '@antfu/eslint-config': 10.0.0(@eslint-react/eslint-plugin@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@typescript-eslint/typescript-estree@8.75.0(typescript@6.0.3))(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@vue/compiler-sfc@3.5.47)(eslint-plugin-format@2.0.1(eslint@10.17.0(jiti@2.7.0)))(eslint-plugin-react-refresh@0.5.8(eslint@10.17.0(jiti@2.7.0)))(eslint@10.17.0(jiti@2.7.0))(prettier-plugin-astro@1.1.2(prettier@3.10.3))(typescript@6.0.3)(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))
       eslint: 10.17.0(jiti@2.7.0)
       eslint-plugin-format: 2.0.1(eslint@10.17.0(jiti@2.7.0))
-      eslint-plugin-tailwindcss: 4.4.0(eslint@10.17.0(jiti@2.7.0))(tailwindcss@4.3.5)(typescript@5.9.3)
+      eslint-plugin-tailwindcss: 4.4.0(eslint@10.17.0(jiti@2.7.0))(tailwindcss@4.3.5)(typescript@6.0.3)
       prettier: 3.10.3
       prettier-plugin-astro: 1.1.2(prettier@3.10.3)
     transitivePeerDependencies:
@@ -3152,42 +3152,42 @@ snapshots:
 
   '@types/unist@3.0.3': {}
 
-  '@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)':
+  '@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)':
     dependencies:
       '@eslint-community/regexpp': 4.12.4
-      '@typescript-eslint/parser': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/parser': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       '@typescript-eslint/scope-manager': 8.75.0
-      '@typescript-eslint/type-utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/type-utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       '@typescript-eslint/visitor-keys': 8.75.0
       eslint: 10.17.0(jiti@2.7.0)
       ignore: 7.0.17
       natural-compare: 1.4.0
-      ts-api-utils: 2.5.0(typescript@5.9.3)
-      typescript: 5.9.3
+      ts-api-utils: 2.5.0(typescript@6.0.3)
+      typescript: 6.0.3
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
 
-  '@typescript-eslint/parser@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)':
+  '@typescript-eslint/parser@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)':
     dependencies:
       '@typescript-eslint/scope-manager': 8.75.0
       '@typescript-eslint/types': 8.75.0
-      '@typescript-eslint/typescript-estree': 8.75.0(typescript@5.9.3)
+      '@typescript-eslint/typescript-estree': 8.75.0(typescript@6.0.3)
       '@typescript-eslint/visitor-keys': 8.75.0
       debug: 4.4.3
       eslint: 10.17.0(jiti@2.7.0)
-      typescript: 5.9.3
+      typescript: 6.0.3
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
 
-  '@typescript-eslint/project-service@8.75.0(typescript@5.9.3)':
+  '@typescript-eslint/project-service@8.75.0(typescript@6.0.3)':
     dependencies:
-      '@typescript-eslint/tsconfig-utils': 8.75.0(typescript@5.9.3)
+      '@typescript-eslint/tsconfig-utils': 8.75.0(typescript@6.0.3)
       '@typescript-eslint/types': 8.75.0
       debug: 4.4.3
-      typescript: 5.9.3
+      typescript: 6.0.3
     transitivePeerDependencies:
       - supports-color
 
@@ -3196,48 +3196,48 @@ snapshots:
       '@typescript-eslint/types': 8.75.0
       '@typescript-eslint/visitor-keys': 8.75.0
 
-  '@typescript-eslint/tsconfig-utils@8.75.0(typescript@5.9.3)':
+  '@typescript-eslint/tsconfig-utils@8.75.0(typescript@6.0.3)':
     dependencies:
-      typescript: 5.9.3
+      typescript: 6.0.3
 
-  '@typescript-eslint/type-utils@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)':
+  '@typescript-eslint/type-utils@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)':
     dependencies:
       '@typescript-eslint/types': 8.75.0
-      '@typescript-eslint/typescript-estree': 8.75.0(typescript@5.9.3)
-      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/typescript-estree': 8.75.0(typescript@6.0.3)
+      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       debug: 4.4.3
       eslint: 10.17.0(jiti@2.7.0)
-      ts-api-utils: 2.5.0(typescript@5.9.3)
-      typescript: 5.9.3
+      ts-api-utils: 2.5.0(typescript@6.0.3)
+      typescript: 6.0.3
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
 
   '@typescript-eslint/types@8.75.0': {}
 
-  '@typescript-eslint/typescript-estree@8.75.0(typescript@5.9.3)':
+  '@typescript-eslint/typescript-estree@8.75.0(typescript@6.0.3)':
     dependencies:
-      '@typescript-eslint/project-service': 8.75.0(typescript@5.9.3)
-      '@typescript-eslint/tsconfig-utils': 8.75.0(typescript@5.9.3)
+      '@typescript-eslint/project-service': 8.75.0(typescript@6.0.3)
+      '@typescript-eslint/tsconfig-utils': 8.75.0(typescript@6.0.3)
       '@typescript-eslint/types': 8.75.0
       '@typescript-eslint/visitor-keys': 8.75.0
       debug: 4.4.3
       minimatch: 11.0.13
       semver: 7.8.6
       tinyglobby: 0.2.17
-      ts-api-utils: 2.5.0(typescript@5.9.3)
-      typescript: 5.9.3
+      ts-api-utils: 2.5.0(typescript@6.0.3)
+      typescript: 6.0.3
     transitivePeerDependencies:
       - supports-color
 
-  '@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)':
+  '@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)':
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0))
       '@typescript-eslint/scope-manager': 8.75.0
       '@typescript-eslint/types': 8.75.0
-      '@typescript-eslint/typescript-estree': 8.75.0(typescript@5.9.3)
+      '@typescript-eslint/typescript-estree': 8.75.0(typescript@6.0.3)
       eslint: 10.17.0(jiti@2.7.0)
-      typescript: 5.9.3
+      typescript: 6.0.3
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
@@ -3247,14 +3247,14 @@ snapshots:
       '@typescript-eslint/types': 8.75.0
       eslint-visitor-keys: 5.0.1
 
-  '@vitest/eslint-plugin@1.6.28(@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))':
+  '@vitest/eslint-plugin@1.6.28(@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))':
     dependencies:
       '@typescript-eslint/scope-manager': 8.75.0
-      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       eslint: 10.17.0(jiti@2.7.0)
     optionalDependencies:
-      '@typescript-eslint/eslint-plugin': 8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      typescript: 5.9.3
+      '@typescript-eslint/eslint-plugin': 8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      typescript: 6.0.3
       vitest: 5.1.2(@types/node@26.6.12)(vite@8.4.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
     transitivePeerDependencies:
       - '@typescript/native'
@@ -3469,11 +3469,11 @@ snapshots:
     dependencies:
       eslint: 10.17.0(jiti@2.7.0)
 
-  eslint-plugin-command@4.0.0(@typescript-eslint/typescript-estree@8.75.0(typescript@5.9.3))(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.17.0(jiti@2.7.0)):
+  eslint-plugin-command@4.0.0(@typescript-eslint/typescript-estree@8.75.0(typescript@6.0.3))(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)):
     dependencies:
       '@es-joy/jsdoccomment': 0.92.0
-      '@typescript-eslint/typescript-estree': 8.75.0(typescript@5.9.3)
-      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/typescript-estree': 8.75.0(typescript@6.0.3)
+      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       eslint: 10.17.0(jiti@2.7.0)
 
   eslint-plugin-es-x@7.8.0(eslint@10.17.0(jiti@2.7.0)):
@@ -3500,12 +3500,12 @@ snapshots:
     dependencies:
       eslint: 10.17.0(jiti@2.7.0)
 
-  eslint-plugin-jsdoc@65.8.2(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3):
+  eslint-plugin-jsdoc@65.8.2(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3):
     dependencies:
       '@es-joy/escodegen': 5.0.1
       '@es-joy/jsdoccomment': 1.2.9
       '@es-joy/resolve.exports': 1.2.0
-      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       are-docs-informative: 0.1.2
       comment-parser: 1.4.11
       debug: 4.4.3
@@ -3520,7 +3520,7 @@ snapshots:
       spdx-expression-parse: 5.0.0
       to-valid-identifier: 1.0.0
     optionalDependencies:
-      typescript: 5.9.3
+      typescript: 6.0.3
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
@@ -3540,7 +3540,7 @@ snapshots:
     transitivePeerDependencies:
       - '@eslint/json'
 
-  eslint-plugin-n@18.6.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3):
+  eslint-plugin-n@18.6.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3):
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0))
       enhanced-resolve: 5.27.2
@@ -3553,14 +3553,14 @@ snapshots:
       js-yaml: 5.6.0
       semver: 7.8.6
     optionalDependencies:
-      typescript: 5.9.3
+      typescript: 6.0.3
 
   eslint-plugin-no-only-tests@3.4.0: {}
 
-  eslint-plugin-perfectionist@5.14.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3):
+  eslint-plugin-perfectionist@5.14.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3):
     dependencies:
       '@typescript-eslint/types': 8.75.0
-      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       natural-orderby: 5.0.0
     optionalDependencies:
       eslint: 10.17.0(jiti@2.7.0)
@@ -3583,51 +3583,51 @@ snapshots:
     transitivePeerDependencies:
       - '@eslint/json'
 
-  eslint-plugin-react-dom@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3):
+  eslint-plugin-react-dom@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3):
     dependencies:
-      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/jsx': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/shared': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/var': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/jsx': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/shared': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/var': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       '@typescript-eslint/types': 8.75.0
-      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       compare-versions: 6.1.1
       ts-pattern: 5.9.2
-      typescript: 5.9.3
+      typescript: 6.0.3
     optionalDependencies:
       eslint: 10.17.0(jiti@2.7.0)
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
 
-  eslint-plugin-react-jsx@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3):
+  eslint-plugin-react-jsx@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3):
     dependencies:
-      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/core': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/jsx': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/shared': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/core': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/jsx': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/shared': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       '@typescript-eslint/types': 8.75.0
-      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      typescript: 5.9.3
+      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      typescript: 6.0.3
     optionalDependencies:
       eslint: 10.17.0(jiti@2.7.0)
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
 
-  eslint-plugin-react-naming-convention@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3):
+  eslint-plugin-react-naming-convention@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3):
     dependencies:
-      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/core': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/shared': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/var': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/core': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/shared': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/var': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       '@typescript-eslint/types': 8.75.0
-      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       ts-pattern: 5.9.2
-      typescript: 5.9.3
+      typescript: 6.0.3
     optionalDependencies:
       eslint: 10.17.0(jiti@2.7.0)
     transitivePeerDependencies:
@@ -3638,55 +3638,55 @@ snapshots:
     dependencies:
       eslint: 10.17.0(jiti@2.7.0)
 
-  eslint-plugin-react-rsc@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3):
+  eslint-plugin-react-rsc@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3):
     dependencies:
-      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/core': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/shared': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/var': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/core': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/shared': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/var': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       '@typescript-eslint/types': 8.75.0
-      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      typescript: 5.9.3
+      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      typescript: 6.0.3
     optionalDependencies:
       eslint: 10.17.0(jiti@2.7.0)
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
 
-  eslint-plugin-react-web-api@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3):
+  eslint-plugin-react-web-api@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3):
     dependencies:
-      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/core': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/shared': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/var': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/core': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/shared': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/var': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       '@typescript-eslint/types': 8.75.0
-      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       ts-pattern: 5.9.2
-      typescript: 5.9.3
+      typescript: 6.0.3
     optionalDependencies:
       eslint: 10.17.0(jiti@2.7.0)
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
 
-  eslint-plugin-react-x@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3):
+  eslint-plugin-react-x@5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3):
     dependencies:
-      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/core': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/jsx': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/shared': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
-      '@eslint-react/var': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@eslint-react/ast': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/core': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/eslint': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/jsx': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/shared': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+      '@eslint-react/var': 5.30.9(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       '@typescript-eslint/scope-manager': 8.75.0
       '@typescript-eslint/types': 8.75.0
-      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       compare-versions: 6.1.1
       string-ts: 3.0.0
-      ts-api-utils: 2.5.0(typescript@5.9.3)
+      ts-api-utils: 2.5.0(typescript@6.0.3)
       ts-pattern: 5.9.2
-      typescript: 5.9.3
+      typescript: 6.0.3
     optionalDependencies:
       eslint: 10.17.0(jiti@2.7.0)
     transitivePeerDependencies:
@@ -3704,9 +3704,9 @@ snapshots:
       regexp-ast-analysis: 0.7.1
       scslre: 0.3.0
 
-  eslint-plugin-tailwindcss@4.4.0(eslint@10.17.0(jiti@2.7.0))(tailwindcss@4.3.5)(typescript@5.9.3):
+  eslint-plugin-tailwindcss@4.4.0(eslint@10.17.0(jiti@2.7.0))(tailwindcss@4.3.5)(typescript@6.0.3):
     dependencies:
-      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/utils': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       eslint: 10.17.0(jiti@2.7.0)
       postcss: 8.5.35
       postcss-nested: 7.0.2(postcss@8.5.35)
@@ -3714,7 +3714,7 @@ snapshots:
       tailwind-api-utils: 1.0.3(tailwindcss@4.3.5)
       tailwindcss: 4.3.5
     optionalDependencies:
-      typescript: 5.9.3
+      typescript: 6.0.3
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
@@ -3730,7 +3730,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-plugin-unicorn@78.0.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3):
+  eslint-plugin-unicorn@78.0.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3):
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0))
       '@eslint/css-tree': 4.1.5
@@ -3756,17 +3756,17 @@ snapshots:
       strip-indent: 4.1.1
       yaml: 2.9.1
     optionalDependencies:
-      typescript: 5.9.3
+      typescript: 6.0.3
     transitivePeerDependencies:
       - supports-color
 
-  eslint-plugin-unused-imports@4.4.1(@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.17.0(jiti@2.7.0)):
+  eslint-plugin-unused-imports@4.4.1(@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)):
     dependencies:
       eslint: 10.17.0(jiti@2.7.0)
     optionalDependencies:
-      '@typescript-eslint/eslint-plugin': 8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/eslint-plugin': 8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
 
-  eslint-plugin-vue@10.13.0(@stylistic/eslint-plugin@5.10.0(eslint@10.17.0(jiti@2.7.0)))(@typescript-eslint/parser@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.17.0(jiti@2.7.0))(vue-eslint-parser@10.5.1(eslint@10.17.0(jiti@2.7.0))):
+  eslint-plugin-vue@10.13.0(@stylistic/eslint-plugin@5.10.0(eslint@10.17.0(jiti@2.7.0)))(@typescript-eslint/parser@8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(vue-eslint-parser@10.5.1(eslint@10.17.0(jiti@2.7.0))):
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0))
       eslint: 10.17.0(jiti@2.7.0)
@@ -3778,7 +3778,7 @@ snapshots:
       xml-name-validator: 5.0.0
     optionalDependencies:
       '@stylistic/eslint-plugin': 5.10.0(eslint@10.17.0(jiti@2.7.0))
-      '@typescript-eslint/parser': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+      '@typescript-eslint/parser': 8.75.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
 
   eslint-plugin-yml@3.10.1(eslint@10.17.0(jiti@2.7.0)):
     dependencies:
@@ -4713,9 +4713,9 @@ snapshots:
     dependencies:
       eslint-visitor-keys: 5.0.1
 
-  ts-api-utils@2.5.0(typescript@5.9.3):
+  ts-api-utils@2.5.0(typescript@6.0.3):
     dependencies:
-      typescript: 5.9.3
+      typescript: 6.0.3
 
   ts-pattern@5.9.2: {}
 
@@ -4735,7 +4735,7 @@ snapshots:
     dependencies:
       prelude-ls: 1.2.1
 
-  typescript@5.9.3: {}
+  typescript@6.0.3: {}
 
   ufo@1.6.4: {}
 
