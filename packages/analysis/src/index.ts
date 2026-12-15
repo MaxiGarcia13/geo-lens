@@ -27,3 +27,12 @@ export {
   siteOriginUrl,
   type SiteSignals,
 } from './crawl/index.js';
+export {
+  type CheckResult,
+  impactRank,
+  runSiteReadinessChecks,
+  scoreSiteReadiness,
+  type SiteReadinessInput,
+  type SiteReadinessScore,
+  siteReadinessVerdict,
+} from './score/index.js';
