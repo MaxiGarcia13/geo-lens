@@ -1,0 +1,50 @@
+---
+description: One React component per file; group variants and private helpers in folders
+globs: packages/ui/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# UI component folders
+
+## One component per file
+
+Do not put multiple React components in the same file.
+
+```tsx
+// ❌ BAD — several components in card.tsx
+export function Card() {}
+export function CardHeader() {}
+export function CardTitle() {}
+
+// ✅ GOOD — one export per file under components/card/
+// card.tsx, card-header.tsx, card-title.tsx, index.ts
+```
+
+## When to use a folder
+
+Use a kebab-case folder under `packages/ui/src/components/` when the unit has:
+
+- Variants or companion modules (e.g. `button/button.tsx` + `button/button-variants.ts`)
+- Private child components used only by that feature (e.g. `app-shell/nav-item.tsx`)
+- Multiple related public pieces (e.g. `card/*` with a barrel `index.ts`)
+
+Single-file components with no variants or children stay flat (`input.tsx`, `label.tsx`).
+
+## Public vs private in a folder
+
+- Export shareable pieces from the folder `index.ts` and from `packages/ui/src/index.ts` with `export * from '...'`
+- Keep non-shareable helpers in the same folder; do **not** re-export them from the folder or package index
+
+```text
+components/app-shell/
+  app-shell.tsx      → public
+  nav-rail.tsx       → public
+  nav-item.tsx       → private to app-shell (not in package index)
+  locale-button.tsx  → private to app-shell
+  index.ts           → re-exports public API only
+```
+
+## Naming
+
+- Folder and files: kebab-case
+- Component exports: PascalCase matching the file (`nav-item.tsx` → `NavItem`)
