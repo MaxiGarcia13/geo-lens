@@ -1,7 +1,18 @@
 export {
+  collectSiteSignals,
+  type LlmsTxtSignal,
+  type RobotsSignal,
+  type SiteSignals,
+} from './collect-site-signals.js';
+export {
   crawlPageHtml,
   type CrawlPageHtmlResult,
 } from './crawl-page-html.js';
+export {
+  extractJsonLd,
+  type JsonLdBlock,
+  type JsonLdSignal,
+} from './extract-json-ld.js';
 export {
   extractPageMeta,
   type PageMeta,
@@ -14,3 +25,19 @@ export {
   FetchHtmlError,
   type FetchHtmlOptions,
 } from './fetch-html.js';
+export {
+  type FetchedText,
+  fetchText,
+} from './fetch-text.js';
+export {
+  AI_BOT_USER_AGENTS,
+  type AiBotUserAgent,
+  type ParsedRobots,
+  parseRobots,
+  type RobotsBotPolicy,
+} from './parse-robots.js';
+export {
+  llmsTxtUrl,
+  robotsTxtUrl,
+  siteOriginUrl,
+} from './site-file-urls.js';
