@@ -3,6 +3,9 @@
   "type": "module",
   "version": "0.0.0",
   "private": true,
+  "imports": {
+    "#/*": "./src/*"
+  },
   "scripts": {
     "build": "tsc --noEmit -p tsconfig.json",
     "clean": "rm -rf node_modules dist .turbo *.tsbuildinfo"
