@@ -1,11 +1,11 @@
 import type { LlmProbeCredentials } from './types.js';
 
-export const DEFAULT_OPENAI_MODEL = 'gpt-4.1-mini';
-export const DEFAULT_ANTHROPIC_MODEL = 'claude-sonnet-4-5';
-export const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
-export const DEFAULT_GROK_MODEL = 'grok-3-mini';
-export const DEFAULT_GROQ_MODEL = 'llama-3.3-70b-versatile';
-export const DEFAULT_OPENROUTER_MODEL = 'openai/gpt-4o-mini';
+export const DEFAULT_OPENAI_MODEL = 'gpt-6-luna';
+export const DEFAULT_ANTHROPIC_MODEL = 'claude-sonnet-5-5';
+export const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
+export const DEFAULT_GROK_MODEL = 'grok-4.7';
+export const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-20b';
+export const DEFAULT_OPENROUTER_MODEL = 'openai/gpt-oss-20b';
 
 export type LlmProviderId
   = | 'openai'

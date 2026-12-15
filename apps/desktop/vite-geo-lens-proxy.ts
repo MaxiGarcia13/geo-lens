@@ -3,6 +3,15 @@ import type { Plugin } from 'vite';
 
 const PROXY_PATH = '/__geo-lens-proxy';
 
+const FORWARDED_REQUEST_HEADERS = [
+  'accept',
+  'authorization',
+  'content-type',
+  'user-agent',
+  'http-referer',
+  'x-title',
+] as const;
+
 export function geoLensFetchProxy(): Plugin {
   return {
     name: 'geo-lens-fetch-proxy',
@@ -28,15 +37,16 @@ async function handleProxy(
       return;
     }
 
+    const method = (req.method ?? 'GET').toUpperCase();
+    const requestBody = method === 'GET' || method === 'HEAD'
+      ? undefined
+      : await readRequestBody(req);
+
     const upstream = await fetch(target, {
-      method: 'GET',
+      method,
       redirect: 'follow',
-      headers: {
-        'Accept': headerValue(req.headers.accept) ?? '*/*',
-        'User-Agent':
-          headerValue(req.headers['user-agent'])
-          ?? 'GeoLensBot/0.1 (+https://github.com/MaxiGarcia13/geo-lens)',
-      },
+      headers: buildUpstreamHeaders(req),
+      body: requestBody as BodyInit | undefined,
     });
 
     res.statusCode = upstream.status;
@@ -58,6 +68,65 @@ async function handleProxy(
     );
     console.error(error);
   }
+}
+
+function buildUpstreamHeaders(req: IncomingMessage): Record<string, string> {
+  const headers: Record<string, string> = {
+    'User-Agent':
+      headerValue(req.headers['user-agent'])
+      ?? 'GeoLensBot/0.1 (+https://github.com/MaxiGarcia13/geo-lens)',
+    'Accept': headerValue(req.headers.accept) ?? '*/*',
+  };
+
+  for (const name of FORWARDED_REQUEST_HEADERS) {
+    if (name === 'accept' || name === 'user-agent') {
+      continue;
+    }
+    const value = headerValue(req.headers[name]);
+    if (value) {
+      headers[headerName(name)] = value;
+    }
+  }
+
+  return headers;
+}
+
+function headerName(name: string): string {
+  if (name === 'http-referer') {
+    return 'HTTP-Referer';
+  }
+  if (name === 'x-title') {
+    return 'X-Title';
+  }
+  if (name === 'content-type') {
+    return 'Content-Type';
+  }
+  if (name === 'authorization') {
+    return 'Authorization';
+  }
+  return name;
+}
+
+async function readRequestBody(req: IncomingMessage): Promise<Uint8Array | undefined> {
+  const chunks: Uint8Array[] = [];
+  for await (const chunk of req) {
+    chunks.push(typeof chunk === 'string'
+      ? new TextEncoder().encode(chunk)
+      : new Uint8Array(chunk));
+  }
+
+  if (chunks.length === 0) {
+    return undefined;
+  }
+
+  const totalLength = chunks.reduce((sum, chunk) => sum + chunk.byteLength, 0);
+  const merged = new Uint8Array(totalLength);
+  let offset = 0;
+  for (const chunk of chunks) {
+    merged.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return merged;
 }
 
 function isHttpUrl(value: string): boolean {

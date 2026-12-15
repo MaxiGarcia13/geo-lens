@@ -27,8 +27,8 @@ export async function runLlmProbes(
           brandMentioned: brandIsMentioned(answer, request.brand),
           domainCited: domainIsCited(answer, request.url),
         });
-      } catch {
-        // Skip failed provider/prompt pairs; score from whatever succeeded.
+      } catch (error) {
+        console.error(`AI probe failed (${client.providerLabel})`, error);
       }
     }
   }
