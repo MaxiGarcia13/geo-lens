@@ -12,10 +12,10 @@ geo-lens/
 │   ├── desktop/     # Tauri 2 + React entry; secure key storage
 │   └── mcp/         # MCP server (stdio)
 ├── packages/
-│   ├── shared/      # Types + en/es UI copy keys
+│   ├── shared/      # Shared types + dimension ids
 │   ├── analysis/    # crawl + score + llm-probe + runAudit()
 │   ├── db/          # SQLite schema, migrations, queries
-│   ├── ui/          # Presentational screens and chrome
+│   ├── ui/          # Presentational screens, chrome, i18n
 │   └── report/      # HTML/PDF export
 ├── pnpm-workspace.yaml
 ├── turbo.json
@@ -24,10 +24,10 @@ geo-lens/
 
 | Location | Put here | Not here |
 | -------- | -------- | -------- |
-| `packages/shared` | Shared types, dimension ids, `en`/`es` user-facing strings | Crawl logic, React, DB access |
+| `packages/shared` | Shared types, dimension ids | Crawl logic, React, DB access, UI i18n |
 | `packages/analysis` | Fetch HTML/robots/schema/`llms.txt`, scoring, LLM probes, `runAudit` | UI components, SQLite, Tauri commands |
 | `packages/db` | Schema, migrations, list/get/save audits | Scoring, LLM calls, secrets |
-| `packages/ui` | Screens and visual report chrome consuming `AuditResult` | Crawl internals, direct DB drivers |
+| `packages/ui` | Screens, visual chrome, UI i18n consuming `AuditResult` | Crawl internals, direct DB drivers |
 | `packages/report` | Export builders from `AuditResult` | Live crawling or UI state |
 | `apps/desktop` | Tauri commands, window shell, secure storage bridge | Rubric math duplicated from analysis |
 | `apps/mcp` | MCP tool handlers calling analysis/db | Custom scoring forks |

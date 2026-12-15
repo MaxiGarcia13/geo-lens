@@ -9,30 +9,32 @@ alwaysApply: true
 
 - TypeScript monorepo: **pnpm workspaces** + **Turborepo**
 - Surfaces: **Tauri 2 desktop** (`apps/desktop`) + **MCP server** (`apps/mcp`) on one analysis core
-- Persistence: **SQLite** via `packages/db` in the app data directory (no cloud API / Postgres in MVP)
-- LLM keys: user-supplied in Settings (OS secure storage); on-page audit runs without keys
+- Local MCP: desktop install **ships `geo-lens-mcp`**; Cursor/Claude spawn it via **stdio** (UI need not be open). No remote MCP host in MVP
+- Persistence: **SQLite** via `packages/db` in a **shared** OS app data directory used by both desktop and MCP (no cloud API / Postgres in MVP)
+- LLM keys: user-supplied in Settings (OS secure storage); on-page audit runs without keys; MCP uses the same key access path
 - Code, docs, and MCP tool names/descriptions: **English**
-- Desktop UI locales: **English** and **Spanish** (`en` | `es`) via shared copy keys
+- Desktop UI language (`en` | `es`) via i18n in the desktop/UI layer — not in `packages/shared`
 
 ## Packages
 
 | Package | Responsibility |
 | -------- | ---------------- |
-| `packages/shared` | Types (`AuditInput`, `AuditResult`, `Finding`, `Impact`), dimension ids, `en`/`es` UI copy |
+| `packages/shared` | Types (`AuditInput`, `AuditResult`, `Finding`, `Impact`), dimension ids |
 | `packages/analysis` | Crawl + deterministic scorer + optional LLM probe + `runAudit()` |
 | `packages/db` | SQLite schema, migrations, save/list/get; no secrets in DB |
 | `packages/ui` | Screens: home, analyzing, result, action plan, history, settings |
 | `packages/report` | HTML/PDF export from `AuditResult` |
-| `apps/desktop` | Tauri shell wiring UI ↔ analysis / db / report |
-| `apps/mcp` | Tools: `audit_url`, `probe_brand`, `list_audits`, `get_audit` |
+| `apps/desktop` | Tauri shell wiring UI ↔ analysis / db / report; bundles MCP binary; Copy MCP config |
+| `apps/mcp` | Stdio tools: `audit_url`, `probe_brand`, `list_audits`, `get_audit` (same data dir as desktop) |
 
 ## Boundaries
 
 - `ui` never imports crawl/scorer internals — only typed `AuditResult` (and related shared types)
 - `analysis` owns fetch, rubric, probes, and orchestration; apps call it, they do not reimplement scoring
 - `db` stores audit data only — API keys stay in OS secure storage, never in SQLite
-- Desktop and MCP share `analysis` + `db`; do not fork business logic per surface
+- Desktop and MCP share `analysis` + `db` and the **same SQLite file**; do not fork business logic or data paths per surface
 - Keep `packages/analysis` compact for MVP (crawler + scorer + llm-probe + orchestration); split later only when needed
+- Bundle `geo-lens-mcp` with the desktop installer; document Cursor `mcp.json` against the installed binary
 
 ## Pipeline
 
@@ -42,7 +44,7 @@ alwaysApply: true
 
 - Add cloud sync, accounts, Electron, or a remote API for MVP
 - Put secrets (API keys) in the database, repo, or client-visible config files
-- Hard-code desktop UI strings in components — use shared `en`/`es` copy keys
+- Put UI language/i18n catalogs in `packages/shared` — keep them in desktop/UI
 - Let UI components scrape HTML or compute rubric scores themselves
 - Invent multi-engine fleets or full classic SEO (CWV/backlinks) in MVP
 

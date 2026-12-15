@@ -35,8 +35,7 @@ Export (HTML/PDF) lives in `packages/report`, triggered from result/history — 
 ## Brand and copy
 
 - Product name: **Geo Lens**
-- Desktop UI supports **English** and **Spanish**; every user-facing string goes through shared locale keys (`en` / `es`) — no hard-coded one-offs in screens
-- Keep `en` and `es` keys in sync; do not ship a string in only one locale
+- Desktop UI supports **English** and **Spanish** via i18n in the desktop/UI layer
 - First viewport of a screen: brand/context, primary action or score, short supporting text — no promo strips or stat-cluster clutter
 
 ## Do not
@@ -44,4 +43,4 @@ Export (HTML/PDF) lives in `packages/report`, triggered from result/history — 
 - Put crawl progress jargon or raw HTTP details in the analyzing UI — keep steps plain and localized
 - Use cards everywhere; reserve bordered/raised containers for interactive gap items and controls
 - Mix Settings or History chrome into the Result hero
-- Add a third UI language in MVP without updating shared copy + Settings
+- Add a third UI language in MVP without updating i18n catalogs + Settings

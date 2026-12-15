@@ -58,7 +58,7 @@ Install the desktop app and you also get **`geo-lens-mcp`**. Cursor launches it 
 | ------------------- | -------------------------------------------------- |
 | `apps/desktop`      | Tauri 2 shell, secure API keys, bundles MCP binary |
 | `apps/mcp`          | Local stdio MCP server (`geo-lens-mcp`)            |
-| `packages/shared`   | Types + `en` / `es` UI copy                        |
+| `packages/shared`   | Shared types + dimension ids                       |
 | `packages/analysis` | Crawl, scorer, LLM probes, `runAudit()`            |
 | `packages/db`       | SQLite schema and save/list/get (no secrets)       |
 | `packages/ui`       | Screens (shadcn + Geo Lens Editorial theme)        |
