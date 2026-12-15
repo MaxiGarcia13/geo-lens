@@ -84,20 +84,45 @@ export const en = {
   },
   guide: {
     title: 'Guide',
-    description: 'How Geo Lens scores sites and how to connect the local MCP server.',
+    description: 'How Geo Lens scores your site, optional AI checks, and how to connect tools like Cursor.',
     navLabel: 'Guide sections',
     scores: {
       title: 'How scores work',
       intro:
-        'Every audit starts with a deterministic site-readiness pass. AI visibility is optional and only runs when you enable it and API keys are available.',
-      steps: [
-        'Crawl collects page HTML plus robots.txt, llms.txt, and structured-data signals.',
-        'Site readiness scores those signals on a 0–100 rubric and turns misses into actionable gaps.',
-        'If AI visibility is enabled, Geo Lens probes 1–2 models for brand mention and domain citation.',
-        'AI visibility itself is scored from mention and citation rates across successful probe answers.',
-      ],
-      composite:
-        'When AI probes run, the hero score is 70% site readiness + 30% AI visibility. Without probes, the hero score is site readiness alone.',
+        'Geo Lens gives you one overall score from 0 to 100, plus a short verdict. That number comes from two checks: how ready your site is to be understood and cited by AI, and — if you turn it on — whether AI chat tools already talk about your brand.',
+      siteReadiness: {
+        title: 'Site readiness (always runs)',
+        body:
+          'First, Geo Lens reads your homepage and a few public files on your site. It does not guess: each item is a clear pass, partial pass, or miss, then those points become a 0–100 score.',
+        checks: [
+          'Clear page title, short description, and one main heading so AI can tell what the page is about.',
+          'A robots.txt file that does not block major AI crawlers (for example GPTBot or ClaudeBot).',
+          'Structured data (schema markup) that names your organization or site in a form machines understand.',
+          'An llms.txt file that summarizes your brand and points to important pages.',
+        ],
+      },
+      aiVisibility: {
+        title: 'AI visibility (optional)',
+        body:
+          'If you enable “Also probe AI visibility” and add API keys in Settings, Geo Lens asks real AI models about your brand — the same kind of questions a buyer might type.',
+        steps: [
+          'It uses whichever keys you saved (OpenAI, Anthropic, Gemini, Grok, Groq, OpenRouter). Every provider with a key gets asked.',
+          'It sends a couple of plain questions, such as “Tell me about [your brand]” and who competes in the same space.',
+          'For each answer, it checks two simple things: does the reply name your brand, and does it include your website?',
+          'Half of the AI score comes from brand mentions, half from website citations. More yeses → a higher score.',
+          'You will see short answer snippets on the result screen as evidence. Failed or empty replies are skipped so one bad call does not invent a score.',
+        ],
+      },
+      overall: {
+        title: 'Your overall score',
+        body:
+          'Without AI probes, the big number is just site readiness. With probes, it is 70% site readiness and 30% AI visibility — so a solid site still matters most, while AI presence can lift or lower the total.',
+      },
+      gaps: {
+        title: 'Gaps and the action plan',
+        body:
+          'Anything that costs points becomes a gap, sorted by impact (high, medium, low). Each gap says what is wrong in plain language and what to do next. The action plan is that same list in priority order — fix high-impact items first for the biggest lift.',
+      },
     },
     mcp: {
       title: 'Set up local MCP',
@@ -127,12 +152,12 @@ export const en = {
     keys: {
       title: 'API keys',
       body:
-        'Save OpenAI and/or Anthropic keys in Settings. They stay in OS secure storage, never in SQLite.\n\nFor MCP-only use, you can also set GEO_LENS_OPENAI_API_KEY and GEO_LENS_ANTHROPIC_API_KEY in the client environment.',
+        'Save any combination of OpenAI, Anthropic, Gemini, Grok, Groq, or OpenRouter keys in Settings. They stay in OS secure storage, never in SQLite.\n\nFor MCP-only use, set GEO_LENS_OPENAI_API_KEY, GEO_LENS_ANTHROPIC_API_KEY, GEO_LENS_GEMINI_API_KEY, GEO_LENS_GROK_API_KEY, GEO_LENS_GROQ_API_KEY, and/or GEO_LENS_OPENROUTER_API_KEY in the client environment.',
     },
   },
   settings: {
     title: 'Settings',
-    description: 'API keys stay in OS secure storage — never in SQLite.',
+    description: 'API keys stay in OS secure storage — never in SQLite. Add at least one provider to probe AI visibility.',
     navLabel: 'Settings sections',
     sections: {
       general: 'General',
@@ -149,8 +174,16 @@ export const en = {
     themeDark: 'Dark',
     openaiKeyLabel: 'OpenAI API key',
     anthropicKeyLabel: 'Anthropic API key',
+    geminiKeyLabel: 'Gemini API key',
+    grokKeyLabel: 'Grok (xAI) API key',
+    groqKeyLabel: 'Groq API key',
+    openRouterKeyLabel: 'OpenRouter API key',
     openaiKeyPlaceholder: 'sk-…',
     anthropicKeyPlaceholder: 'sk-ant-…',
+    geminiKeyPlaceholder: 'AIza…',
+    grokKeyPlaceholder: 'xai-…',
+    groqKeyPlaceholder: 'gsk_…',
+    openRouterKeyPlaceholder: 'sk-or-…',
     saveLabel: 'Save settings',
     savedLabel: 'Saved',
     saveErrorLabel: 'Could not save settings. Try again.',

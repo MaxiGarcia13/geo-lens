@@ -2,13 +2,54 @@ import { Button, Input, Label } from '@geo-lens/ui';
 import { useTranslation } from 'react-i18next';
 import { useSettingsStore } from '#/stores/settings-store.js';
 
+const API_KEY_FIELDS = [
+  {
+    id: 'openai',
+    valueKey: 'openaiApiKey',
+    setKey: 'setOpenaiApiKey',
+    labelKey: 'settings.openaiKeyLabel',
+    placeholderKey: 'settings.openaiKeyPlaceholder',
+  },
+  {
+    id: 'anthropic',
+    valueKey: 'anthropicApiKey',
+    setKey: 'setAnthropicApiKey',
+    labelKey: 'settings.anthropicKeyLabel',
+    placeholderKey: 'settings.anthropicKeyPlaceholder',
+  },
+  {
+    id: 'gemini',
+    valueKey: 'geminiApiKey',
+    setKey: 'setGeminiApiKey',
+    labelKey: 'settings.geminiKeyLabel',
+    placeholderKey: 'settings.geminiKeyPlaceholder',
+  },
+  {
+    id: 'grok',
+    valueKey: 'grokApiKey',
+    setKey: 'setGrokApiKey',
+    labelKey: 'settings.grokKeyLabel',
+    placeholderKey: 'settings.grokKeyPlaceholder',
+  },
+  {
+    id: 'groq',
+    valueKey: 'groqApiKey',
+    setKey: 'setGroqApiKey',
+    labelKey: 'settings.groqKeyLabel',
+    placeholderKey: 'settings.groqKeyPlaceholder',
+  },
+  {
+    id: 'openrouter',
+    valueKey: 'openRouterApiKey',
+    setKey: 'setOpenRouterApiKey',
+    labelKey: 'settings.openRouterKeyLabel',
+    placeholderKey: 'settings.openRouterKeyPlaceholder',
+  },
+] as const;
+
 export function SettingsApiKeysPanel() {
   const { t } = useTranslation();
-  const openaiApiKey = useSettingsStore((state) => state.openaiApiKey);
-  const anthropicApiKey = useSettingsStore((state) => state.anthropicApiKey);
   const saveStatus = useSettingsStore((state) => state.saveStatus);
-  const setOpenaiApiKey = useSettingsStore((state) => state.setOpenaiApiKey);
-  const setAnthropicApiKey = useSettingsStore((state) => state.setAnthropicApiKey);
   const save = useSettingsStore((state) => state.save);
 
   return (
@@ -20,29 +61,16 @@ export function SettingsApiKeysPanel() {
         <p className="text-sm text-muted-foreground">{t('settings.description')}</p>
       </div>
 
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="settings-openai-key">{t('settings.openaiKeyLabel')}</Label>
-        <Input
-          id="settings-openai-key"
-          type="password"
-          autoComplete="off"
-          value={openaiApiKey}
-          placeholder={t('settings.openaiKeyPlaceholder')}
-          onChange={(event) => setOpenaiApiKey(event.target.value)}
+      {API_KEY_FIELDS.map((field) => (
+        <ApiKeyField
+          key={field.id}
+          id={field.id}
+          labelKey={field.labelKey}
+          placeholderKey={field.placeholderKey}
+          valueKey={field.valueKey}
+          setKey={field.setKey}
         />
-      </div>
-
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="settings-anthropic-key">{t('settings.anthropicKeyLabel')}</Label>
-        <Input
-          id="settings-anthropic-key"
-          type="password"
-          autoComplete="off"
-          value={anthropicApiKey}
-          placeholder={t('settings.anthropicKeyPlaceholder')}
-          onChange={(event) => setAnthropicApiKey(event.target.value)}
-        />
-      </div>
+      ))}
 
       <div className="flex items-center gap-4">
         <Button
@@ -69,5 +97,40 @@ export function SettingsApiKeysPanel() {
           : null}
       </div>
     </section>
+  );
+}
+
+interface ApiKeyFieldProps {
+  id: string;
+  labelKey: (typeof API_KEY_FIELDS)[number]['labelKey'];
+  placeholderKey: (typeof API_KEY_FIELDS)[number]['placeholderKey'];
+  valueKey: (typeof API_KEY_FIELDS)[number]['valueKey'];
+  setKey: (typeof API_KEY_FIELDS)[number]['setKey'];
+}
+
+function ApiKeyField({
+  id,
+  labelKey,
+  placeholderKey,
+  valueKey,
+  setKey,
+}: ApiKeyFieldProps) {
+  const { t } = useTranslation();
+  const value = useSettingsStore((state) => state[valueKey]);
+  const setValue = useSettingsStore((state) => state[setKey]);
+  const inputId = `settings-${id}-key`;
+
+  return (
+    <div className="flex flex-col gap-2">
+      <Label htmlFor={inputId}>{t(labelKey)}</Label>
+      <Input
+        id={inputId}
+        type="password"
+        autoComplete="off"
+        value={value}
+        placeholder={t(placeholderKey)}
+        onChange={(event) => setValue(event.target.value)}
+      />
+    </div>
   );
 }

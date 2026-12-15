@@ -15,7 +15,8 @@
 
   "dependencies": {
     "@geo-lens/shared": "workspace:*",
-    "cheerio": "^1.2.0"
+    "cheerio": "^1.2.0",
+    "openai": "^7.74.0"
   },
   "devDependencies": {
     "typescript": "~6.0.3",

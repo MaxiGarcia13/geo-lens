@@ -84,20 +84,45 @@ export const es = {
   },
   guide: {
     title: 'Guía',
-    description: 'Cómo Geo Lens puntúa sitios y cómo conectar el servidor MCP local.',
+    description: 'Cómo Geo Lens puntúa tu sitio, las comprobaciones opcionales de IA y cómo conectar herramientas como Cursor.',
     navLabel: 'Secciones de la guía',
     scores: {
       title: 'Cómo funcionan las puntuaciones',
       intro:
-        'Cada auditoría empieza con un análisis determinista de preparación del sitio. La visibilidad en IA es opcional y solo corre si la activas y hay claves API.',
-      steps: [
-        'El crawl recoge HTML más robots.txt, llms.txt y señales de datos estructurados.',
-        'La preparación del sitio puntúa esas señales en una rúbrica 0–100 y convierte fallos en brechas accionables.',
-        'Si activas visibilidad en IA, Geo Lens consulta 1–2 modelos sobre mención de marca y cita del dominio.',
-        'La visibilidad en IA se puntúa según tasas de mención y cita en las respuestas útiles de la sonda.',
-      ],
-      composite:
-        'Cuando corren sondas de IA, la puntuación hero es 70% preparación del sitio + 30% visibilidad en IA. Sin sondas, la puntuación hero es solo preparación del sitio.',
+        'Geo Lens te da una puntuación general de 0 a 100, con un veredicto corto. Ese número sale de dos comprobaciones: qué tan lista está tu web para que la IA la entienda y cite, y — si lo activas — si las herramientas de chat con IA ya hablan de tu marca.',
+      siteReadiness: {
+        title: 'Preparación del sitio (siempre se mide)',
+        body:
+          'Primero, Geo Lens lee tu página de inicio y algunos archivos públicos del sitio. No inventa: cada punto es un aprobado, un aprobado parcial o un fallo, y con eso arma una puntuación de 0 a 100.',
+        checks: [
+          'Título claro, una descripción breve y un encabezado principal para que la IA sepa de qué trata la página.',
+          'Un archivo robots.txt que no bloquee a los rastreadores de IA importantes (por ejemplo GPTBot o ClaudeBot).',
+          'Datos estructurados (marcado schema) que nombren tu organización o sitio de forma que las máquinas lo entiendan.',
+          'Un archivo llms.txt que resuma tu marca y enlace a páginas importantes.',
+        ],
+      },
+      aiVisibility: {
+        title: 'Visibilidad en IA (opcional)',
+        body:
+          'Si activas “También medir visibilidad en IA” y añades claves API en Ajustes, Geo Lens pregunta a modelos de IA reales sobre tu marca — el tipo de preguntas que haría un comprador.',
+        steps: [
+          'Usa las claves que guardaste (OpenAI, Anthropic, Gemini, Grok, Groq, OpenRouter). Pregunta a cada proveedor que tenga clave.',
+          'Envía un par de preguntas sencillas, como “Háblame de [tu marca]” y quiénes compiten en el mismo espacio.',
+          'En cada respuesta mira dos cosas simples: ¿nombra tu marca? ¿incluye tu sitio web?',
+          'La mitad de la puntuación de IA viene de menciones de marca y la otra mitad de citas a tu web. Más “sí” → mejor nota.',
+          'En el resultado verás fragmentos de esas respuestas como evidencia. Si una consulta falla o vuelve vacía, se omite: un fallo no inventa una puntuación.',
+        ],
+      },
+      overall: {
+        title: 'Tu puntuación general',
+        body:
+          'Sin medición de IA, el número grande es solo la preparación del sitio. Con medición de IA, es 70% preparación del sitio y 30% visibilidad en IA — así que un sitio sólido sigue pesando más, pero la presencia en IA puede subir o bajar el total.',
+      },
+      gaps: {
+        title: 'Brechas y plan de acción',
+        body:
+          'Todo lo que resta puntos se convierte en una brecha, ordenada por impacto (alto, medio, bajo). Cada una explica qué falla en lenguaje claro y qué hacer. El plan de acción es esa misma lista por prioridad: arregla primero lo de alto impacto para ganar más puntos.',
+      },
     },
     mcp: {
       title: 'Configurar MCP local',
@@ -127,12 +152,12 @@ export const es = {
     keys: {
       title: 'Claves API',
       body:
-        'Guarda claves de OpenAI y/o Anthropic en Ajustes. Quedan en el almacén seguro del SO, nunca en SQLite.\n\nPara uso solo por MCP, también puedes definir GEO_LENS_OPENAI_API_KEY y GEO_LENS_ANTHROPIC_API_KEY en el entorno del cliente.',
+        'Guarda cualquier combinación de claves de OpenAI, Anthropic, Gemini, Grok, Groq u OpenRouter en Ajustes. Quedan en el almacén seguro del SO, nunca en SQLite.\n\nPara uso solo por MCP, define GEO_LENS_OPENAI_API_KEY, GEO_LENS_ANTHROPIC_API_KEY, GEO_LENS_GEMINI_API_KEY, GEO_LENS_GROK_API_KEY, GEO_LENS_GROQ_API_KEY y/o GEO_LENS_OPENROUTER_API_KEY en el entorno del cliente.',
     },
   },
   settings: {
     title: 'Ajustes',
-    description: 'Las claves API se guardan en el almacén seguro del SO — nunca en SQLite.',
+    description: 'Las claves API se guardan en el almacén seguro del SO — nunca en SQLite. Añade al menos un proveedor para medir visibilidad en IA.',
     navLabel: 'Secciones de ajustes',
     sections: {
       general: 'General',
@@ -149,8 +174,16 @@ export const es = {
     themeDark: 'Oscuro',
     openaiKeyLabel: 'Clave API de OpenAI',
     anthropicKeyLabel: 'Clave API de Anthropic',
+    geminiKeyLabel: 'Clave API de Gemini',
+    grokKeyLabel: 'Clave API de Grok (xAI)',
+    groqKeyLabel: 'Clave API de Groq',
+    openRouterKeyLabel: 'Clave API de OpenRouter',
     openaiKeyPlaceholder: 'sk-…',
     anthropicKeyPlaceholder: 'sk-ant-…',
+    geminiKeyPlaceholder: 'AIza…',
+    grokKeyPlaceholder: 'xai-…',
+    groqKeyPlaceholder: 'gsk_…',
+    openRouterKeyPlaceholder: 'sk-or-…',
     saveLabel: 'Guardar ajustes',
     savedLabel: 'Guardado',
     saveErrorLabel: 'No se pudieron guardar los ajustes. Inténtalo de nuevo.',

@@ -3,6 +3,7 @@ import type { FetchHtmlOptions } from './crawl/fetch-html.js';
 import type { LlmProbeCredentials } from './llm-probe/types.js';
 import { collectSiteSignals } from './crawl/collect-site-signals.js';
 import { crawlPageHtml } from './crawl/crawl-page-html.js';
+import { hasAnyApiKey } from './llm-probe/has-any-api-key.js';
 import { runLlmProbes } from './llm-probe/run-llm-probes.js';
 import { compositeScore } from './score/composite-score.js';
 import { scoreSiteReadiness } from './score/score-site-readiness.js';
@@ -86,13 +87,6 @@ export async function runAudit(
     aiEvidence,
     createdAt: now().toISOString(),
   };
-}
-
-function hasAnyApiKey(credentials: LlmProbeCredentials | undefined): boolean {
-  return Boolean(
-    credentials?.openaiApiKey?.trim()
-    || credentials?.anthropicApiKey?.trim(),
-  );
 }
 
 function compositeVerdict(

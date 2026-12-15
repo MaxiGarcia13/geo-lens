@@ -39,7 +39,7 @@ flowchart TB
 
 1. Enter a **brand** and **URL**.
 2. Analysis crawls on-page signals and scores readiness with a deterministic rubric.
-3. If API keys are configured, it probes 1–2 AI models for mention/citation.
+3. If API keys are configured, it probes the providers you configured (OpenAI, Anthropic, Gemini, Grok, Groq, OpenRouter) for mention/citation.
 4. Results show a hero score, dimension bars, top gaps, and an action plan.
 5. Runs are saved to a **shared local SQLite** file used by both the desktop app and MCP.
 
@@ -102,7 +102,7 @@ pnpm dev:desktop:tauri     # Tauri window (needs Rust; uses plugin-http, no CORS
 
 Or via the package scripts: `pnpm --filter @geo-lens/desktop dev` / `dev:tauri`.
 
-Successful audits save to the shared local SQLite history. API keys in Settings use OS secure storage (Keychain / credential store); MCP reads the same keyring entries, or `GEO_LENS_OPENAI_API_KEY` / `GEO_LENS_ANTHROPIC_API_KEY`.
+Successful audits save to the shared local SQLite history. API keys in Settings use OS secure storage (Keychain / credential store); MCP reads the same keyring entries, or `GEO_LENS_OPENAI_API_KEY` / `GEO_LENS_ANTHROPIC_API_KEY` / `GEO_LENS_GEMINI_API_KEY` / `GEO_LENS_GROK_API_KEY` / `GEO_LENS_GROQ_API_KEY` / `GEO_LENS_OPENROUTER_API_KEY`.
 
 ### Local MCP (dev)
 

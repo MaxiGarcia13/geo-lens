@@ -1,4 +1,4 @@
-import { runLlmProbes } from '@geo-lens/analysis';
+import { hasAnyApiKey, runLlmProbes } from '@geo-lens/analysis';
 import { loadLlmCredentials } from '../credentials.js';
 import { toolError, toolJson } from '../format.js';
 
@@ -10,9 +10,9 @@ export interface ProbeBrandArgs {
 export async function handleProbeBrand(args: ProbeBrandArgs) {
   try {
     const credentials = loadLlmCredentials();
-    if (!credentials.openaiApiKey && !credentials.anthropicApiKey) {
+    if (!hasAnyApiKey(credentials)) {
       return toolError(
-        'No API keys available. Save keys in Geo Lens Settings or set GEO_LENS_OPENAI_API_KEY / GEO_LENS_ANTHROPIC_API_KEY.',
+        'No API keys available. Save keys in Geo Lens Settings or set GEO_LENS_*_API_KEY for OpenAI, Anthropic, Gemini, Grok, Groq, or OpenRouter.',
       );
     }
 

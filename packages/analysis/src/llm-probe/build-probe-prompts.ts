@@ -1,4 +1,4 @@
-import { MAX_PROBE_PROMPTS } from './types.js';
+export const MAX_PROBE_PROMPTS = 2;
 
 export function buildProbePrompts(brand: string, url: string): string[] {
   const domain = extractHostname(url);

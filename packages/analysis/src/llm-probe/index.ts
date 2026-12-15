@@ -3,9 +3,27 @@ export {
   brandIsMentioned,
   domainIsCited,
 } from './analyze-answer.js';
-export { createAnthropicClient } from './anthropic-client.js';
-export { buildProbePrompts } from './build-probe-prompts.js';
-export { createOpenAiClient } from './openai-client.js';
+export {
+  buildProbePrompts,
+  MAX_PROBE_PROMPTS,
+} from './build-probe-prompts.js';
+export { createProbeClients } from './create-probe-clients.js';
+export { hasAnyApiKey } from './has-any-api-key.js';
+export { createOpenAiCompatibleClient } from './openai-compatible-client.js';
+export type { OpenAiCompatibleClientOptions } from './openai-compatible-client.js';
+export type {
+  LlmProviderDefinition,
+  LlmProviderId,
+} from './provider-registry.js';
+export {
+  DEFAULT_ANTHROPIC_MODEL,
+  DEFAULT_GEMINI_MODEL,
+  DEFAULT_GROK_MODEL,
+  DEFAULT_GROQ_MODEL,
+  DEFAULT_OPENAI_MODEL,
+  DEFAULT_OPENROUTER_MODEL,
+  LLM_PROVIDERS,
+} from './provider-registry.js';
 export { runLlmProbes } from './run-llm-probes.js';
 export { scoreAiVisibility } from './score-ai-visibility.js';
 export type {
@@ -13,9 +31,4 @@ export type {
   LlmProbeCredentials,
   LlmProbeRequest,
   LlmProbeResult,
-} from './types.js';
-export {
-  DEFAULT_ANTHROPIC_MODEL,
-  DEFAULT_OPENAI_MODEL,
-  MAX_PROBE_PROMPTS,
 } from './types.js';

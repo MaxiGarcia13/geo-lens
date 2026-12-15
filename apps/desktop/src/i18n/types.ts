@@ -87,8 +87,24 @@ export interface DesktopMessages {
     scores: {
       title: string;
       intro: string;
-      steps: string[];
-      composite: string;
+      siteReadiness: {
+        title: string;
+        body: string;
+        checks: string[];
+      };
+      aiVisibility: {
+        title: string;
+        body: string;
+        steps: string[];
+      };
+      overall: {
+        title: string;
+        body: string;
+      };
+      gaps: {
+        title: string;
+        body: string;
+      };
     };
     mcp: {
       title: string;
@@ -125,8 +141,16 @@ export interface DesktopMessages {
     themeDark: string;
     openaiKeyLabel: string;
     anthropicKeyLabel: string;
+    geminiKeyLabel: string;
+    grokKeyLabel: string;
+    groqKeyLabel: string;
+    openRouterKeyLabel: string;
     openaiKeyPlaceholder: string;
     anthropicKeyPlaceholder: string;
+    geminiKeyPlaceholder: string;
+    grokKeyPlaceholder: string;
+    groqKeyPlaceholder: string;
+    openRouterKeyPlaceholder: string;
     saveLabel: string;
     savedLabel: string;
     saveErrorLabel: string;

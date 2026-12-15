@@ -5,7 +5,13 @@ const memorySecrets = new Map<string, string>();
 export const SECRET_ACCOUNTS = {
   openaiApiKey: 'openai_api_key',
   anthropicApiKey: 'anthropic_api_key',
+  geminiApiKey: 'gemini_api_key',
+  grokApiKey: 'grok_api_key',
+  groqApiKey: 'groq_api_key',
+  openRouterApiKey: 'openrouter_api_key',
 } as const;
+
+export type SecretAccountId = keyof typeof SECRET_ACCOUNTS;
 
 export async function getSecret(account: string): Promise<string | null> {
   if (!isTauri()) {

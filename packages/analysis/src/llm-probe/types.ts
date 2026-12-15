@@ -3,8 +3,16 @@ import type { AiEvidence, Finding } from '@geo-lens/shared';
 export interface LlmProbeCredentials {
   openaiApiKey?: string;
   anthropicApiKey?: string;
+  geminiApiKey?: string;
+  grokApiKey?: string;
+  groqApiKey?: string;
+  openRouterApiKey?: string;
   openaiModel?: string;
   anthropicModel?: string;
+  geminiModel?: string;
+  grokModel?: string;
+  groqModel?: string;
+  openRouterModel?: string;
 }
 
 export interface LlmProbeRequest {
@@ -25,7 +33,3 @@ export interface ChatCompletionClient {
   providerLabel: string;
   complete: (prompt: string) => Promise<string>;
 }
-
-export const MAX_PROBE_PROMPTS = 2;
-export const DEFAULT_OPENAI_MODEL = 'gpt-4.1-mini';
-export const DEFAULT_ANTHROPIC_MODEL = 'claude-sonnet-4-5';

@@ -24,10 +24,22 @@ export async function runDesktopAudit(
 }
 
 function resolveLlmCredentials(): LlmProbeCredentials {
-  const { openaiApiKey, anthropicApiKey } = useSettingsStore.getState();
+  const {
+    openaiApiKey,
+    anthropicApiKey,
+    geminiApiKey,
+    grokApiKey,
+    groqApiKey,
+    openRouterApiKey,
+  } = useSettingsStore.getState();
+
   return {
     openaiApiKey: openaiApiKey.trim() || undefined,
     anthropicApiKey: anthropicApiKey.trim() || undefined,
+    geminiApiKey: geminiApiKey.trim() || undefined,
+    grokApiKey: grokApiKey.trim() || undefined,
+    groqApiKey: groqApiKey.trim() || undefined,
+    openRouterApiKey: openRouterApiKey.trim() || undefined,
   };
 }
 
