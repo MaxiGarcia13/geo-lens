@@ -1,4 +1,8 @@
 minimumReleaseAgeExcludePrune: true
+minimumReleaseAgeExclude:
+  - lucide-react@1.92.0
+  - '@types/react@19.3.4'
+
 trustPolicy: no-downgrade
 shellEmulator: true
 
