@@ -8,6 +8,10 @@ export interface DesktopMessages {
     mcpStatus: string;
     sqliteStatus: string;
     localeGroup: string;
+    breadcrumbs: {
+      navLabel: string;
+      result: string;
+    };
   };
   home: {
     title: string;

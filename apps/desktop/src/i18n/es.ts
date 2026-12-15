@@ -10,6 +10,10 @@ export const es = {
     mcpStatus: 'MCP listo',
     sqliteStatus: 'SQLite local',
     localeGroup: 'Idioma',
+    breadcrumbs: {
+      navLabel: 'Ruta de navegación',
+      result: 'Resultado',
+    },
   },
   home: {
     title: 'Nueva auditoría',

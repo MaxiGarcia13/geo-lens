@@ -1,5 +1,6 @@
 import { cn, StatusChip } from '@geo-lens/ui';
 import { useTranslation } from 'react-i18next';
+import { Breadcrumbs } from './breadcrumbs.js';
 
 export interface TopBarProps {
   mcpReady?: boolean;
@@ -12,24 +13,22 @@ export function TopBar({ mcpReady = true, className }: TopBarProps) {
   return (
     <header
       className={cn(
-        'flex h-14 shrink-0 items-center justify-between border-b border-border bg-card px-8',
+        'flex h-14 shrink-0 items-center justify-between gap-4 border-b border-border bg-card px-8',
         className,
       )}
     >
-      <div className="flex items-center gap-4">
-        <span className="font-display text-base font-semibold text-foreground">
+      <div className="flex min-w-0 items-center gap-4">
+        <span className="shrink-0 font-display text-base font-semibold text-foreground">
           {t('shell.brand')}
         </span>
-        <StatusChip
-          label={t('shell.mcpStatus')}
-          ready={mcpReady}
-          className="hidden sm:inline-flex"
-        />
+        <Breadcrumbs />
       </div>
 
-      <span className="font-mono text-xs text-muted-foreground">
-        {t('shell.sqliteStatus')}
-      </span>
+      <StatusChip
+        label={t('shell.mcpStatus')}
+        ready={mcpReady}
+        className="shrink-0"
+      />
     </header>
   );
 }

@@ -10,6 +10,10 @@ export const en = {
     mcpStatus: 'MCP ready',
     sqliteStatus: 'Local SQLite',
     localeGroup: 'Language',
+    breadcrumbs: {
+      navLabel: 'Breadcrumb',
+      result: 'Result',
+    },
   },
   home: {
     title: 'New audit',
