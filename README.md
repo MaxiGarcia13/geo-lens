@@ -100,24 +100,28 @@ pnpm --filter @geo-lens/desktop dev          # Vite UI only
 pnpm --filter @geo-lens/desktop tauri:dev    # Tauri window (needs Rust)
 ```
 
-Audits that crawl remote sites should run under `tauri:dev` so HTTP uses the Tauri plugin (no browser CORS). History persistence and secure key storage land in later tasks.
+Audits that crawl remote sites should run under `tauri:dev` so HTTP uses the Tauri plugin (no browser CORS). Successful audits save to the shared local SQLite history. API keys in Settings use OS secure storage (Keychain / credential store); MCP reads the same keyring entries, or `GEO_LENS_OPENAI_API_KEY` / `GEO_LENS_ANTHROPIC_API_KEY`.
 
-When the desktop app is installable, register the bundled MCP in Cursor:
+### Local MCP (dev)
+
+```bash
+pnpm --filter @geo-lens/mcp start
+```
+
+Point Cursor at the workspace binary:
 
 ```json
 {
   "mcpServers": {
     "geo-lens": {
-      "command": "/Applications/Geo Lens.app/Contents/MacOS/geo-lens-mcp",
-      "args": []
+      "command": "pnpm",
+      "args": ["--filter", "@geo-lens/mcp", "exec", "geo-lens-mcp"]
     }
   }
 }
 ```
 
-(Exact binary path may vary by OS; Settings will include a **Copy MCP config** action.)
-
-For local development once the MCP entrypoint exists, you can also point Cursor at the workspace binary (for example `pnpm --filter @geo-lens/mcp exec geo-lens-mcp`).
+When the desktop app is installable, register the bundled MCP binary instead (path varies by OS; Settings will include a **Copy MCP config** action).
 
 ## License
 

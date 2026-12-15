@@ -1,4 +1,4 @@
-import { createHashRouter, Navigate } from 'react-router';
+import { createBrowserRouter, Navigate } from 'react-router';
 import { AppLayout } from '#/layouts/app-layout.js';
 import { ActionPlanScreen } from '#/screens/action-plan-screen.js';
 import { AnalyzingScreen } from '#/screens/analyzing-screen.js';
@@ -7,7 +7,7 @@ import { HomeScreen } from '#/screens/home-screen.js';
 import { ResultScreen } from '#/screens/result-screen/index.js';
 import { SettingsScreen } from '#/screens/settings-screen.js';
 
-export const router = createHashRouter([
+export const router = createBrowserRouter([
   {
     path: '/',
     element: <AppLayout />,

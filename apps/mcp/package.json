@@ -4,16 +4,21 @@
   "version": "0.0.0",
   "private": true,
   "bin": {
-    "geo-lens-mcp": "./src/index.ts"
+    "geo-lens-mcp": "./bin/geo-lens-mcp.mjs"
   },
   "scripts": {
     "build": "tsc --noEmit -p tsconfig.json",
+    "start": "tsx ./src/index.ts",
     "clean": "rm -rf node_modules dist .turbo *.tsbuildinfo"
   },
   "dependencies": {
     "@geo-lens/analysis": "workspace:*",
     "@geo-lens/db": "workspace:*",
-    "@geo-lens/shared": "workspace:*"
+    "@geo-lens/shared": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@napi-rs/keyring": "^2.1.2",
+    "tsx": "^4.21.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

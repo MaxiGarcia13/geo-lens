@@ -1,9 +1,8 @@
+import type { AuditProgressStep } from '@geo-lens/analysis';
 import { cn } from '@geo-lens/ui';
 import { useTranslation } from 'react-i18next';
 import { Navigate } from 'react-router';
 import { useAuditStore } from '#/stores/audit-store.js';
-
-const STEP_IDS = ['crawl', 'score'] as const;
 
 export interface AnalyzingScreenProps {
   className?: string;
@@ -14,6 +13,7 @@ export function AnalyzingScreen({ className }: AnalyzingScreenProps) {
   const isRunning = useAuditStore((state) => state.isRunning);
   const activeStepId = useAuditStore((state) => state.activeStepId);
   const result = useAuditStore((state) => state.result);
+  const includeAiVisibility = useAuditStore((state) => state.includeAiVisibility);
 
   if (!isRunning && result) {
     return <Navigate to="/result" replace />;
@@ -23,7 +23,10 @@ export function AnalyzingScreen({ className }: AnalyzingScreenProps) {
     return <Navigate to="/" replace />;
   }
 
-  const activeIndex = STEP_IDS.indexOf(activeStepId);
+  const stepIds: AuditProgressStep[] = includeAiVisibility
+    ? ['crawl', 'score', 'probe']
+    : ['crawl', 'score'];
+  const activeIndex = stepIds.indexOf(activeStepId);
 
   return (
     <div className={cn('flex w-full max-w-xl flex-col gap-8', className)}>
@@ -35,7 +38,7 @@ export function AnalyzingScreen({ className }: AnalyzingScreenProps) {
       </div>
 
       <ol className="flex flex-col gap-4">
-        {STEP_IDS.map((stepId, index) => {
+        {stepIds.map((stepId, index) => {
           const done = activeIndex > index;
           const active = stepId === activeStepId;
 

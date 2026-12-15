@@ -1,29 +1,89 @@
 import type { AppLocale } from '#/i18n/locales.js';
 import { create } from 'zustand';
-import { DEFAULT_LOCALE } from '#/i18n/locales.js';
 import { i18n } from '#/i18n/setup.js';
+import {
+  getSecret,
+  SECRET_ACCOUNTS,
+  setSecret,
+} from '#/utils/secure-secrets.js';
+import {
+  DEFAULT_MODEL,
+  loadSettingsPreferences,
+  saveSettingsPreferences,
+} from '#/utils/settings-preferences.js';
 
 interface SettingsState {
   locale: AppLocale;
   openaiApiKey: string;
   anthropicApiKey: string;
   model: string;
+  hydrated: boolean;
+  saveStatus: 'idle' | 'saving' | 'saved' | 'error';
   setLocale: (locale: AppLocale) => void;
   setOpenaiApiKey: (value: string) => void;
   setAnthropicApiKey: (value: string) => void;
   setModel: (value: string) => void;
+  hydrate: () => Promise<void>;
+  save: () => Promise<boolean>;
 }
 
-export const useSettingsStore = create<SettingsState>((set) => ({
-  locale: DEFAULT_LOCALE,
+const initialPreferences = loadSettingsPreferences();
+
+export const useSettingsStore = create<SettingsState>((set, get) => ({
+  locale: initialPreferences.locale,
   openaiApiKey: '',
   anthropicApiKey: '',
-  model: 'gpt-4.1-mini',
+  model: initialPreferences.model,
+  hydrated: false,
+  saveStatus: 'idle',
   setLocale: (locale) => {
     set({ locale });
     void i18n.changeLanguage(locale);
+    const { model } = get();
+    saveSettingsPreferences({ locale, model });
   },
-  setOpenaiApiKey: (openaiApiKey) => set({ openaiApiKey }),
-  setAnthropicApiKey: (anthropicApiKey) => set({ anthropicApiKey }),
-  setModel: (model) => set({ model }),
+  setOpenaiApiKey: (openaiApiKey) => set({ openaiApiKey, saveStatus: 'idle' }),
+  setAnthropicApiKey: (anthropicApiKey) => set({ anthropicApiKey, saveStatus: 'idle' }),
+  setModel: (model) => {
+    set({ model, saveStatus: 'idle' });
+    const { locale } = get();
+    saveSettingsPreferences({ locale, model });
+  },
+  hydrate: async () => {
+    if (get().hydrated) {
+      return;
+    }
+
+    const preferences = loadSettingsPreferences();
+    const [openaiApiKey, anthropicApiKey] = await Promise.all([
+      getSecret(SECRET_ACCOUNTS.openaiApiKey),
+      getSecret(SECRET_ACCOUNTS.anthropicApiKey),
+    ]);
+
+    set({
+      locale: preferences.locale,
+      model: preferences.model || DEFAULT_MODEL,
+      openaiApiKey: openaiApiKey ?? '',
+      anthropicApiKey: anthropicApiKey ?? '',
+      hydrated: true,
+    });
+    void i18n.changeLanguage(preferences.locale);
+  },
+  save: async () => {
+    const { locale, model, openaiApiKey, anthropicApiKey } = get();
+    set({ saveStatus: 'saving' });
+
+    try {
+      await Promise.all([
+        setSecret(SECRET_ACCOUNTS.openaiApiKey, openaiApiKey),
+        setSecret(SECRET_ACCOUNTS.anthropicApiKey, anthropicApiKey),
+      ]);
+      saveSettingsPreferences({ locale, model });
+      set({ saveStatus: 'saved' });
+      return true;
+    } catch {
+      set({ saveStatus: 'error' });
+      return false;
+    }
+  },
 }));

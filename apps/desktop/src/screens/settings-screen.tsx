@@ -12,9 +12,11 @@ export function SettingsScreen({ className }: SettingsScreenProps) {
   const openaiApiKey = useSettingsStore((state) => state.openaiApiKey);
   const anthropicApiKey = useSettingsStore((state) => state.anthropicApiKey);
   const model = useSettingsStore((state) => state.model);
+  const saveStatus = useSettingsStore((state) => state.saveStatus);
   const setOpenaiApiKey = useSettingsStore((state) => state.setOpenaiApiKey);
   const setAnthropicApiKey = useSettingsStore((state) => state.setAnthropicApiKey);
   const setModel = useSettingsStore((state) => state.setModel);
+  const save = useSettingsStore((state) => state.save);
 
   return (
     <div className={cn('flex w-full max-w-xl flex-col gap-8', className)}>
@@ -65,9 +67,30 @@ export function SettingsScreen({ className }: SettingsScreenProps) {
           />
         </div>
 
-        <Button type="button" className="w-fit">
-          {t('settings.saveLabel')}
-        </Button>
+        <div className="flex items-center gap-4">
+          <Button
+            type="button"
+            className="w-fit"
+            disabled={saveStatus === 'saving'}
+            onClick={() => {
+              void save();
+            }}
+          >
+            {t('settings.saveLabel')}
+          </Button>
+          {saveStatus === 'saved'
+            ? (
+                <p className="text-sm text-muted-foreground">{t('settings.savedLabel')}</p>
+              )
+            : null}
+          {saveStatus === 'error'
+            ? (
+                <p className="text-sm text-destructive" role="alert">
+                  {t('settings.saveErrorLabel')}
+                </p>
+              )
+            : null}
+        </div>
       </div>
     </div>
   );

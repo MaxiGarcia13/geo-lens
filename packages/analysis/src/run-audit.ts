@@ -1,21 +1,31 @@
 import type { AuditInput, AuditResult } from '@geo-lens/shared';
 import type { FetchHtmlOptions } from './crawl/fetch-html.js';
+import type { LlmProbeCredentials } from './llm-probe/types.js';
 import { collectSiteSignals } from './crawl/collect-site-signals.js';
 import { crawlPageHtml } from './crawl/crawl-page-html.js';
+import { runLlmProbes } from './llm-probe/run-llm-probes.js';
+import { compositeScore } from './score/composite-score.js';
 import { scoreSiteReadiness } from './score/score-site-readiness.js';
+import { siteReadinessVerdict } from './score/verdict.js';
 
-export type AuditProgressStep = 'crawl' | 'score';
+export type AuditProgressStep = 'crawl' | 'score' | 'probe';
 
 export interface RunAuditOptions extends FetchHtmlOptions {
   now?: () => Date;
   onProgress?: (step: AuditProgressStep) => void;
+  llmCredentials?: LlmProbeCredentials;
 }
 
 export async function runAudit(
   input: AuditInput,
   options: RunAuditOptions = {},
 ): Promise<AuditResult> {
-  const { now = () => new Date(), onProgress, ...fetchOptions } = options;
+  const {
+    now = () => new Date(),
+    onProgress,
+    llmCredentials,
+    ...fetchOptions
+  } = options;
   const url = normalizeAuditUrl(input.url);
 
   onProgress?.('crawl');
@@ -28,17 +38,78 @@ export async function runAudit(
     signals,
   });
 
+  let aiScore: number | null = null;
+  let aiEvidence;
+  let findings = readiness.findings;
+  const dimensions = [readiness.dimension];
+
+  const shouldProbe = input.includeAiVisibility
+    && hasAnyApiKey(llmCredentials);
+
+  if (shouldProbe && llmCredentials) {
+    onProgress?.('probe');
+    const probeResult = await runLlmProbes({
+      brand: input.brand.trim(),
+      url,
+      credentials: llmCredentials,
+      fetchImpl: fetchOptions.fetchImpl,
+    });
+
+    if (probeResult) {
+      aiScore = probeResult.score;
+      aiEvidence = probeResult.evidence;
+      dimensions.push({
+        id: 'ai-visibility',
+        score: probeResult.score,
+      });
+      findings = [
+        ...findings,
+        ...probeResult.findings,
+      ];
+    }
+  }
+
+  const score = compositeScore(readiness.score, aiScore);
+  const verdict = aiScore == null
+    ? readiness.verdict
+    : compositeVerdict(readiness.score, aiScore, score);
+
   return {
     input: {
       ...input,
       url,
     },
-    score: readiness.score,
-    verdict: readiness.verdict,
-    dimensions: [readiness.dimension],
-    findings: readiness.findings,
+    score,
+    verdict,
+    dimensions,
+    findings,
+    aiEvidence,
     createdAt: now().toISOString(),
   };
+}
+
+function hasAnyApiKey(credentials: LlmProbeCredentials | undefined): boolean {
+  return Boolean(
+    credentials?.openaiApiKey?.trim()
+    || credentials?.anthropicApiKey?.trim(),
+  );
+}
+
+function compositeVerdict(
+  siteScore: number,
+  aiScore: number,
+  combinedScore: number,
+): string {
+  if (combinedScore >= 80) {
+    return 'Strong overall GEO readiness and AI visibility';
+  }
+  if (aiScore < siteScore - 15) {
+    return 'Site readiness is ahead of AI visibility — probes show limited brand presence';
+  }
+  if (siteScore < aiScore - 15) {
+    return 'AI mentions outpace on-page readiness — fix crawl and citation signals next';
+  }
+  return siteReadinessVerdict(combinedScore);
 }
 
 function normalizeAuditUrl(rawUrl: string): string {

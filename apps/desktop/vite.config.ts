@@ -2,6 +2,7 @@ import process from 'node:process';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
+import { geoLensFetchProxy } from './vite-geo-lens-proxy.js';
 
 const host = process.env.TAURI_DEV_HOST;
 
@@ -9,6 +10,7 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    geoLensFetchProxy(),
   ],
   clearScreen: false,
   server: {
@@ -27,10 +29,14 @@ export default defineConfig({
     },
   },
   optimizeDeps: {
-    include: ['cheerio'],
+    include: ['cheerio', 'sql.js'],
   },
+  assetsInclude: ['**/*.wasm'],
   envPrefix: ['VITE_', 'TAURI_ENV_'],
   build: {
     sourcemap: Boolean(process.env.TAURI_ENV_DEBUG),
+    commonjsOptions: {
+      include: [/sql\.js/, /node_modules/],
+    },
   },
 });

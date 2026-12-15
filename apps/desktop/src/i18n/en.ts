@@ -26,6 +26,7 @@ export const en = {
     steps: {
       crawl: 'Reading your pages and site signals',
       score: 'Scoring readiness and listing gaps',
+      probe: 'Checking whether AI answers mention your brand',
     },
   },
   result: {
@@ -46,7 +47,11 @@ export const en = {
     gapsTitle: 'Top gaps',
     evidenceTitle: 'AI answer evidence',
     actionPlanLabel: 'View action plan',
-    exportLabel: 'Export report',
+    exportHtmlLabel: 'Export HTML',
+    exportPdfLabel: 'Export PDF',
+    reportTitle: 'Geo Lens audit report',
+    reportScoreLabel: 'Overall score',
+    reportDimensionsTitle: 'Dimensions',
     evidence: {
       promptLabel: 'Prompt',
       answerLabel: 'Answer snippet',
@@ -88,6 +93,8 @@ export const en = {
     modelLabel: 'Default model',
     modelPlaceholder: 'gpt-4.1-mini',
     saveLabel: 'Save settings',
+    savedLabel: 'Saved',
+    saveErrorLabel: 'Could not save settings. Try again.',
   },
   bandLabels: {
     good: 'Strong',

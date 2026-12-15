@@ -24,6 +24,7 @@ export interface DesktopMessages {
     steps: {
       crawl: string;
       score: string;
+      probe: string;
     };
   };
   result: {
@@ -44,7 +45,11 @@ export interface DesktopMessages {
     gapsTitle: string;
     evidenceTitle: string;
     actionPlanLabel: string;
-    exportLabel: string;
+    exportHtmlLabel: string;
+    exportPdfLabel: string;
+    reportTitle: string;
+    reportScoreLabel: string;
+    reportDimensionsTitle: string;
     evidence: {
       promptLabel: string;
       answerLabel: string;
@@ -86,6 +91,8 @@ export interface DesktopMessages {
     modelLabel: string;
     modelPlaceholder: string;
     saveLabel: string;
+    savedLabel: string;
+    saveErrorLabel: string;
   };
   bandLabels: {
     good: string;

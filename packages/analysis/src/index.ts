@@ -28,12 +28,31 @@ export {
   type SiteSignals,
 } from './crawl/index.js';
 export {
+  answerSnippet,
+  brandIsMentioned,
+  buildProbePrompts,
+  type ChatCompletionClient,
+  createAnthropicClient,
+  createOpenAiClient,
+  DEFAULT_ANTHROPIC_MODEL,
+  DEFAULT_OPENAI_MODEL,
+  domainIsCited,
+  type LlmProbeCredentials,
+  type LlmProbeRequest,
+  type LlmProbeResult,
+  MAX_PROBE_PROMPTS,
+  runLlmProbes,
+  scoreAiVisibility,
+} from './llm-probe/index.js';
+export {
   type AuditProgressStep,
   runAudit,
   type RunAuditOptions,
 } from './run-audit.js';
 export {
+  aiVisibilityVerdict,
   type CheckResult,
+  compositeScore,
   impactRank,
   runSiteReadinessChecks,
   scoreSiteReadiness,

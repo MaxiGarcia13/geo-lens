@@ -5,6 +5,42 @@
   "windows": ["main"],
   "permissions": [
     "core:default",
+    "fs:default",
+    {
+      "identifier": "fs:allow-exists",
+      "allow": [
+        { "path": "$HOME/Library/Application Support/geo-lens" },
+        { "path": "$HOME/Library/Application Support/geo-lens/**" },
+        { "path": "$HOME/.local/share/geo-lens" },
+        { "path": "$HOME/.local/share/geo-lens/**" },
+        { "path": "$APPDATA/geo-lens" },
+        { "path": "$APPDATA/geo-lens/**" }
+      ]
+    },
+    {
+      "identifier": "fs:allow-mkdir",
+      "allow": [
+        { "path": "$HOME/Library/Application Support/geo-lens" },
+        { "path": "$HOME/.local/share/geo-lens" },
+        { "path": "$APPDATA/geo-lens" }
+      ]
+    },
+    {
+      "identifier": "fs:allow-read-file",
+      "allow": [
+        { "path": "$HOME/Library/Application Support/geo-lens/**" },
+        { "path": "$HOME/.local/share/geo-lens/**" },
+        { "path": "$APPDATA/geo-lens/**" }
+      ]
+    },
+    {
+      "identifier": "fs:allow-write-file",
+      "allow": [
+        { "path": "$HOME/Library/Application Support/geo-lens/**" },
+        { "path": "$HOME/.local/share/geo-lens/**" },
+        { "path": "$APPDATA/geo-lens/**" }
+      ]
+    },
     "http:default",
     {
       "identifier": "http:allow-fetch",

@@ -26,6 +26,7 @@ export const es = {
     steps: {
       crawl: 'Leyendo páginas y señales del sitio',
       score: 'Puntuando preparación y listando brechas',
+      probe: 'Comprobando si las respuestas de IA mencionan tu marca',
     },
   },
   result: {
@@ -46,7 +47,11 @@ export const es = {
     gapsTitle: 'Principales brechas',
     evidenceTitle: 'Evidencia en respuestas de IA',
     actionPlanLabel: 'Ver plan de acción',
-    exportLabel: 'Exportar informe',
+    exportHtmlLabel: 'Exportar HTML',
+    exportPdfLabel: 'Exportar PDF',
+    reportTitle: 'Informe de auditoría Geo Lens',
+    reportScoreLabel: 'Puntuación general',
+    reportDimensionsTitle: 'Dimensiones',
     evidence: {
       promptLabel: 'Prompt',
       answerLabel: 'Fragmento de respuesta',
@@ -88,6 +93,8 @@ export const es = {
     modelLabel: 'Modelo por defecto',
     modelPlaceholder: 'gpt-4.1-mini',
     saveLabel: 'Guardar ajustes',
+    savedLabel: 'Guardado',
+    saveErrorLabel: 'No se pudieron guardar los ajustes. Inténtalo de nuevo.',
   },
   bandLabels: {
     good: 'Fuerte',

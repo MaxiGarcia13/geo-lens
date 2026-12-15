@@ -1,3 +1,5 @@
+export { aiVisibilityVerdict } from './ai-visibility-verdict.js';
+export { compositeScore } from './composite-score.js';
 export { impactRank } from './impact-rank.js';
 export {
   scoreSiteReadiness,

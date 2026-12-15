@@ -1,0 +1,47 @@
+import type { AuditProgressStep, LlmProbeCredentials } from '@geo-lens/analysis';
+import type { AuditInput, AuditResult } from '@geo-lens/shared';
+import { runAudit } from '@geo-lens/analysis';
+import { isTauri } from '@tauri-apps/api/core';
+import { useSettingsStore } from '#/stores/settings-store.js';
+import { createViteDevProxyFetch } from '#/utils/vite-dev-proxy-fetch.js';
+
+export interface RunDesktopAuditOptions {
+  onProgress?: (step: AuditProgressStep) => void;
+}
+
+export async function runDesktopAudit(
+  input: AuditInput,
+  options: RunDesktopAuditOptions = {},
+): Promise<AuditResult> {
+  const fetchImpl = await resolveFetchImpl();
+  const llmCredentials = resolveLlmCredentials();
+
+  return runAudit(input, {
+    fetchImpl,
+    onProgress: options.onProgress,
+    llmCredentials,
+  });
+}
+
+function resolveLlmCredentials(): LlmProbeCredentials {
+  const { openaiApiKey, anthropicApiKey, model } = useSettingsStore.getState();
+  return {
+    openaiApiKey: openaiApiKey.trim() || undefined,
+    anthropicApiKey: anthropicApiKey.trim() || undefined,
+    openaiModel: model.trim() || undefined,
+  };
+}
+
+async function resolveFetchImpl(): Promise<typeof fetch> {
+  if (isTauri()) {
+    const { fetch: tauriFetch } = await import('@tauri-apps/plugin-http');
+    return tauriFetch as unknown as typeof fetch;
+  }
+
+  // Browser-only Vite dev cannot crawl third-party origins (CORS).
+  if (import.meta.env.DEV) {
+    return createViteDevProxyFetch();
+  }
+
+  return globalThis.fetch.bind(globalThis);
+}
