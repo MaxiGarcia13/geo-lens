@@ -1,4 +1,5 @@
 import type { AppLocale } from '#/i18n/locales.js';
+import type { AppTheme } from '#/utils/theme.js';
 import { create } from 'zustand';
 import { i18n } from '#/i18n/setup.js';
 import {
@@ -7,22 +8,22 @@ import {
   setSecret,
 } from '#/utils/secure-secrets.js';
 import {
-  DEFAULT_MODEL,
   loadSettingsPreferences,
   saveSettingsPreferences,
 } from '#/utils/settings-preferences.js';
+import { applyDocumentTheme } from '#/utils/theme.js';
 
 interface SettingsState {
   locale: AppLocale;
+  theme: AppTheme;
   openaiApiKey: string;
   anthropicApiKey: string;
-  model: string;
   hydrated: boolean;
   saveStatus: 'idle' | 'saving' | 'saved' | 'error';
   setLocale: (locale: AppLocale) => void;
+  setTheme: (theme: AppTheme) => void;
   setOpenaiApiKey: (value: string) => void;
   setAnthropicApiKey: (value: string) => void;
-  setModel: (value: string) => void;
   hydrate: () => Promise<void>;
   save: () => Promise<boolean>;
 }
@@ -31,30 +32,33 @@ const initialPreferences = loadSettingsPreferences();
 
 export const useSettingsStore = create<SettingsState>((set, get) => ({
   locale: initialPreferences.locale,
+  theme: initialPreferences.theme,
   openaiApiKey: '',
   anthropicApiKey: '',
-  model: initialPreferences.model,
   hydrated: false,
   saveStatus: 'idle',
   setLocale: (locale) => {
     set({ locale });
     void i18n.changeLanguage(locale);
-    const { model } = get();
-    saveSettingsPreferences({ locale, model });
+    const { theme } = get();
+    saveSettingsPreferences({ locale, theme });
+  },
+  setTheme: (theme) => {
+    applyDocumentTheme(theme);
+    set({ theme });
+    const { locale } = get();
+    saveSettingsPreferences({ locale, theme });
   },
   setOpenaiApiKey: (openaiApiKey) => set({ openaiApiKey, saveStatus: 'idle' }),
   setAnthropicApiKey: (anthropicApiKey) => set({ anthropicApiKey, saveStatus: 'idle' }),
-  setModel: (model) => {
-    set({ model, saveStatus: 'idle' });
-    const { locale } = get();
-    saveSettingsPreferences({ locale, model });
-  },
   hydrate: async () => {
     if (get().hydrated) {
       return;
     }
 
     const preferences = loadSettingsPreferences();
+    applyDocumentTheme(preferences.theme);
+
     const [openaiApiKey, anthropicApiKey] = await Promise.all([
       getSecret(SECRET_ACCOUNTS.openaiApiKey),
       getSecret(SECRET_ACCOUNTS.anthropicApiKey),
@@ -62,7 +66,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
 
     set({
       locale: preferences.locale,
-      model: preferences.model || DEFAULT_MODEL,
+      theme: preferences.theme,
       openaiApiKey: openaiApiKey ?? '',
       anthropicApiKey: anthropicApiKey ?? '',
       hydrated: true,
@@ -70,7 +74,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     void i18n.changeLanguage(preferences.locale);
   },
   save: async () => {
-    const { locale, model, openaiApiKey, anthropicApiKey } = get();
+    const { locale, theme, openaiApiKey, anthropicApiKey } = get();
     set({ saveStatus: 'saving' });
 
     try {
@@ -78,7 +82,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
         setSecret(SECRET_ACCOUNTS.openaiApiKey, openaiApiKey),
         setSecret(SECRET_ACCOUNTS.anthropicApiKey, anthropicApiKey),
       ]);
-      saveSettingsPreferences({ locale, model });
+      saveSettingsPreferences({ locale, theme });
       set({ saveStatus: 'saved' });
       return true;
     } catch {

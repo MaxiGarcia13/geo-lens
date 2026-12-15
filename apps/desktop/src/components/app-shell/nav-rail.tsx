@@ -1,7 +1,7 @@
 import type { AppNavId } from './types.js';
 import { Button, cn } from '@geo-lens/ui';
 import appIconUrl from '@geo-lens/ui/icons/app-icon.png';
-import { Database, History, KeyRound, Radar } from 'lucide-react';
+import { BookOpen, Database, History, Radar, Settings } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router';
 import { NavItem } from './nav-item.js';
@@ -9,6 +9,9 @@ import { NavItem } from './nav-item.js';
 function navIdFromPath(pathname: string): AppNavId {
   if (pathname.startsWith('/history')) {
     return 'history';
+  }
+  if (pathname.startsWith('/guide')) {
+    return 'guide';
   }
   if (pathname.startsWith('/settings')) {
     return 'settings';
@@ -20,8 +23,11 @@ function pathForNav(id: AppNavId): string {
   if (id === 'history') {
     return '/history';
   }
+  if (id === 'guide') {
+    return '/guide/scores';
+  }
   if (id === 'settings') {
-    return '/settings';
+    return '/settings/general';
   }
   return '/';
 }
@@ -66,10 +72,16 @@ export function NavRail({ className }: NavRailProps) {
             icon={<History className="size-5" aria-hidden="true" />}
           />
           <NavItem
+            label={t('shell.guide')}
+            active={activeNav === 'guide'}
+            onClick={() => navigate(pathForNav('guide'))}
+            icon={<BookOpen className="size-5" aria-hidden="true" />}
+          />
+          <NavItem
             label={t('shell.settings')}
             active={activeNav === 'settings'}
             onClick={() => navigate(pathForNav('settings'))}
-            icon={<KeyRound className="size-5" aria-hidden="true" />}
+            icon={<Settings className="size-5" aria-hidden="true" />}
           />
         </nav>
       </div>

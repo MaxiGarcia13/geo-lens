@@ -15,7 +15,7 @@ export function LocaleSwitcher({ className }: LocaleSwitcherProps) {
   return (
     <SegmentedControl
       groupLabel={t('shell.localeGroup')}
-      className={cn(className)}
+      className={cn('w-fit', className)}
     >
       <SegmentedControlItem
         pressed={locale === 'en'}

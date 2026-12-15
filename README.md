@@ -96,11 +96,13 @@ pnpm phoenix      # clean + reinstall
 ### Desktop app
 
 ```bash
-pnpm --filter @geo-lens/desktop dev          # Vite UI only
-pnpm --filter @geo-lens/desktop tauri:dev    # Tauri window (needs Rust)
+pnpm dev:desktop           # Vite UI only (includes a local crawl proxy for CORS)
+pnpm dev:desktop:tauri     # Tauri window (needs Rust; uses plugin-http, no CORS)
 ```
 
-Audits that crawl remote sites should run under `tauri:dev` so HTTP uses the Tauri plugin (no browser CORS). Successful audits save to the shared local SQLite history. API keys in Settings use OS secure storage (Keychain / credential store); MCP reads the same keyring entries, or `GEO_LENS_OPENAI_API_KEY` / `GEO_LENS_ANTHROPIC_API_KEY`.
+Or via the package scripts: `pnpm --filter @geo-lens/desktop dev` / `dev:tauri`.
+
+Successful audits save to the shared local SQLite history. API keys in Settings use OS secure storage (Keychain / credential store); MCP reads the same keyring entries, or `GEO_LENS_OPENAI_API_KEY` / `GEO_LENS_ANTHROPIC_API_KEY`.
 
 ### Local MCP (dev)
 
@@ -108,20 +110,20 @@ Audits that crawl remote sites should run under `tauri:dev` so HTTP uses the Tau
 pnpm --filter @geo-lens/mcp start
 ```
 
-Point Cursor at the workspace binary:
+In the desktop app, open **Settings → Copy MCP config** to put a Cursor `mcp.json` snippet on the clipboard. Equivalent hand-written config:
 
 ```json
 {
   "mcpServers": {
     "geo-lens": {
-      "command": "pnpm",
-      "args": ["--filter", "@geo-lens/mcp", "exec", "geo-lens-mcp"]
+      "command": "node",
+      "args": ["/absolute/path/to/geo-lens/apps/mcp/bin/geo-lens-mcp.mjs"]
     }
   }
 }
 ```
 
-When the desktop app is installable, register the bundled MCP binary instead (path varies by OS; Settings will include a **Copy MCP config** action).
+When the desktop installer ships a bundled `geo-lens-mcp` binary, Settings will point at that path instead.
 
 ## License
 

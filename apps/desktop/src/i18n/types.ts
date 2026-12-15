@@ -3,6 +3,7 @@ export interface DesktopMessages {
     brand: string;
     home: string;
     history: string;
+    guide: string;
     settings: string;
     mcpStatus: string;
     sqliteStatus: string;
@@ -79,17 +80,53 @@ export interface DesktopMessages {
       bad: string;
     };
   };
+  guide: {
+    title: string;
+    description: string;
+    navLabel: string;
+    scores: {
+      title: string;
+      intro: string;
+      steps: string[];
+      composite: string;
+    };
+    mcp: {
+      title: string;
+      intro: string;
+      providers: Array<{
+        name: string;
+        body: string;
+      }>;
+      copyLabel: string;
+      copiedLabel: string;
+      copyErrorLabel: string;
+    };
+    keys: {
+      title: string;
+      body: string;
+    };
+  };
   settings: {
     title: string;
     description: string;
+    navLabel: string;
+    sections: {
+      general: string;
+      appearance: string;
+      apiKeys: string;
+    };
+    generalDescription: string;
+    appearanceDescription: string;
     languageLabel: string;
     languageGroupLabel: string;
+    themeLabel: string;
+    themeGroup: string;
+    themeLight: string;
+    themeDark: string;
     openaiKeyLabel: string;
     anthropicKeyLabel: string;
     openaiKeyPlaceholder: string;
     anthropicKeyPlaceholder: string;
-    modelLabel: string;
-    modelPlaceholder: string;
     saveLabel: string;
     savedLabel: string;
     saveErrorLabel: string;

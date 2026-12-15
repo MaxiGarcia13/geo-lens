@@ -1,23 +1,24 @@
 import type { AppLocale } from '#/i18n/locales.js';
+import type { AppTheme } from '#/utils/theme.js';
 import { DEFAULT_LOCALE, isAppLocale } from '#/i18n/locales.js';
+import { DEFAULT_THEME, isAppTheme } from '#/utils/theme.js';
 
 const PREFERENCES_KEY = 'geo-lens.settings';
-export const DEFAULT_MODEL = 'gpt-4.1-mini';
 
 export interface SettingsPreferences {
   locale: AppLocale;
-  model: string;
+  theme: AppTheme;
 }
 
 export function loadSettingsPreferences(): SettingsPreferences {
   if (typeof localStorage === 'undefined') {
-    return { locale: DEFAULT_LOCALE, model: DEFAULT_MODEL };
+    return { locale: DEFAULT_LOCALE, theme: DEFAULT_THEME };
   }
 
   try {
     const raw = localStorage.getItem(PREFERENCES_KEY);
     if (!raw) {
-      return { locale: DEFAULT_LOCALE, model: DEFAULT_MODEL };
+      return { locale: DEFAULT_LOCALE, theme: DEFAULT_THEME };
     }
 
     const parsed = JSON.parse(raw) as Partial<SettingsPreferences>;
@@ -25,12 +26,12 @@ export function loadSettingsPreferences(): SettingsPreferences {
       locale: isAppLocale(parsed.locale)
         ? parsed.locale
         : DEFAULT_LOCALE,
-      model: typeof parsed.model === 'string' && parsed.model.trim().length > 0
-        ? parsed.model.trim()
-        : DEFAULT_MODEL,
+      theme: isAppTheme(parsed.theme)
+        ? parsed.theme
+        : DEFAULT_THEME,
     };
   } catch {
-    return { locale: DEFAULT_LOCALE, model: DEFAULT_MODEL };
+    return { locale: DEFAULT_LOCALE, theme: DEFAULT_THEME };
   }
 }
 

@@ -1,6 +1,5 @@
 import { cn, StatusChip } from '@geo-lens/ui';
 import { useTranslation } from 'react-i18next';
-import { LocaleSwitcher } from './locale-switcher.js';
 
 export interface TopBarProps {
   mcpReady?: boolean;
@@ -28,12 +27,9 @@ export function TopBar({ mcpReady = true, className }: TopBarProps) {
         />
       </div>
 
-      <div className="flex items-center gap-4">
-        <span className="hidden font-mono text-xs text-muted-foreground md:inline">
-          {t('shell.sqliteStatus')}
-        </span>
-        <LocaleSwitcher />
-      </div>
+      <span className="font-mono text-xs text-muted-foreground">
+        {t('shell.sqliteStatus')}
+      </span>
     </header>
   );
 }
