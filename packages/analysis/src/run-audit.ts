@@ -30,6 +30,7 @@ export async function runAudit(
   } = options;
   const url = normalizeAuditUrl(input.url);
   const brand = input.brand?.trim() || brandFromUrl(url);
+  const region = input.region?.trim() || undefined;
 
   onProgress?.('crawl');
   const page = await crawlPageHtml(url, fetchOptions);
@@ -54,6 +55,7 @@ export async function runAudit(
     const probeResult = await runLlmProbes({
       brand,
       url,
+      region,
       credentials: llmCredentials,
       fetchImpl: fetchOptions.fetchImpl,
     });
@@ -82,6 +84,7 @@ export async function runAudit(
       url,
       brand,
       includeAiVisibility: input.includeAiVisibility,
+      ...(region ? { region } : {}),
     },
     score,
     verdict,

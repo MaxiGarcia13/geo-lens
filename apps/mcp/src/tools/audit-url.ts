@@ -6,17 +6,22 @@ import { toolError, toolJson } from '../format.js';
 export interface AuditUrlArgs {
   url: string;
   brand?: string;
+  region?: string;
   includeAiVisibility?: boolean;
 }
 
 export async function handleAuditUrl(args: AuditUrlArgs) {
   try {
     const includeAiVisibility = args.includeAiVisibility ?? false;
+    const region = args.region?.trim();
     const result = await runAudit(
       {
         url: args.url,
         brand: args.brand,
         includeAiVisibility,
+        ...(includeAiVisibility && region
+          ? { region }
+          : {}),
       },
       {
         llmCredentials: includeAiVisibility

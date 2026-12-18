@@ -22,6 +22,10 @@ export function createGeoLensMcpServer(): McpServer {
           .string()
           .optional()
           .describe('Optional brand name; defaults from the URL hostname'),
+        region: z
+          .string()
+          .optional()
+          .describe('Optional region/market to disambiguate the brand in AI probes (e.g. Spain)'),
         includeAiVisibility: z
           .boolean()
           .optional()
@@ -38,7 +42,11 @@ export function createGeoLensMcpServer(): McpServer {
         'Probe AI models for brand mention and domain citation without running a full site crawl.',
       inputSchema: {
         brand: z.string().describe('Brand name to probe'),
-        url: z.string().describe('Official brand website URL'),
+        url: z.string().describe('Official brand website URL (used to score citations, not shown in prompts)'),
+        region: z
+          .string()
+          .optional()
+          .describe('Optional region/market to disambiguate the brand (e.g. Spain)'),
       },
     },
     async (args) => handleProbeBrand(args),

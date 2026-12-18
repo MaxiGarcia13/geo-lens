@@ -9,7 +9,11 @@ export {
 } from './build-probe-prompts.js';
 export { createProbeClients } from './create-probe-clients.js';
 export { hasAnyApiKey } from './has-any-api-key.js';
-export { createOpenAiCompatibleClient } from './openai-compatible-client.js';
+export {
+  createOpenAiCompatibleClient,
+  gptOssCompletionParams,
+  isGptOssModel,
+} from './openai-compatible-client.js';
 export type { OpenAiCompatibleClientOptions } from './openai-compatible-client.js';
 export type {
   LlmProviderDefinition,

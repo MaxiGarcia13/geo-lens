@@ -22,12 +22,8 @@ export function domainIsCited(answer: string, url: string): boolean {
   return lowerAnswer.includes(bare);
 }
 
-export function answerSnippet(answer: string, maxLength = 280): string {
-  const trimmed = answer.trim().replace(/\s+/g, ' ');
-  if (trimmed.length <= maxLength) {
-    return trimmed;
-  }
-  return `${trimmed.slice(0, maxLength - 1).trimEnd()}…`;
+export function answerSnippet(answer: string): string {
+  return answer.trim();
 }
 
 function hostnameFromUrl(url: string): string {
@@ -39,5 +35,10 @@ function hostnameFromUrl(url: string): string {
 }
 
 function normalizeText(value: string): string {
-  return value.trim().toLowerCase().replace(/\s+/g, ' ');
+  return value
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/\s+/g, ' ');
 }

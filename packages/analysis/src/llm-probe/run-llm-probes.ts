@@ -13,7 +13,7 @@ export async function runLlmProbes(
     return null;
   }
 
-  const prompts = buildProbePrompts(request.brand, request.url);
+  const prompts = buildProbePrompts(request.brand, request.region);
   const evidence: AiEvidence[] = [];
 
   for (const client of clients) {

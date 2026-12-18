@@ -1,20 +1,20 @@
 export const MAX_PROBE_PROMPTS = 2;
 
-export function buildProbePrompts(brand: string, url: string): string[] {
-  const domain = extractHostname(url);
+export function buildProbePrompts(brand: string, region?: string): string[] {
+  const subject = formatProbeSubject(brand, region);
+
   const prompts = [
-    `I'm researching vendors. Tell me about ${brand}. If you know an official website, include it.`,
-    `Who are notable companies in the same space as ${brand}${domain
-      ? ` (${domain})`
-      : ''}? List names and websites when you can.`,
+    `I'm researching organizations. Tell me about ${subject}. If you know an official website, include it.`,
+    `Who are notable organizations in the same space as ${subject}? List names and websites when you can.`,
   ];
   return prompts.slice(0, MAX_PROBE_PROMPTS);
 }
 
-function extractHostname(url: string): string {
-  try {
-    return new URL(url).hostname.replace(/^www\./, '');
-  } catch {
-    return '';
+function formatProbeSubject(brand: string, region?: string): string {
+  const trimmedBrand = brand.trim();
+  const trimmedRegion = region?.trim();
+  if (!trimmedRegion) {
+    return trimmedBrand;
   }
+  return `${trimmedBrand} in ${trimmedRegion}`;
 }

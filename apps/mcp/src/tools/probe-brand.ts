@@ -5,6 +5,7 @@ import { toolError, toolJson } from '../format.js';
 export interface ProbeBrandArgs {
   brand: string;
   url: string;
+  region?: string;
 }
 
 export async function handleProbeBrand(args: ProbeBrandArgs) {
@@ -16,9 +17,11 @@ export async function handleProbeBrand(args: ProbeBrandArgs) {
       );
     }
 
+    const region = args.region?.trim();
     const result = await runLlmProbes({
       brand: args.brand,
       url: args.url,
+      ...(region ? { region } : {}),
       credentials,
     });
 

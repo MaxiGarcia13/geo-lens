@@ -29,6 +29,9 @@ export const es = {
     brandPlaceholder: 'Acme',
     brandHint: 'Se usa al comprobar si las respuestas de IA mencionan tu marca.',
     brandRequired: 'Introduce un nombre de marca para medir la visibilidad en IA.',
+    regionLabel: 'Región / mercado (opcional)',
+    regionPlaceholder: 'España',
+    regionHint: 'Ayuda a desambiguar nombres parecidos. No revela tu web al modelo.',
     submitLabel: 'Ejecutar auditoría GEO y AEO',
     recentTitle: 'Auditorías locales recientes',
     viewHistory: 'Ver todo el historial',
@@ -77,7 +80,7 @@ export const es = {
     aiProbeKeysLink: 'Abrir ajustes de claves API',
     evidence: {
       promptLabel: 'Prompt',
-      answerLabel: 'Fragmento de respuesta',
+      answerLabel: 'Respuesta',
       brandMentioned: 'Marca mencionada',
       brandNotMentioned: 'Marca no mencionada',
       domainCited: 'Dominio citado',
@@ -146,10 +149,10 @@ export const es = {
           'Si activas “También medir visibilidad en IA” y añades claves API en Ajustes, Geo Lens pregunta a modelos de IA reales sobre tu marca — el tipo de preguntas que haría un comprador.',
         steps: [
           'Usa las claves que guardaste (OpenAI, Anthropic, Gemini, Grok, Groq, OpenRouter). Pregunta a cada proveedor que tenga clave.',
-          'Envía un par de preguntas sencillas, como “Háblame de [tu marca]” y quiénes compiten en el mismo espacio.',
+          'Envía un par de preguntas sencillas que nombran tu marca (y región opcional), como “Háblame de [tu marca] en España” — sin decirle al modelo tu web.',
           'En cada respuesta mira dos cosas simples: ¿nombra tu marca? ¿incluye tu sitio web?',
           'La mitad de la puntuación de IA viene de menciones de marca y la otra mitad de citas a tu web. Más “sí” → mejor nota.',
-          'En el resultado verás fragmentos de esas respuestas como evidencia. Si una consulta falla o vuelve vacía, se omite: un fallo no inventa una puntuación.',
+          'En el resultado verás las respuestas completas como evidencia. Si una consulta falla o vuelve vacía, se omite: un fallo no inventa una puntuación.',
         ],
       },
       overall: {

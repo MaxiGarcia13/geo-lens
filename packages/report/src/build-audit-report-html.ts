@@ -54,7 +54,7 @@ export function buildAuditReportHtml(
           <article class="evidence">
             <p class="meta">${escapeHtml(item.providerLabel)}</p>
             <p><strong>Prompt:</strong> ${escapeHtml(item.prompt)}</p>
-            <p><strong>Answer:</strong> ${escapeHtml(item.answerSnippet)}</p>
+            <p class="answer"><strong>Answer:</strong> ${escapeHtml(item.answerSnippet)}</p>
             <p>${escapeHtml(item.brandMentioned ? labels.brandMentioned : labels.brandNotMentioned)} · ${escapeHtml(item.domainCited ? labels.domainCited : labels.domainNotCited)}</p>
           </article>
         `).join('\n')}
@@ -128,6 +128,7 @@ export function buildAuditReportHtml(
       border-radius: 8px;
     }
     .impact { color: var(--accent); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .answer { white-space: pre-wrap; }
     .stack { display: grid; gap: 16px; }
   </style>
 </head>

@@ -27,6 +27,9 @@ export interface DesktopMessages {
     brandPlaceholder: string;
     brandHint: string;
     brandRequired: string;
+    regionLabel: string;
+    regionPlaceholder: string;
+    regionHint: string;
     submitLabel: string;
     recentTitle: string;
     viewHistory: string;

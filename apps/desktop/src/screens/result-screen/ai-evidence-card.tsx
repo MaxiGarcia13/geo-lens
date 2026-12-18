@@ -35,7 +35,9 @@ export function AiEvidenceCard({ evidence, className }: AiEvidenceCardProps) {
           <p className="text-xs font-medium text-muted-foreground">
             {t('result.evidence.answerLabel')}
           </p>
-          <p className="text-sm text-muted-foreground">{evidence.answerSnippet}</p>
+          <p className="whitespace-pre-wrap text-sm text-muted-foreground">
+            {evidence.answerSnippet}
+          </p>
         </div>
       </CardContent>
     </Card>

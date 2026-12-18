@@ -18,6 +18,7 @@ export interface LlmProbeCredentials {
 export interface LlmProbeRequest {
   brand: string;
   url: string;
+  region?: string;
   credentials: LlmProbeCredentials;
   fetchImpl?: typeof fetch;
 }

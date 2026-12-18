@@ -29,6 +29,9 @@ export const en = {
     brandPlaceholder: 'Acme',
     brandHint: 'Used when checking whether AI answers mention your brand.',
     brandRequired: 'Enter a brand name to run AI visibility probes.',
+    regionLabel: 'Region / market (optional)',
+    regionPlaceholder: 'Spain',
+    regionHint: 'Helps disambiguate similar names. Does not reveal your website to the model.',
     submitLabel: 'Run GEO & AEO audit',
     recentTitle: 'Recent local audits',
     viewHistory: 'View all history',
@@ -77,7 +80,7 @@ export const en = {
     aiProbeKeysLink: 'Open API keys settings',
     evidence: {
       promptLabel: 'Prompt',
-      answerLabel: 'Answer snippet',
+      answerLabel: 'Answer',
       brandMentioned: 'Brand mentioned',
       brandNotMentioned: 'Brand not mentioned',
       domainCited: 'Domain cited',
@@ -146,10 +149,10 @@ export const en = {
           'If you enable “Also probe AI visibility” and add API keys in Settings, Geo Lens asks real AI models about your brand — the same kind of questions a buyer might type.',
         steps: [
           'It uses whichever keys you saved (OpenAI, Anthropic, Gemini, Grok, Groq, OpenRouter). Every provider with a key gets asked.',
-          'It sends a couple of plain questions, such as “Tell me about [your brand]” and who competes in the same space.',
+          'It sends a couple of plain questions naming your brand (and optional region), such as “Tell me about [your brand] in Spain” — without telling the model your website.',
           'For each answer, it checks two simple things: does the reply name your brand, and does it include your website?',
           'Half of the AI score comes from brand mentions, half from website citations. More yeses → a higher score.',
-          'You will see short answer snippets on the result screen as evidence. Failed or empty replies are skipped so one bad call does not invent a score.',
+          'You will see the full answers on the result screen as evidence. Failed or empty replies are skipped so one bad call does not invent a score.',
         ],
       },
       overall: {

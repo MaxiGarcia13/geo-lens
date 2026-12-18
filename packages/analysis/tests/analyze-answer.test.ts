@@ -11,14 +11,22 @@ describe('analyze-answer', () => {
     expect(brandIsMentioned('Other vendors lead the category.', 'Acme')).toBe(false);
   });
 
+  it('detects brand mentions ignoring accents', () => {
+    expect(
+      brandIsMentioned(
+        'Universidad Europea del Atlántico is in Spain.',
+        'Universidad Europea del atlantico',
+      ),
+    ).toBe(true);
+  });
+
   it('detects domain citations from hostnames', () => {
     expect(domainIsCited('See https://www.acme.example/docs', 'https://acme.example/')).toBe(true);
     expect(domainIsCited('No links here.', 'https://acme.example/')).toBe(false);
   });
 
-  it('truncates long snippets', () => {
-    const snippet = answerSnippet('a'.repeat(300), 40);
-    expect(snippet.length).toBeLessThanOrEqual(40);
-    expect(snippet.endsWith('…')).toBe(true);
+  it('keeps the full answer text', () => {
+    const answer = `Line one\n\nLine two ${'a'.repeat(300)}`;
+    expect(answerSnippet(`  ${answer}  `)).toBe(answer);
   });
 });

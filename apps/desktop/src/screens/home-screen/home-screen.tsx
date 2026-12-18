@@ -25,6 +25,7 @@ export function HomeScreen({ className }: HomeScreenProps) {
   const [step, setStep] = useState<HomeStep>('url');
   const url = useAuditStore((state) => state.url);
   const brand = useAuditStore((state) => state.brand);
+  const region = useAuditStore((state) => state.region);
   const includeAiVisibility = useAuditStore((state) => state.includeAiVisibility);
   const isRunning = useAuditStore((state) => state.isRunning);
   const auditError = useAuditStore((state) => state.auditError);
@@ -32,6 +33,7 @@ export function HomeScreen({ className }: HomeScreenProps) {
   const historyLoaded = useAuditStore((state) => state.historyLoaded);
   const setUrl = useAuditStore((state) => state.setUrl);
   const setBrand = useAuditStore((state) => state.setBrand);
+  const setRegion = useAuditStore((state) => state.setRegion);
   const setIncludeAiVisibility = useAuditStore((state) => state.setIncludeAiVisibility);
   const clearAuditError = useAuditStore((state) => state.clearAuditError);
   const runAudit = useAuditStore((state) => state.runAudit);
@@ -87,9 +89,11 @@ export function HomeScreen({ className }: HomeScreenProps) {
             <HomeAiOptionsForm
               url={url}
               brand={brand}
+              region={region}
               includeAiVisibility={includeAiVisibility}
               disabled={isRunning}
               onBrandChange={setBrand}
+              onRegionChange={setRegion}
               onIncludeAiVisibilityChange={(include) => {
                 setIncludeAiVisibility(include);
                 if (include && brand.trim() === '') {

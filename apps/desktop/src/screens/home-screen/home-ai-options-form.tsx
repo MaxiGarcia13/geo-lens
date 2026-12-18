@@ -13,9 +13,11 @@ import { Link } from 'react-router';
 export interface HomeAiOptionsFormProps {
   url: string;
   brand: string;
+  region: string;
   includeAiVisibility: boolean;
   disabled: boolean;
   onBrandChange: (brand: string) => void;
+  onRegionChange: (region: string) => void;
   onIncludeAiVisibilityChange: (include: boolean) => void;
   onBack: () => void;
   onSubmit: () => void;
@@ -24,9 +26,11 @@ export interface HomeAiOptionsFormProps {
 export function HomeAiOptionsForm({
   url,
   brand,
+  region,
   includeAiVisibility,
   disabled,
   onBrandChange,
+  onRegionChange,
   onIncludeAiVisibilityChange,
   onBack,
   onSubmit,
@@ -67,24 +71,38 @@ export function HomeAiOptionsForm({
 
         {includeAiVisibility
           ? (
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="home-brand">{t('home.brandLabel')}</Label>
-                <Input
-                  id="home-brand"
-                  value={brand}
-                  placeholder={t('home.brandPlaceholder')}
-                  autoComplete="organization"
-                  aria-required
-                  onChange={(event) => onBrandChange(event.target.value)}
-                />
-                <p className="text-sm text-muted-foreground">{t('home.brandHint')}</p>
-                {brandRequiredMissing
-                  ? (
-                      <p className="text-sm text-destructive" role="alert">
-                        {t('home.brandRequired')}
-                      </p>
-                    )
-                  : null}
+              <div className="flex flex-col gap-6">
+                <div className="flex flex-col gap-2">
+                  <Label htmlFor="home-brand">{t('home.brandLabel')}</Label>
+                  <Input
+                    id="home-brand"
+                    value={brand}
+                    placeholder={t('home.brandPlaceholder')}
+                    autoComplete="organization"
+                    aria-required
+                    onChange={(event) => onBrandChange(event.target.value)}
+                  />
+                  <p className="text-sm text-muted-foreground">{t('home.brandHint')}</p>
+                  {brandRequiredMissing
+                    ? (
+                        <p className="text-sm text-destructive" role="alert">
+                          {t('home.brandRequired')}
+                        </p>
+                      )
+                    : null}
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <Label htmlFor="home-region">{t('home.regionLabel')}</Label>
+                  <Input
+                    id="home-region"
+                    value={region}
+                    placeholder={t('home.regionPlaceholder')}
+                    autoComplete="country-name"
+                    onChange={(event) => onRegionChange(event.target.value)}
+                  />
+                  <p className="text-sm text-muted-foreground">{t('home.regionHint')}</p>
+                </div>
               </div>
             )
           : null}

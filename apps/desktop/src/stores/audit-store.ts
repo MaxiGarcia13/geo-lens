@@ -8,6 +8,7 @@ import { runDesktopAudit } from '#/utils/run-desktop-audit.js';
 interface AuditState {
   url: string;
   brand: string;
+  region: string;
   includeAiVisibility: boolean;
   activeStepId: AuditProgressStep;
   result: AuditResult | null;
@@ -17,6 +18,7 @@ interface AuditState {
   historyLoaded: boolean;
   setUrl: (url: string) => void;
   setBrand: (brand: string) => void;
+  setRegion: (region: string) => void;
   setIncludeAiVisibility: (include: boolean) => void;
   clearAuditError: () => void;
   runAudit: () => Promise<string | null>;
@@ -27,6 +29,7 @@ interface AuditState {
 export const useAuditStore = create<AuditState>((set, get) => ({
   url: '',
   brand: '',
+  region: '',
   includeAiVisibility: false,
   activeStepId: 'crawl',
   result: null,
@@ -36,10 +39,11 @@ export const useAuditStore = create<AuditState>((set, get) => ({
   historyLoaded: false,
   setUrl: (url) => set({ url }),
   setBrand: (brand) => set({ brand }),
+  setRegion: (region) => set({ region }),
   setIncludeAiVisibility: (includeAiVisibility) => set({ includeAiVisibility }),
   clearAuditError: () => set({ auditError: null }),
   runAudit: async () => {
-    const { url, brand, includeAiVisibility } = get();
+    const { url, brand, region, includeAiVisibility } = get();
     set({
       auditError: null,
       activeStepId: 'crawl',
@@ -48,6 +52,7 @@ export const useAuditStore = create<AuditState>((set, get) => ({
     });
 
     try {
+      const trimmedRegion = region.trim();
       const result = await runDesktopAudit(
         {
           url: url.trim(),
@@ -55,6 +60,9 @@ export const useAuditStore = create<AuditState>((set, get) => ({
             ? brand.trim()
             : undefined,
           includeAiVisibility,
+          ...(includeAiVisibility && trimmedRegion
+            ? { region: trimmedRegion }
+            : {}),
         },
         {
           onProgress: (step) => set({ activeStepId: step }),
@@ -101,6 +109,7 @@ export const useAuditStore = create<AuditState>((set, get) => ({
         result,
         url: result.input.url,
         brand: result.input.brand,
+        region: result.input.region ?? '',
         includeAiVisibility: result.input.includeAiVisibility,
         auditError: null,
       });
