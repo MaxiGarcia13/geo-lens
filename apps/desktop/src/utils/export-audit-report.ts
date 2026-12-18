@@ -1,6 +1,9 @@
 import type { ReportLabels } from '@geo-lens/report';
 import type { AuditResult, DimensionId, Impact } from '@geo-lens/shared';
 import { buildAuditReportHtml, buildAuditReportPdf } from '@geo-lens/report';
+import { isTauri } from '@tauri-apps/api/core';
+import { save } from '@tauri-apps/plugin-dialog';
+import { writeFile } from '@tauri-apps/plugin-fs';
 
 export type AuditExportFormat = 'html' | 'pdf';
 
@@ -19,26 +22,62 @@ export interface ExportAuditReportLabels {
   impactLabels: Record<Impact, string>;
 }
 
+export type ExportAuditReportOutcome = 'saved' | 'cancelled';
+
 export async function exportAuditReport(
   result: AuditResult,
   format: AuditExportFormat,
   labels: ExportAuditReportLabels,
-): Promise<void> {
+): Promise<ExportAuditReportOutcome> {
   const reportLabels: Partial<ReportLabels> = labels;
   const slug = slugify(result.input.brand || 'audit');
+  const defaultName = format === 'html'
+    ? `${slug}-geo-lens.html`
+    : `${slug}-geo-lens.pdf`;
 
-  if (format === 'html') {
-    const html = buildAuditReportHtml(result, { labels: reportLabels });
-    downloadBlob(`${slug}-geo-lens.html`, new Blob([html], { type: 'text/html;charset=utf-8' }));
-    return;
+  const bytes = format === 'html'
+    ? new TextEncoder().encode(
+      buildAuditReportHtml(result, { labels: reportLabels }),
+    )
+    : await buildAuditReportPdf(result, { labels: reportLabels });
+
+  if (isTauri()) {
+    return saveWithTauriDialog(defaultName, format, bytes);
   }
 
-  const pdfBytes = await buildAuditReportPdf(result, { labels: reportLabels });
-  const pdfCopy = Uint8Array.from(pdfBytes);
+  const payload = Uint8Array.from(bytes);
   downloadBlob(
-    `${slug}-geo-lens.pdf`,
-    new Blob([pdfCopy], { type: 'application/pdf' }),
+    defaultName,
+    new Blob(
+      [payload],
+      {
+        type: format === 'html'
+          ? 'text/html;charset=utf-8'
+          : 'application/pdf',
+      },
+    ),
   );
+  return 'saved';
+}
+
+async function saveWithTauriDialog(
+  defaultName: string,
+  format: AuditExportFormat,
+  bytes: Uint8Array,
+): Promise<ExportAuditReportOutcome> {
+  const path = await save({
+    defaultPath: defaultName,
+    filters: format === 'html'
+      ? [{ name: 'HTML', extensions: ['html'] }]
+      : [{ name: 'PDF', extensions: ['pdf'] }],
+  });
+
+  if (path == null) {
+    return 'cancelled';
+  }
+
+  await writeFile(path, bytes);
+  return 'saved';
 }
 
 function downloadBlob(filename: string, blob: Blob): void {

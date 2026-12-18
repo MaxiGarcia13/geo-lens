@@ -74,6 +74,7 @@ export const es = {
     actionPlanLabel: 'Ver plan de acción',
     exportHtmlLabel: 'Exportar HTML',
     exportPdfLabel: 'Exportar PDF',
+    exportErrorLabel: 'No se pudo exportar el informe. Inténtalo de nuevo.',
     reportTitle: 'Informe de auditoría Geo Lens',
     reportScoreLabel: 'Puntuación general',
     reportDimensionsTitle: 'Dimensiones',

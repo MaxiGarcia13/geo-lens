@@ -3,6 +3,7 @@ import type { ReportLabels } from './report-labels.js';
 import { isPassFinding, isSiteGapFinding } from '@geo-lens/shared';
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 import { DEFAULT_REPORT_LABELS } from './report-labels.js';
+import { sanitizePdfText } from './sanitize-pdf-text.js';
 
 export interface BuildAuditReportPdfOptions {
   labels?: Partial<ReportLabels>;
@@ -48,7 +49,7 @@ export async function buildAuditReportPdf(
     color = rgb(0.09, 0.11, 0.11),
   ) => {
     const activeFont = bold ? fontBold : font;
-    const lines = wrapText(text, activeFont, size, width);
+    const lines = wrapText(sanitizePdfText(text), activeFont, size, width);
     for (const line of lines) {
       ensureSpace(size + 6);
       page.drawText(line, {

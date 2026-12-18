@@ -72,6 +72,7 @@ export interface DesktopMessages {
     actionPlanLabel: string;
     exportHtmlLabel: string;
     exportPdfLabel: string;
+    exportErrorLabel: string;
     reportTitle: string;
     reportScoreLabel: string;
     reportDimensionsTitle: string;

@@ -11,3 +11,4 @@ export {
   DEFAULT_REPORT_LABELS,
   type ReportLabels,
 } from './report-labels.js';
+export { sanitizePdfText } from './sanitize-pdf-text.js';
