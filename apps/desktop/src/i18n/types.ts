@@ -69,7 +69,6 @@ export interface DesktopMessages {
     strengthsTitle: string;
     evidenceTitle: string;
     howScoresLink: string;
-    actionPlanLabel: string;
     exportHtmlLabel: string;
     exportPdfLabel: string;
     exportErrorLabel: string;

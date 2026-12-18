@@ -71,7 +71,6 @@ export const es = {
     strengthsTitle: 'Lo que está bien',
     evidenceTitle: 'Evidencia en respuestas de IA',
     howScoresLink: 'Cómo se calculan las puntuaciones',
-    actionPlanLabel: 'Ver plan de acción',
     exportHtmlLabel: 'Exportar HTML',
     exportPdfLabel: 'Exportar PDF',
     exportErrorLabel: 'No se pudo exportar el informe. Inténtalo de nuevo.',

@@ -71,7 +71,6 @@ export const en = {
     strengthsTitle: 'What’s working',
     evidenceTitle: 'AI answer evidence',
     howScoresLink: 'How scores are calculated',
-    actionPlanLabel: 'View action plan',
     exportHtmlLabel: 'Export HTML',
     exportPdfLabel: 'Export PDF',
     exportErrorLabel: 'Could not export the report. Try again.',

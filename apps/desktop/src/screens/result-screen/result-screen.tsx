@@ -1,25 +1,24 @@
 import type { DimensionId, Impact, ScoreBand } from '@geo-lens/shared';
 import { isPassFinding, isSiteGapFinding, scoreBandFromScore } from '@geo-lens/shared';
 import {
-  Button,
   cn,
   DimensionBar,
-  GapCard,
-  PassCard,
   ScoreHero,
 } from '@geo-lens/ui';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, Navigate, useNavigate } from 'react-router';
+import { Link, Navigate } from 'react-router';
 import { ScreenShell } from '#/components/app-shell/screen-shell.js';
 import { useRoutedAudit } from '#/hooks/use-routed-audit.js';
-import { auditActionPlanPath, auditHomePath } from '#/utils/audit-paths.js';
-import { exportAuditReport } from '#/utils/export-audit-report.js';
+import { auditHomePath } from '#/utils/audit-paths.js';
 import { localizeFinding } from '#/utils/localize-finding.js';
 import { localizeVerdict } from '#/utils/localize-verdict.js';
 import { rankFindingsByImpact } from '#/utils/rank-findings-by-impact.js';
 import { AiEvidenceCard } from './ai-evidence-card.js';
 import { AiProbeNotice } from './ai-probe-notice.js';
+import { ResultExportActions } from './result-export-actions.js';
+import { ResultGapsSection } from './result-gaps-section.js';
+import { ResultSection } from './result-section.js';
+import { ResultStrengthsSection } from './result-strengths-section.js';
 
 const TOP_GAP_COUNT = 3;
 
@@ -29,10 +28,7 @@ export interface ResultScreenProps {
 
 export function ResultScreen({ className }: ResultScreenProps) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const { auditId, result, status } = useRoutedAudit();
-  const [exportError, setExportError] = useState(false);
-  const [exportingFormat, setExportingFormat] = useState<'html' | 'pdf' | null>(null);
 
   if (status === 'missing' || !auditId) {
     return <Navigate to={auditHomePath()} replace />;
@@ -61,39 +57,6 @@ export function ResultScreen({ className }: ResultScreenProps) {
       whatToDo: copy.whatToDo,
     };
   });
-
-  async function handleExport(format: 'html' | 'pdf') {
-    setExportError(false);
-    setExportingFormat(format);
-    try {
-      await exportAuditReport(
-        {
-          ...auditResult,
-          verdict,
-          findings: localizedFindings,
-        },
-        format,
-        {
-          title: t('result.reportTitle'),
-          scoreLabel: t('result.reportScoreLabel'),
-          dimensionsTitle: t('result.reportDimensionsTitle'),
-          gapsTitle: t('result.gapsTitle'),
-          strengthsTitle: t('result.strengthsTitle'),
-          evidenceTitle: t('result.evidenceTitle'),
-          brandMentioned: t('result.evidence.brandMentioned'),
-          brandNotMentioned: t('result.evidence.brandNotMentioned'),
-          domainCited: t('result.evidence.domainCited'),
-          domainNotCited: t('result.evidence.domainNotCited'),
-          dimensionLabels,
-          impactLabels,
-        },
-      );
-    } catch {
-      setExportError(true);
-    } finally {
-      setExportingFormat(null);
-    }
-  }
 
   return (
     <ScreenShell className={cn('max-w-5xl', className)}>
@@ -128,107 +91,33 @@ export function ResultScreen({ className }: ResultScreenProps) {
             : null}
         </section>
 
-        {topGaps.length > 0
-          ? (
-              <section className="flex flex-col gap-4">
-                <h2 className="font-display text-lg font-semibold text-foreground">
-                  {t('result.gapsTitle')}
-                </h2>
-                <div className="flex flex-col gap-4">
-                  {topGaps.map((finding) => {
-                    const copy = localizeFinding(finding, t);
-                    return (
-                      <GapCard
-                        key={finding.id}
-                        impact={finding.impact}
-                        impactLabel={impactLabels[finding.impact]}
-                        problem={copy.problem}
-                        whatToDo={copy.whatToDo}
-                      />
-                    );
-                  })}
-                </div>
-              </section>
-            )
-          : null}
+        <ResultExportActions
+          result={{
+            ...auditResult,
+            verdict,
+            findings: localizedFindings,
+          }}
+        />
 
-        {strengths.length > 0
-          ? (
-              <section className="flex flex-col gap-4">
-                <h2 className="font-display text-lg font-semibold text-foreground">
-                  {t('result.strengthsTitle')}
-                </h2>
-                <div className="flex flex-col gap-4">
-                  {strengths.map((finding) => {
-                    const copy = localizeFinding(finding, t);
-                    return (
-                      <PassCard
-                        key={finding.id}
-                        summary={copy.problem}
-                        detail={copy.whatToDo}
-                      />
-                    );
-                  })}
-                </div>
-              </section>
-            )
-          : null}
+        <ResultGapsSection
+          findings={topGaps}
+          impactLabels={impactLabels}
+        />
+
+        <ResultStrengthsSection findings={strengths} />
 
         {evidence.length > 0
           ? (
-              <section className="flex flex-col gap-4">
-                <h2 className="font-display text-lg font-semibold text-foreground">
-                  {t('result.evidenceTitle')}
-                </h2>
-                <div className="flex flex-col gap-4">
-                  {evidence.map((item) => (
-                    <AiEvidenceCard
-                      key={`${item.providerLabel}-${item.prompt}`}
-                      evidence={item}
-                    />
-                  ))}
-                </div>
-              </section>
+              <ResultSection title={t('result.evidenceTitle')}>
+                {evidence.map((item) => (
+                  <AiEvidenceCard
+                    key={`${item.providerLabel}-${item.prompt}`}
+                    evidence={item}
+                  />
+                ))}
+              </ResultSection>
             )
           : null}
-
-        <div className="flex flex-col gap-4">
-          <div className="flex flex-wrap gap-4">
-            <Button
-              type="button"
-              onClick={() => void navigate(auditActionPlanPath(auditId))}
-            >
-              {t('result.actionPlanLabel')}
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              disabled={exportingFormat != null}
-              onClick={() => {
-                void handleExport('html');
-              }}
-            >
-              {t('result.exportHtmlLabel')}
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              disabled={exportingFormat != null}
-              onClick={() => {
-                void handleExport('pdf');
-              }}
-            >
-              {t('result.exportPdfLabel')}
-            </Button>
-          </div>
-          {exportError
-            ? (
-                <p className="text-sm text-destructive" role="alert">
-                  {t('result.exportErrorLabel')}
-                </p>
-              )
-            : null}
-        </div>
       </div>
     </ScreenShell>
   );
