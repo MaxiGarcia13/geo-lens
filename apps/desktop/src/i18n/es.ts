@@ -161,7 +161,7 @@ export const es = {
     'missing-robots-txt': {
       problem: 'No se encontró un robots.txt en el origen del sitio.',
       whatToDo:
-        'Publica un robots.txt que permita crawlers de IA reputados, salvo que quieras bloquearlos a propósito.',
+        'Publica un robots.txt y permite crawlers de IA reputados (GPTBot, ClaudeBot, Google-Extended, PerplexityBot), salvo que quieras bloquearlos a propósito.',
     },
     'robots-txt': {
       problem: 'El robots.txt está publicado en el origen del sitio.',
@@ -242,7 +242,7 @@ export const es = {
     scores: {
       title: 'Cómo funcionan las puntuaciones',
       intro:
-        'Geo Lens te da una puntuación general de 0 a 100, con un veredicto corto. Ese número sale de dos comprobaciones: qué tan lista está tu web para que la IA la entienda y cite, y — si lo activas — si las herramientas de chat con IA ya hablan de tu marca.',
+        'Geo Lens te da una puntuación general de 0 a 100, con un veredicto corto. Fuerte significa 80 o más — un 70 y pico aún implica brechas claras por corregir. Ese número sale de dos comprobaciones: qué tan lista está tu web para que la IA la entienda y cite, y — si lo activas — si las herramientas de chat con IA ya hablan de tu marca.',
       siteReadiness: {
         title: 'Preparación del sitio (siempre se mide)',
         body:

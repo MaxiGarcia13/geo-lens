@@ -161,7 +161,7 @@ export const en = {
     'missing-robots-txt': {
       problem: 'No robots.txt was found at the site origin.',
       whatToDo:
-        'Publish a robots.txt that allows reputable AI crawlers unless you intentionally block them.',
+        'Publish a robots.txt and allow reputable AI crawlers (GPTBot, ClaudeBot, Google-Extended, PerplexityBot) unless you intentionally block them.',
     },
     'robots-txt': {
       problem: 'robots.txt is published at the site origin.',
@@ -242,7 +242,7 @@ export const en = {
     scores: {
       title: 'How scores work',
       intro:
-        'Geo Lens gives you one overall score from 0 to 100, plus a short verdict. That number comes from two checks: how ready your site is to be understood and cited by AI, and — if you turn it on — whether AI chat tools already talk about your brand.',
+        'Geo Lens gives you one overall score from 0 to 100, plus a short verdict. Strong means 80 or higher — mid‑70s still means clear gaps to fix. That number comes from two checks: how ready your site is to be understood and cited by AI, and — if you turn it on — whether AI chat tools already talk about your brand.',
       siteReadiness: {
         title: 'Site readiness (always runs)',
         body:

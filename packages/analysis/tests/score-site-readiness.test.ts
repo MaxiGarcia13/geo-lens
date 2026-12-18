@@ -41,6 +41,24 @@ describe('scoreSiteReadiness', () => {
     expect(gaps.some((finding) => finding.id === 'missing-llms-txt')).toBe(true);
   });
 
+  it('does not double-count missing robots.txt as an AI-bot gap', () => {
+    const input = strongSiteReadinessInput();
+    input.signals.robots = {
+      url: 'https://example.com/robots.txt',
+      present: false,
+      status: 404,
+      error: 'HTTP 404',
+      parsed: null,
+    };
+
+    const result = scoreSiteReadiness(input);
+    const gaps = result.findings.filter((finding) => finding.kind === 'gap');
+
+    expect(gaps.map((finding) => finding.id)).toEqual(['missing-robots-txt']);
+    expect(gaps.some((finding) => finding.id === 'ai-bots-unknown')).toBe(false);
+    expect(result.score).toBe(90);
+  });
+
   it('flags blocked AI crawlers as high impact', () => {
     const input = strongSiteReadinessInput();
     input.signals.robots.parsed = {

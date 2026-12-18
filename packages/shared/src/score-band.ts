@@ -3,7 +3,7 @@ export const SCORE_BANDS = ['good', 'warn', 'bad'] as const;
 export type ScoreBand = (typeof SCORE_BANDS)[number];
 
 export const SCORE_BAND_THRESHOLDS = {
-  goodMin: 70,
+  goodMin: 80,
   warnMin: 40,
 } as const;
 

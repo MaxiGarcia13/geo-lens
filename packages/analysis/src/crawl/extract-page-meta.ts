@@ -13,7 +13,11 @@ export interface PageMeta {
 export function extractPageMeta(html: string): PageMeta {
   const $ = load(html);
 
-  const title = normalizeText($('head > title').first().text());
+  // Prefer head > title, but fall back to any <title>: malformed heads can
+  // make HTML parsers relocate <title> under body (still valid for browsers).
+  const title = normalizeText(
+    ($('head > title').first().text() || $('title').first().text()),
+  );
   const metaDescription = normalizeText(
     $('meta[name="description" i]').attr('content'),
   );

@@ -117,7 +117,8 @@ function checkRobotsPresent(input: SiteReadinessInput): CheckResult {
   if (!input.signals.robots.present) {
     return fail('missing-robots-txt', 10, 'medium', {
       problem: 'No robots.txt was found at the site origin.',
-      whatToDo: 'Publish a robots.txt that allows reputable AI crawlers unless you intentionally block them.',
+      whatToDo:
+        'Publish a robots.txt and allow reputable AI crawlers (GPTBot, ClaudeBot, Google-Extended, PerplexityBot) unless you intentionally block them.',
     });
   }
 
@@ -128,6 +129,17 @@ function checkRobotsPresent(input: SiteReadinessInput): CheckResult {
 }
 
 function checkAiBots(input: SiteReadinessInput): CheckResult {
+  // Missing robots.txt is already a gap. Crawlers default to allow, so do not
+  // add a second "could not verify AI bots" card or withhold those points.
+  if (!input.signals.robots.present) {
+    return {
+      id: 'ai-bots',
+      points: 20,
+      maxPoints: 20,
+      finding: null,
+    };
+  }
+
   const parsed = input.signals.robots.parsed;
   if (parsed == null) {
     return partial('ai-bots-unknown', 20, 8, 'medium', {

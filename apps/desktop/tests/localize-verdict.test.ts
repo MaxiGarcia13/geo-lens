@@ -15,25 +15,33 @@ beforeAll(async () => {
   });
 });
 
-describe('localizeVerdict', () => {
-  it('returns Spanish site readiness copy for site-only audits', () => {
-    const result: AuditResult = {
-      input: {
-        url: 'https://example.com/',
-        brand: 'Acme',
-        includeAiVisibility: false,
-      },
-      score: 78,
-      verdict: 'Strong site readiness for AI citation',
-      dimensions: [
-        { id: 'site-readiness', score: 78 },
-      ],
-      findings: [],
-      createdAt: '2026-04-15T12:00:00.000Z',
-    };
+function siteOnlyResult(score: number): AuditResult {
+  return {
+    input: {
+      url: 'https://example.com/',
+      brand: 'Acme',
+      includeAiVisibility: false,
+    },
+    score,
+    verdict: 'unused',
+    dimensions: [
+      { id: 'site-readiness', score },
+    ],
+    findings: [],
+    createdAt: '2026-04-15T12:00:00.000Z',
+  };
+}
 
-    expect(localizeVerdict(result, i18n.t.bind(i18n))).toBe(
+describe('localizeVerdict', () => {
+  it('returns Spanish strong copy only for scores at or above 80', () => {
+    expect(localizeVerdict(siteOnlyResult(85), i18n.t.bind(i18n))).toBe(
       'Buena preparación del sitio para ser citado por IA',
+    );
+  });
+
+  it('returns Spanish needs-work copy for mid-70s site readiness', () => {
+    expect(localizeVerdict(siteOnlyResult(78), i18n.t.bind(i18n))).toBe(
+      'La preparación del sitio necesita trabajo antes de que la IA te cite con fiabilidad',
     );
   });
 });

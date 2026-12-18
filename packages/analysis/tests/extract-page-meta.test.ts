@@ -37,4 +37,20 @@ describe('extractPageMeta', () => {
       ogDescription: null,
     });
   });
+
+  it('reads title even when the parser relocates it outside head', () => {
+    const meta = extractPageMeta(`
+      <html>
+        <head>
+          <meta name="title" content="Meta name title only" />
+          <link rel="stylesheet" href="/broken.css"
+        </head>
+        <body>
+          <title>Universidad Europea del Atlántico | UNEATLANTICO</title>
+        </body>
+      </html>
+    `);
+
+    expect(meta.title).toBe('Universidad Europea del Atlántico | UNEATLANTICO');
+  });
 });
