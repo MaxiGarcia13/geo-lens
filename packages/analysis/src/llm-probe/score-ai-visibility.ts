@@ -26,6 +26,7 @@ export function scoreAiVisibility(evidence: AiEvidence[]): LlmProbeResult {
       id: 'brand-not-mentioned',
       dimensionId: 'ai-visibility',
       impact: 'high',
+      kind: 'gap',
       problem: 'Probed AI answers did not mention this brand.',
       whatToDo: 'Publish clear brand entity pages and earn third-party mentions AI models can learn from.',
       status: 'pending',
@@ -35,6 +36,7 @@ export function scoreAiVisibility(evidence: AiEvidence[]): LlmProbeResult {
       id: 'domain-not-cited',
       dimensionId: 'ai-visibility',
       impact: 'medium',
+      kind: 'gap',
       problem: 'Models mentioned the brand but did not cite the site.',
       whatToDo: 'Strengthen official domain signals (About, schema, llms.txt) so answers can cite your URL.',
       status: 'pending',
@@ -54,6 +56,7 @@ function missingProbeFinding(): Finding {
     id: 'ai-probe-empty',
     dimensionId: 'ai-visibility',
     impact: 'high',
+    kind: 'gap',
     problem: 'AI visibility could not be measured.',
     whatToDo:
       'None of the configured AI providers returned an answer. Check your API keys in Settings, then run the audit again with AI visibility enabled.',

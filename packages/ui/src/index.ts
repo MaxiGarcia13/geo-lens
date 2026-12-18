@@ -2,6 +2,7 @@ export * from './components/button/index.js';
 export * from './components/card/index.js';
 export * from './components/dimension-bar/index.js';
 export * from './components/gap-card/index.js';
+export * from './components/pass-card/index.js';
 export * from './components/input.js';
 export * from './components/label.js';
 export * from './components/score-band-badge/index.js';

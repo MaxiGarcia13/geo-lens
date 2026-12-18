@@ -63,7 +63,10 @@ function checkTitle(input: SiteReadinessInput): CheckResult {
     });
   }
 
-  return pass('title', 10);
+  return pass('title', 10, {
+    problem: 'Page has a clear title tag.',
+    whatToDo: 'Keep the title unique and descriptive so AI systems can name the page accurately.',
+  });
 }
 
 function checkMetaDescription(input: SiteReadinessInput): CheckResult {
@@ -82,7 +85,10 @@ function checkMetaDescription(input: SiteReadinessInput): CheckResult {
     });
   }
 
-  return pass('meta-description', 10);
+  return pass('meta-description', 10, {
+    problem: 'Page has a useful meta description.',
+    whatToDo: 'Keep it as a plain-language summary AI systems can quote when citing the page.',
+  });
 }
 
 function checkH1(input: SiteReadinessInput): CheckResult {
@@ -101,7 +107,10 @@ function checkH1(input: SiteReadinessInput): CheckResult {
     });
   }
 
-  return pass('h1', 10);
+  return pass('h1', 10, {
+    problem: 'Page has a single clear H1.',
+    whatToDo: 'Keep one primary heading so the main topic stays unambiguous for citation.',
+  });
 }
 
 function checkRobotsPresent(input: SiteReadinessInput): CheckResult {
@@ -112,7 +121,10 @@ function checkRobotsPresent(input: SiteReadinessInput): CheckResult {
     });
   }
 
-  return pass('robots-txt', 10);
+  return pass('robots-txt', 10, {
+    problem: 'robots.txt is published at the site origin.',
+    whatToDo: 'Keep it available so crawlers know how to treat AI bot access.',
+  });
 }
 
 function checkAiBots(input: SiteReadinessInput): CheckResult {
@@ -129,7 +141,10 @@ function checkAiBots(input: SiteReadinessInput): CheckResult {
   );
 
   if (blocked.length === 0) {
-    return pass('ai-bots', 20);
+    return pass('ai-bots', 20, {
+      problem: 'Major AI crawlers are not blocked in robots.txt.',
+      whatToDo: 'Keep GPTBot, ClaudeBot, Google-Extended, and PerplexityBot allowed unless you have a deliberate reason to block them.',
+    });
   }
 
   const names = blocked.map((bot) => bot.userAgent).join(', ');
@@ -164,7 +179,10 @@ function checkJsonLd(input: SiteReadinessInput): CheckResult {
     });
   }
 
-  return pass('json-ld', 20);
+  return pass('json-ld', 20, {
+    problem: 'Page includes useful JSON-LD structured data.',
+    whatToDo: 'Keep entity types like Organization or WebSite so AI systems can understand the brand.',
+  });
 }
 
 function checkLlmsTxt(input: SiteReadinessInput): CheckResult {
@@ -184,15 +202,28 @@ function checkLlmsTxt(input: SiteReadinessInput): CheckResult {
     });
   }
 
-  return pass('llms-txt', 20);
+  return pass('llms-txt', 20, {
+    problem: 'llms.txt is present with useful content.',
+    whatToDo: 'Keep the brand summary and key links up to date for AI crawlers.',
+  });
 }
 
-function pass(id: string, maxPoints: number): CheckResult {
+function pass(
+  id: string,
+  maxPoints: number,
+  copy: Pick<Finding, 'problem' | 'whatToDo'>,
+): CheckResult {
   return {
     id,
     points: maxPoints,
     maxPoints,
-    finding: null,
+    finding: {
+      id,
+      impact: 'low',
+      kind: 'pass',
+      problem: copy.problem,
+      whatToDo: copy.whatToDo,
+    },
   };
 }
 
@@ -209,6 +240,7 @@ function fail(
     finding: {
       id,
       impact,
+      kind: 'gap',
       problem: copy.problem,
       whatToDo: copy.whatToDo,
     },
@@ -229,6 +261,7 @@ function partial(
     finding: {
       id,
       impact,
+      kind: 'gap',
       problem: copy.problem,
       whatToDo: copy.whatToDo,
     },

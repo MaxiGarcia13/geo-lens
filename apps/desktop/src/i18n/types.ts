@@ -66,6 +66,7 @@ export interface DesktopMessages {
       low: string;
     };
     gapsTitle: string;
+    strengthsTitle: string;
     evidenceTitle: string;
     howScoresLink: string;
     actionPlanLabel: string;
@@ -85,19 +86,42 @@ export interface DesktopMessages {
       domainNotCited: string;
     };
   };
+  verdicts: {
+    site: {
+      good: string;
+      warn: string;
+      bad: string;
+    };
+    compositeStrong: string;
+    compositeSiteAhead: string;
+    compositeAiAhead: string;
+  };
   findings: {
-    'ai-probe-empty': {
-      problem: string;
-      whatToDo: string;
-    };
-    'brand-not-mentioned': {
-      problem: string;
-      whatToDo: string;
-    };
-    'domain-not-cited': {
-      problem: string;
-      whatToDo: string;
-    };
+    'ai-probe-empty': { problem: string; whatToDo: string };
+    'brand-not-mentioned': { problem: string; whatToDo: string };
+    'domain-not-cited': { problem: string; whatToDo: string };
+    'missing-title': { problem: string; whatToDo: string };
+    'title-too-short': { problem: string; whatToDo: string };
+    'title-too-long': { problem: string; whatToDo: string };
+    title: { problem: string; whatToDo: string };
+    'missing-meta-description': { problem: string; whatToDo: string };
+    'meta-description-too-short': { problem: string; whatToDo: string };
+    'meta-description': { problem: string; whatToDo: string };
+    'missing-h1': { problem: string; whatToDo: string };
+    'multiple-h1': { problem: string; whatToDo: string };
+    h1: { problem: string; whatToDo: string };
+    'missing-robots-txt': { problem: string; whatToDo: string };
+    'robots-txt': { problem: string; whatToDo: string };
+    'ai-bots-unknown': { problem: string; whatToDo: string };
+    'ai-bots-blocked': { problem: string; whatToDo: string };
+    'ai-bots-partially-blocked': { problem: string; whatToDo: string };
+    'ai-bots': { problem: string; whatToDo: string };
+    'missing-json-ld': { problem: string; whatToDo: string };
+    'json-ld-weak-types': { problem: string; whatToDo: string };
+    'json-ld': { problem: string; whatToDo: string };
+    'missing-llms-txt': { problem: string; whatToDo: string };
+    'llms-txt-too-thin': { problem: string; whatToDo: string };
+    'llms-txt': { problem: string; whatToDo: string };
   };
   actionPlan: {
     title: string;

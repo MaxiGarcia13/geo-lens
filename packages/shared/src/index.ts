@@ -11,10 +11,14 @@ export {
 export type { DimensionScore } from './dimension-score.js';
 export {
   type Finding,
+  FINDING_KINDS,
+  type FindingKind,
   FINDING_STATUSES,
   type FindingStatus,
 } from './finding.js';
+export { findingKind } from './finding-kind.js';
 export { type Impact, IMPACT_LEVELS } from './impact.js';
+export { isPassFinding } from './is-pass-finding.js';
 export { isSiteGapFinding } from './is-site-gap-finding.js';
 export {
   SCORE_BAND_THRESHOLDS,

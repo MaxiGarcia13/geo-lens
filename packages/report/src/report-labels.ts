@@ -5,6 +5,7 @@ export interface ReportLabels {
   scoreLabel: string;
   dimensionsTitle: string;
   gapsTitle: string;
+  strengthsTitle: string;
   evidenceTitle: string;
   brandMentioned: string;
   brandNotMentioned: string;
@@ -19,6 +20,7 @@ export const DEFAULT_REPORT_LABELS: ReportLabels = {
   scoreLabel: 'Overall score',
   dimensionsTitle: 'Dimensions',
   gapsTitle: 'Actionable gaps',
+  strengthsTitle: 'What’s working',
   evidenceTitle: 'AI answer evidence',
   brandMentioned: 'Brand mentioned',
   brandNotMentioned: 'Brand not mentioned',

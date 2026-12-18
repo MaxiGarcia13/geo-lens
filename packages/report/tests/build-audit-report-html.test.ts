@@ -19,8 +19,18 @@ describe('buildAuditReportHtml', () => {
           id: 'missing-llms-txt',
           dimensionId: 'site-readiness',
           impact: 'medium',
+          kind: 'gap',
           problem: 'Missing llms.txt',
           whatToDo: 'Add an llms.txt at the site root.',
+          status: 'pending',
+        },
+        {
+          id: 'title',
+          dimensionId: 'site-readiness',
+          impact: 'low',
+          kind: 'pass',
+          problem: 'Page has a clear title tag.',
+          whatToDo: 'Keep the title unique and descriptive.',
           status: 'pending',
         },
       ],
@@ -31,5 +41,7 @@ describe('buildAuditReportHtml', () => {
     expect(html).toContain('84');
     expect(html).toContain('Missing llms.txt');
     expect(html).toContain('Add an llms.txt at the site root.');
+    expect(html).toContain('What’s working');
+    expect(html).toContain('Page has a clear title tag.');
   });
 });

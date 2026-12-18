@@ -1,11 +1,8 @@
 import type { AuditResult } from '@geo-lens/shared';
 import type { ReportLabels } from './report-labels.js';
-import { isSiteGapFinding } from '@geo-lens/shared';
+import { isPassFinding, isSiteGapFinding } from '@geo-lens/shared';
 import { escapeHtml } from './escape-html.js';
-import {
-  DEFAULT_REPORT_LABELS,
-
-} from './report-labels.js';
+import { DEFAULT_REPORT_LABELS } from './report-labels.js';
 
 export interface BuildAuditReportHtmlOptions {
   labels?: Partial<ReportLabels>;
@@ -30,9 +27,16 @@ export function buildAuditReportHtml(
 
   const evidence = result.aiEvidence ?? [];
   const siteGaps = result.findings.filter(isSiteGapFinding);
+  const strengths = result.findings.filter(isPassFinding);
   const findingsHtml = siteGaps.map((finding) => `
     <article class="gap">
       <p class="impact">${escapeHtml(labels.impactLabels[finding.impact])}</p>
+      <h3>${escapeHtml(finding.problem)}</h3>
+      <p>${escapeHtml(finding.whatToDo)}</p>
+    </article>
+  `).join('\n');
+  const strengthsHtml = strengths.map((finding) => `
+    <article class="pass">
       <h3>${escapeHtml(finding.problem)}</h3>
       <p>${escapeHtml(finding.whatToDo)}</p>
     </article>
@@ -119,7 +123,7 @@ export function buildAuditReportHtml(
       border: 1px solid var(--border);
       border-radius: 8px;
     }
-    .gap, .evidence {
+    .gap, .pass, .evidence {
       display: grid;
       gap: 8px;
       padding: 16px;
@@ -154,6 +158,11 @@ export function buildAuditReportHtml(
     <section class="stack">
       <h2>${escapeHtml(labels.gapsTitle)}</h2>
       ${findingsHtml || '<p class="muted">No gaps recorded.</p>'}
+    </section>
+
+    <section class="stack">
+      <h2>${escapeHtml(labels.strengthsTitle)}</h2>
+      ${strengthsHtml || '<p class="muted">No passing checks recorded.</p>'}
     </section>
 
     ${evidenceHtml}

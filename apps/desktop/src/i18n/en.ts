@@ -68,6 +68,7 @@ export const en = {
       low: 'Low impact',
     },
     gapsTitle: 'Top gaps',
+    strengthsTitle: 'What’s working',
     evidenceTitle: 'AI answer evidence',
     howScoresLink: 'How scores are calculated',
     actionPlanLabel: 'View action plan',
@@ -87,6 +88,18 @@ export const en = {
       domainNotCited: 'Domain not cited',
     },
   },
+  verdicts: {
+    site: {
+      good: 'Strong site readiness for AI citation',
+      warn: 'Site readiness needs work before AI engines can cite you reliably',
+      bad: 'Site readiness is blocked for AI discovery',
+    },
+    compositeStrong: 'Strong overall GEO readiness and AI visibility',
+    compositeSiteAhead:
+      'Site readiness is ahead of AI visibility — probes show limited brand presence',
+    compositeAiAhead:
+      'AI mentions outpace on-page readiness — fix crawl and citation signals next',
+  },
   findings: {
     'ai-probe-empty': {
       problem: 'AI visibility could not be measured.',
@@ -102,6 +115,104 @@ export const en = {
       problem: 'Models mentioned the brand but did not cite the site.',
       whatToDo:
         'Strengthen official domain signals (About, schema, llms.txt) so answers can cite your URL.',
+    },
+    'missing-title': {
+      problem: 'The page has no title tag.',
+      whatToDo: 'Add a clear, unique <title> that names the brand and page topic.',
+    },
+    'title-too-short': {
+      problem: 'The page title is too short to be useful for AI citation.',
+      whatToDo: 'Expand the title to describe the brand and page in plain language.',
+    },
+    'title-too-long': {
+      problem: 'The page title is very long and may be truncated in answers.',
+      whatToDo: 'Shorten the title to roughly 50–60 characters while keeping the brand.',
+    },
+    title: {
+      problem: 'Page has a clear title tag.',
+      whatToDo: 'Keep the title unique and descriptive so AI systems can name the page accurately.',
+    },
+    'missing-meta-description': {
+      problem: 'The page has no meta description.',
+      whatToDo:
+        'Add a meta description that summarizes what the page offers in one or two sentences.',
+    },
+    'meta-description-too-short': {
+      problem: 'The meta description is too short to explain the page.',
+      whatToDo:
+        'Write a fuller description (about 120–160 characters) that AI systems can quote.',
+    },
+    'meta-description': {
+      problem: 'Page has a useful meta description.',
+      whatToDo: 'Keep it as a plain-language summary AI systems can quote when citing the page.',
+    },
+    'missing-h1': {
+      problem: 'The page has no H1 heading.',
+      whatToDo: 'Add one primary H1 that states the main topic of the page.',
+    },
+    'multiple-h1': {
+      problem: 'The page has multiple H1 headings.',
+      whatToDo: 'Keep a single H1 for the main topic and demote other headings to H2/H3.',
+    },
+    h1: {
+      problem: 'Page has a single clear H1.',
+      whatToDo: 'Keep one primary heading so the main topic stays unambiguous for citation.',
+    },
+    'missing-robots-txt': {
+      problem: 'No robots.txt was found at the site origin.',
+      whatToDo:
+        'Publish a robots.txt that allows reputable AI crawlers unless you intentionally block them.',
+    },
+    'robots-txt': {
+      problem: 'robots.txt is published at the site origin.',
+      whatToDo: 'Keep it available so crawlers know how to treat AI bot access.',
+    },
+    'ai-bots-unknown': {
+      problem: 'AI crawler access could not be verified from robots.txt.',
+      whatToDo: 'Add robots.txt rules that explicitly allow the AI bots you want to be cited by.',
+    },
+    'ai-bots-blocked': {
+      problem: 'Major AI crawlers are blocked in robots.txt ({{names}}).',
+      whatToDo:
+        'Allow GPTBot, ClaudeBot, Google-Extended, and PerplexityBot unless you have a deliberate reason to block them.',
+    },
+    'ai-bots-partially-blocked': {
+      problem: 'Some AI crawlers are blocked in robots.txt ({{names}}).',
+      whatToDo:
+        'Review Disallow rules for AI bots and allow the engines that should discover your brand.',
+    },
+    'ai-bots': {
+      problem: 'Major AI crawlers are not blocked in robots.txt.',
+      whatToDo:
+        'Keep GPTBot, ClaudeBot, Google-Extended, and PerplexityBot allowed unless you have a deliberate reason to block them.',
+    },
+    'missing-json-ld': {
+      problem: 'No valid JSON-LD structured data was found on the page.',
+      whatToDo:
+        'Add schema.org JSON-LD (for example Organization or WebSite) so AI systems can understand the entity.',
+    },
+    'json-ld-weak-types': {
+      problem: 'JSON-LD is present but lacks common entity types AI systems recognize.',
+      whatToDo: 'Include schema types such as Organization, WebSite, Article, or FAQPage.',
+    },
+    'json-ld': {
+      problem: 'Page includes useful JSON-LD structured data.',
+      whatToDo:
+        'Keep entity types like Organization or WebSite so AI systems can understand the brand.',
+    },
+    'missing-llms-txt': {
+      problem: 'No llms.txt file was found at the site origin.',
+      whatToDo:
+        'Add an /llms.txt file that summarizes your brand and points AI systems to key pages.',
+    },
+    'llms-txt-too-thin': {
+      problem: 'llms.txt exists but has very little useful content.',
+      whatToDo:
+        'Expand llms.txt with a short brand summary and links to important docs or pages.',
+    },
+    'llms-txt': {
+      problem: 'llms.txt is present with useful content.',
+      whatToDo: 'Keep the brand summary and key links up to date for AI crawlers.',
     },
   },
   actionPlan: {

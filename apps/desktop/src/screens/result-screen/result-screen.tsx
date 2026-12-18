@@ -1,10 +1,11 @@
 import type { DimensionId, Impact, ScoreBand } from '@geo-lens/shared';
-import { isSiteGapFinding, scoreBandFromScore } from '@geo-lens/shared';
+import { isPassFinding, isSiteGapFinding, scoreBandFromScore } from '@geo-lens/shared';
 import {
   Button,
   cn,
   DimensionBar,
   GapCard,
+  PassCard,
   ScoreHero,
 } from '@geo-lens/ui';
 import { useTranslation } from 'react-i18next';
@@ -14,6 +15,7 @@ import { useRoutedAudit } from '#/hooks/use-routed-audit.js';
 import { auditActionPlanPath, auditHomePath } from '#/utils/audit-paths.js';
 import { exportAuditReport } from '#/utils/export-audit-report.js';
 import { localizeFinding } from '#/utils/localize-finding.js';
+import { localizeVerdict } from '#/utils/localize-verdict.js';
 import { rankFindingsByImpact } from '#/utils/rank-findings-by-impact.js';
 import { AiEvidenceCard } from './ai-evidence-card.js';
 import { AiProbeNotice } from './ai-probe-notice.js';
@@ -44,23 +46,42 @@ export function ResultScreen({ className }: ResultScreenProps) {
   const impactLabels = t('result.impactLabels', { returnObjects: true }) as Record<Impact, string>;
   const siteGaps = rankFindingsByImpact(auditResult.findings.filter(isSiteGapFinding));
   const topGaps = siteGaps.slice(0, TOP_GAP_COUNT);
+  const strengths = auditResult.findings.filter(isPassFinding);
   const evidence = auditResult.aiEvidence ?? [];
   const aiProbeFailed = auditResult.findings.some((finding) => finding.id === 'ai-probe-empty');
+  const verdict = localizeVerdict(auditResult, t);
+  const localizedFindings = auditResult.findings.map((finding) => {
+    const copy = localizeFinding(finding, t);
+    return {
+      ...finding,
+      problem: copy.problem,
+      whatToDo: copy.whatToDo,
+    };
+  });
 
   async function handleExport(format: 'html' | 'pdf') {
-    await exportAuditReport(auditResult, format, {
-      title: t('result.reportTitle'),
-      scoreLabel: t('result.reportScoreLabel'),
-      dimensionsTitle: t('result.reportDimensionsTitle'),
-      gapsTitle: t('result.gapsTitle'),
-      evidenceTitle: t('result.evidenceTitle'),
-      brandMentioned: t('result.evidence.brandMentioned'),
-      brandNotMentioned: t('result.evidence.brandNotMentioned'),
-      domainCited: t('result.evidence.domainCited'),
-      domainNotCited: t('result.evidence.domainNotCited'),
-      dimensionLabels,
-      impactLabels,
-    });
+    await exportAuditReport(
+      {
+        ...auditResult,
+        verdict,
+        findings: localizedFindings,
+      },
+      format,
+      {
+        title: t('result.reportTitle'),
+        scoreLabel: t('result.reportScoreLabel'),
+        dimensionsTitle: t('result.reportDimensionsTitle'),
+        gapsTitle: t('result.gapsTitle'),
+        strengthsTitle: t('result.strengthsTitle'),
+        evidenceTitle: t('result.evidenceTitle'),
+        brandMentioned: t('result.evidence.brandMentioned'),
+        brandNotMentioned: t('result.evidence.brandNotMentioned'),
+        domainCited: t('result.evidence.domainCited'),
+        domainNotCited: t('result.evidence.domainNotCited'),
+        dimensionLabels,
+        impactLabels,
+      },
+    );
   }
 
   return (
@@ -68,7 +89,7 @@ export function ResultScreen({ className }: ResultScreenProps) {
       <div className="flex flex-col gap-10">
         <ScoreHero
           score={auditResult.score}
-          verdict={auditResult.verdict}
+          verdict={verdict}
           bandLabel={bandLabels[band]}
         >
           <Link
@@ -112,6 +133,28 @@ export function ResultScreen({ className }: ResultScreenProps) {
                         impactLabel={impactLabels[finding.impact]}
                         problem={copy.problem}
                         whatToDo={copy.whatToDo}
+                      />
+                    );
+                  })}
+                </div>
+              </section>
+            )
+          : null}
+
+        {strengths.length > 0
+          ? (
+              <section className="flex flex-col gap-4">
+                <h2 className="font-display text-lg font-semibold text-foreground">
+                  {t('result.strengthsTitle')}
+                </h2>
+                <div className="flex flex-col gap-4">
+                  {strengths.map((finding) => {
+                    const copy = localizeFinding(finding, t);
+                    return (
+                      <PassCard
+                        key={finding.id}
+                        summary={copy.problem}
+                        detail={copy.whatToDo}
                       />
                     );
                   })}

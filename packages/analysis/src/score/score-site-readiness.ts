@@ -33,6 +33,11 @@ export function scoreSiteReadiness(input: SiteReadinessInput): SiteReadinessScor
       return [finding];
     })
     .sort((left, right) => {
+      const leftPass = left.kind === 'pass' ? 1 : 0;
+      const rightPass = right.kind === 'pass' ? 1 : 0;
+      if (leftPass !== rightPass) {
+        return leftPass - rightPass;
+      }
       const byImpact = impactRank(left.impact) - impactRank(right.impact);
       if (byImpact !== 0) {
         return byImpact;

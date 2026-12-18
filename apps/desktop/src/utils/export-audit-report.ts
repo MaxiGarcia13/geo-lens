@@ -9,6 +9,7 @@ export interface ExportAuditReportLabels {
   scoreLabel: string;
   dimensionsTitle: string;
   gapsTitle: string;
+  strengthsTitle: string;
   evidenceTitle: string;
   brandMentioned: string;
   brandNotMentioned: string;

@@ -9,33 +9,36 @@ import {
 } from './site-readiness-fixture.js';
 
 describe('scoreSiteReadiness', () => {
-  it('scores a strong page near 100 with no findings', () => {
+  it('scores a strong page near 100 with pass findings', () => {
     const result = scoreSiteReadiness(strongSiteReadinessInput());
 
     expect(result.score).toBe(100);
     expect(result.dimension).toEqual({ id: 'site-readiness', score: 100 });
-    expect(result.findings).toEqual([]);
+    expect(result.findings.length).toBeGreaterThan(0);
+    expect(result.findings.every((finding) => finding.kind === 'pass')).toBe(true);
+    expect(result.findings.some((finding) => finding.id === 'title')).toBe(true);
     expect(result.verdict).toBe(siteReadinessVerdict(100));
     expect(scoreBandFromScore(result.score)).toBe('good');
   });
 
-  it('scores a weak page low and returns impact-sorted findings', () => {
+  it('scores a weak page low and returns impact-sorted gap findings', () => {
     const result = scoreSiteReadiness(weakSiteReadinessInput());
+    const gaps = result.findings.filter((finding) => finding.kind === 'gap');
 
     expect(result.score).toBeLessThan(40);
     expect(scoreBandFromScore(result.score)).toBe('bad');
-    expect(result.findings.length).toBeGreaterThan(0);
+    expect(gaps.length).toBeGreaterThan(0);
     expect(result.findings.every((finding) => finding.dimensionId === 'site-readiness')).toBe(
       true,
     );
     expect(result.findings.every((finding) => finding.status === 'pending')).toBe(true);
 
-    const impacts = result.findings.map((finding) => finding.impact);
+    const impacts = gaps.map((finding) => finding.impact);
     const rank = { high: 0, medium: 1, low: 2 } as const;
     const sorted = [...impacts].sort((left, right) => rank[left] - rank[right]);
     expect(impacts).toEqual(sorted);
-    expect(result.findings.some((finding) => finding.id === 'missing-title')).toBe(true);
-    expect(result.findings.some((finding) => finding.id === 'missing-llms-txt')).toBe(true);
+    expect(gaps.some((finding) => finding.id === 'missing-title')).toBe(true);
+    expect(gaps.some((finding) => finding.id === 'missing-llms-txt')).toBe(true);
   });
 
   it('flags blocked AI crawlers as high impact', () => {

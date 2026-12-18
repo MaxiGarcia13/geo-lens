@@ -1,11 +1,8 @@
 import type { AuditResult } from '@geo-lens/shared';
 import type { ReportLabels } from './report-labels.js';
-import { isSiteGapFinding } from '@geo-lens/shared';
+import { isPassFinding, isSiteGapFinding } from '@geo-lens/shared';
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
-import {
-  DEFAULT_REPORT_LABELS,
-
-} from './report-labels.js';
+import { DEFAULT_REPORT_LABELS } from './report-labels.js';
 
 export interface BuildAuditReportPdfOptions {
   labels?: Partial<ReportLabels>;
@@ -90,6 +87,19 @@ export async function buildAuditReportPdf(
   } else {
     for (const finding of siteGaps) {
       drawText(labels.impactLabels[finding.impact], 9, true, rgb(0.66, 0.22, 0.09));
+      drawText(finding.problem, 11, true);
+      drawText(finding.whatToDo, 11);
+      y -= 8;
+    }
+  }
+
+  y -= lineGap;
+  const strengths = result.findings.filter(isPassFinding);
+  drawText(labels.strengthsTitle, 14, true);
+  if (strengths.length === 0) {
+    drawText('No passing checks recorded.', 11, false, rgb(0.24, 0.29, 0.28));
+  } else {
+    for (const finding of strengths) {
       drawText(finding.problem, 11, true);
       drawText(finding.whatToDo, 11);
       y -= 8;

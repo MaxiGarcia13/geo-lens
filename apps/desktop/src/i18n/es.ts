@@ -68,6 +68,7 @@ export const es = {
       low: 'Bajo impacto',
     },
     gapsTitle: 'Principales brechas',
+    strengthsTitle: 'Lo que está bien',
     evidenceTitle: 'Evidencia en respuestas de IA',
     howScoresLink: 'Cómo se calculan las puntuaciones',
     actionPlanLabel: 'Ver plan de acción',
@@ -87,6 +88,18 @@ export const es = {
       domainNotCited: 'Dominio no citado',
     },
   },
+  verdicts: {
+    site: {
+      good: 'Buena preparación del sitio para ser citado por IA',
+      warn: 'La preparación del sitio necesita trabajo antes de que la IA te cite con fiabilidad',
+      bad: 'La preparación del sitio está bloqueada para el descubrimiento por IA',
+    },
+    compositeStrong: 'Buena preparación GEO general y visibilidad en IA',
+    compositeSiteAhead:
+      'La preparación del sitio va por delante de la visibilidad en IA: las pruebas muestran poca presencia de marca',
+    compositeAiAhead:
+      'Las menciones en IA superan la preparación on-page: prioriza señales de rastreo y citación',
+  },
   findings: {
     'ai-probe-empty': {
       problem: 'No se pudo medir la visibilidad en IA.',
@@ -102,6 +115,104 @@ export const es = {
       problem: 'Los modelos mencionaron la marca pero no citaron el sitio.',
       whatToDo:
         'Refuerza las señales del dominio oficial (About, schema, llms.txt) para que las respuestas puedan citar tu URL.',
+    },
+    'missing-title': {
+      problem: 'La página no tiene etiqueta title.',
+      whatToDo: 'Añade un <title> claro y único que nombre la marca y el tema de la página.',
+    },
+    'title-too-short': {
+      problem: 'El título de la página es demasiado corto para ser útil en citas de IA.',
+      whatToDo: 'Amplía el título para describir la marca y la página en lenguaje sencillo.',
+    },
+    'title-too-long': {
+      problem: 'El título de la página es muy largo y puede truncarse en las respuestas.',
+      whatToDo: 'Acorta el título a unos 50–60 caracteres manteniendo la marca.',
+    },
+    title: {
+      problem: 'La página tiene una etiqueta title clara.',
+      whatToDo: 'Mantén el título único y descriptivo para que la IA pueda nombrar la página con precisión.',
+    },
+    'missing-meta-description': {
+      problem: 'La página no tiene meta description.',
+      whatToDo:
+        'Añade una meta description que resuma qué ofrece la página en una o dos frases.',
+    },
+    'meta-description-too-short': {
+      problem: 'La meta description es demasiado corta para explicar la página.',
+      whatToDo:
+        'Escribe una descripción más completa (unos 120–160 caracteres) que los sistemas de IA puedan citar.',
+    },
+    'meta-description': {
+      problem: 'La página tiene una meta description útil.',
+      whatToDo: 'Manténla como un resumen claro que la IA pueda citar al referenciar la página.',
+    },
+    'missing-h1': {
+      problem: 'La página no tiene un encabezado H1.',
+      whatToDo: 'Añade un H1 principal que indique el tema central de la página.',
+    },
+    'multiple-h1': {
+      problem: 'La página tiene varios encabezados H1.',
+      whatToDo: 'Deja un solo H1 para el tema principal y baja el resto a H2/H3.',
+    },
+    h1: {
+      problem: 'La página tiene un único H1 claro.',
+      whatToDo: 'Mantén un encabezado principal para que el tema quede inequívoco al citar.',
+    },
+    'missing-robots-txt': {
+      problem: 'No se encontró un robots.txt en el origen del sitio.',
+      whatToDo:
+        'Publica un robots.txt que permita crawlers de IA reputados, salvo que quieras bloquearlos a propósito.',
+    },
+    'robots-txt': {
+      problem: 'El robots.txt está publicado en el origen del sitio.',
+      whatToDo: 'Manténlo disponible para que los crawlers sepan cómo tratar el acceso de bots de IA.',
+    },
+    'ai-bots-unknown': {
+      problem: 'No se pudo verificar el acceso de crawlers de IA desde robots.txt.',
+      whatToDo: 'Añade reglas en robots.txt que permitan explícitamente los bots de IA por los que quieres ser citado.',
+    },
+    'ai-bots-blocked': {
+      problem: 'Hay crawlers de IA importantes bloqueados en robots.txt ({{names}}).',
+      whatToDo:
+        'Permite GPTBot, ClaudeBot, Google-Extended y PerplexityBot salvo que tengas un motivo deliberado para bloquearlos.',
+    },
+    'ai-bots-partially-blocked': {
+      problem: 'Algunos crawlers de IA están bloqueados en robots.txt ({{names}}).',
+      whatToDo:
+        'Revisa las reglas Disallow de bots de IA y permite los motores que deberían descubrir tu marca.',
+    },
+    'ai-bots': {
+      problem: 'Los crawlers de IA principales no están bloqueados en robots.txt.',
+      whatToDo:
+        'Mantén permitidos GPTBot, ClaudeBot, Google-Extended y PerplexityBot salvo que tengas un motivo deliberado para bloquearlos.',
+    },
+    'missing-json-ld': {
+      problem: 'No se encontró JSON-LD estructurado válido en la página.',
+      whatToDo:
+        'Añade JSON-LD de schema.org (por ejemplo Organization o WebSite) para que la IA entienda la entidad.',
+    },
+    'json-ld-weak-types': {
+      problem: 'Hay JSON-LD, pero faltan tipos de entidad habituales que reconoce la IA.',
+      whatToDo: 'Incluye tipos como Organization, WebSite, Article o FAQPage.',
+    },
+    'json-ld': {
+      problem: 'La página incluye JSON-LD estructurado útil.',
+      whatToDo:
+        'Mantén tipos de entidad como Organization o WebSite para que la IA entienda la marca.',
+    },
+    'missing-llms-txt': {
+      problem: 'No se encontró un archivo llms.txt en el origen del sitio.',
+      whatToDo:
+        'Añade un /llms.txt que resuma tu marca y dirija a la IA a las páginas clave.',
+    },
+    'llms-txt-too-thin': {
+      problem: 'Existe llms.txt, pero tiene muy poco contenido útil.',
+      whatToDo:
+        'Amplía llms.txt con un resumen breve de la marca y enlaces a docs o páginas importantes.',
+    },
+    'llms-txt': {
+      problem: 'llms.txt está presente con contenido útil.',
+      whatToDo: 'Mantén actualizados el resumen de marca y los enlaces clave para los crawlers de IA.',
     },
   },
   actionPlan: {
