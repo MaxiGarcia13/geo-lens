@@ -60,17 +60,17 @@ Install the desktop app and you also get **`geo-lens-mcp`**. Cursor launches it 
 
 ## Monorepo map
 
-| Path                | Role                                                                                     |
-| ------------------- | ---------------------------------------------------------------------------------------- |
-| `apps/web`          | Next.js landing and site-readiness auditor (`en` / `es`); GitHub CTA for the desktop app |
-| `apps/desktop`      | Screens, shell, i18n; Tauri 2; secure API keys; bundles MCP binary                       |
-| `apps/mcp`          | Local stdio MCP server (`geo-lens-mcp`)                                                  |
-| `packages/shared`   | Shared types + dimension ids                                                             |
-| `packages/analysis` | Crawl, scorer, LLM probes, `runAudit()`                                                  |
-| `packages/db`       | SQLite schema and save/list/get (no secrets)                                             |
-| `packages/ui`       | Design system (shadcn + Geo Lens Editorial theme)                                        |
-| `packages/auditor`  | Shared desktop/web auditor views, helpers, and product copy                              |
-| `packages/report`   | HTML / PDF export from `AuditResult`                                                     |
+| Path                | Role                                                                                                      |
+| ------------------- | --------------------------------------------------------------------------------------------------------- |
+| `apps/web`          | Next.js landing and site-readiness auditor (`en` / `es`); desktop downloads for macOS, Windows, and Linux |
+| `apps/desktop`      | Screens, shell, i18n; Tauri 2; secure API keys; bundles MCP binary                                        |
+| `apps/mcp`          | Local stdio MCP server (`geo-lens-mcp`)                                                                   |
+| `packages/shared`   | Shared types + dimension ids                                                                              |
+| `packages/analysis` | Crawl, scorer, LLM probes, `runAudit()`                                                                   |
+| `packages/db`       | SQLite schema and save/list/get (no secrets)                                                              |
+| `packages/ui`       | Design system (shadcn + Geo Lens Editorial theme)                                                         |
+| `packages/auditor`  | Shared desktop/web auditor views, helpers, and product copy                                               |
+| `packages/report`   | HTML / PDF export from `AuditResult`                                                                      |
 
 Package manager: **pnpm**. UI design source: Stitch _Geo Lens Editorial_ (tokens land in `packages/ui/DESIGN.md` as the UI is built).
 
@@ -97,9 +97,12 @@ pnpm build        # turbo build across packages
 pnpm typecheck    # tsc --noEmit in each workspace package
 pnpm lint         # eslint .
 pnpm lint:fix    # eslint --fix .
+pnpm test         # turbo test across packages
 pnpm clean        # clean packages + root artifacts
 pnpm phoenix      # clean + reinstall
 ```
+
+CI on pull requests runs lint, typecheck, and tests. Pushes to `main` bump a lockstep product version from conventional commits (`feat` → minor, `fix`/`refactor` → patch, breaking → major), tag `vX.Y.Z`, build unsigned desktop installers, and publish a GitHub release. The first release from `0.0.0` is `v0.1.0`.
 
 ### Website
 
@@ -107,7 +110,7 @@ pnpm phoenix      # clean + reinstall
 pnpm dev:web           # Next.js site at http://localhost:3000
 ```
 
-`/` redirects to `/en`. Spanish is at `/es`. The landing explains Geo Lens. Primary CTAs open the web auditor at `/en/audit` or `/es/audit`; desktop download still goes to GitHub.
+`/` redirects to `/en`. Spanish is at `/es`. The landing explains Geo Lens. Primary CTAs open the web auditor at `/en/audit` or `/es/audit`. Desktop download buttons use the latest GitHub release assets for macOS, Windows, and Linux, and fall back to the releases page when no installer is published yet.
 
 The web auditor runs **site readiness** only (brand + URL, score, gaps, action plan). Crawl and scoring happen on the Next.js server via `runAudit()`; the browser never fetches the target site. History is stored in this browser’s localStorage, not in the desktop SQLite file. Page brief, try-it-yourself, settings, export, and MCP stay on the desktop app.
 
@@ -120,6 +123,13 @@ pnpm dev:desktop:tauri     # Tauri window (needs Rust; uses plugin-http, no CORS
 
 Or via the package scripts: `pnpm --filter @geo-lens/desktop dev` / `dev:tauri`.
 
+`tauri build` bundles a self-contained `geo-lens-mcp` sidecar into the installer. Release assets use stable names:
+
+- `Geo-Lens-darwin-arm64.dmg`
+- `Geo-Lens-windows-x64-Setup.exe`
+- `Geo-Lens-linux-amd64.AppImage`
+- `Geo-Lens-linux-amd64.deb`
+
 Successful audits save to the shared local SQLite history. API keys in Settings use OS secure storage (Keychain / credential store); MCP reads the same keyring entries, or `GEO_LENS_OPENAI_API_KEY` / `GEO_LENS_ANTHROPIC_API_KEY` / `GEO_LENS_GEMINI_API_KEY` / `GEO_LENS_GROK_API_KEY` / `GEO_LENS_GROQ_API_KEY` / `GEO_LENS_OPENROUTER_API_KEY`.
 
 ### Local MCP (dev)
@@ -128,7 +138,7 @@ Successful audits save to the shared local SQLite history. API keys in Settings 
 pnpm --filter @geo-lens/mcp start
 ```
 
-In the desktop app, open **Settings → Copy MCP config** to put a Cursor `mcp.json` snippet on the clipboard. Equivalent hand-written config:
+In the desktop app, open **Guide → Set up local MCP → Copy MCP config** to put a Cursor `mcp.json` snippet on the clipboard. During development the snippet uses Node:
 
 ```json
 {
@@ -141,7 +151,7 @@ In the desktop app, open **Settings → Copy MCP config** to put a Cursor `mcp.j
 }
 ```
 
-When the desktop installer ships a bundled `geo-lens-mcp` binary, Settings will point at that path instead.
+After installing the desktop app, Copy MCP config points at the bundled `geo-lens-mcp` binary next to the app executable (`geo-lens-mcp.exe` on Windows).
 
 ## License
 
