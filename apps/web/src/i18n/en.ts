@@ -26,7 +26,7 @@ export const en: WebMessages = {
     description:
       'Paste a brand and URL. Geo Lens checks whether AI systems can read and cite your pages, then gives your team a big score, plain-language gaps, and a clear action plan instead of technical crawl dumps.',
     primaryCta: 'Try Web App now',
-    secondaryCta: 'Download for Mac & Windows',
+    secondaryCta: 'Download for Mac, Windows, and Linux',
     meta: 'Browser history stays on this device · Desktop ships geo-lens-mcp for any agent · English & Spanish UI',
   },
   preview: {
@@ -57,6 +57,11 @@ export const en: WebMessages = {
       'Install the Tauri desktop app to keep audit history in local SQLite. The same install ships geo-lens-mcp so any agent can run the same audits locally.',
     sqliteTitle: 'Local SQLite + geo-lens-mcp',
     sqliteBody: 'Private to your machine · Zero cloud lock-in',
+  },
+  downloads: {
+    macos: 'macOS',
+    windows: 'Windows',
+    linux: 'Linux',
   },
   banner: {
     title: 'Same readiness check right in your browser',

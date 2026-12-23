@@ -1,5 +1,6 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
+import { geoLensMcpVersion } from './mcp-version.js';
 import { handleAuditUrl } from './tools/audit-url.js';
 import { handleGetAudit } from './tools/get-audit.js';
 import { handleListAudits } from './tools/list-audits.js';
@@ -7,7 +8,7 @@ import { handleListAudits } from './tools/list-audits.js';
 export function createGeoLensMcpServer(): McpServer {
   const server = new McpServer({
     name: 'geo-lens',
-    version: '0.0.0',
+    version: geoLensMcpVersion(),
   });
 
   server.registerTool(

@@ -8,8 +8,9 @@
   },
   "scripts": {
     "build": "tsc --noEmit -p tsconfig.json",
+    "bundle:sidecar": "node ./scripts/bundle-sidecar.mjs",
     "start": "tsx ./src/index.ts",
-    "clean": "rm -rf node_modules dist .turbo *.tsbuildinfo"
+    "clean": "rm -rf node_modules dist dist-sidecar .turbo *.tsbuildinfo"
   },
   "dependencies": {
     "@geo-lens/analysis": "workspace:*",
@@ -22,6 +23,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
     "typescript": "~6.0.3"
   }
 }

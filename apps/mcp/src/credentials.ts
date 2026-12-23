@@ -1,6 +1,14 @@
 import type { LlmProbeCredentials } from '@geo-lens/analysis';
+import { createRequire } from 'node:module';
 import process from 'node:process';
-import { Entry } from '@napi-rs/keyring';
+
+interface KeyringEntry {
+  getPassword: () => string | null;
+}
+
+interface KeyringModule {
+  Entry: new (service: string, account: string) => KeyringEntry;
+}
 
 const KEYRING_SERVICE = 'geo-lens';
 const OPENAI_ACCOUNT = 'openai_api_key';
@@ -36,6 +44,8 @@ function readEnv(name: string): string | undefined {
 
 function readKeyring(account: string): string | undefined {
   try {
+    const require = createRequire(import.meta.url);
+    const { Entry } = require('@napi-rs/keyring') as KeyringModule;
     const value = new Entry(KEYRING_SERVICE, account).getPassword()?.trim();
     return value && value.length > 0
       ? value

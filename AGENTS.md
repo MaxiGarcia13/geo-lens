@@ -8,7 +8,7 @@ Humans: product narrative and setup live in [README.md](README.md). Visual token
 
 - Local-first **GEO/AEO** audits: site readiness for AI citation, an optional page brief, and prompts the user checks in consumer AI apps
 - Product surfaces on one core: **Tauri desktop** (`apps/desktop`) and **stdio MCP** (`apps/mcp` / `geo-lens-mcp`)
-- **Next.js website** (`apps/web`) — bilingual landing plus a site-readiness auditor; desktop GitHub CTAs stay available
+- **Next.js website** (`apps/web`) — bilingual landing plus a site-readiness auditor; desktop downloads come from the latest GitHub release
 - Non-technical UX: hero score, plain-English gaps, action plan — not crawl dumps
 - Persistence: **one shared SQLite** in the OS app data directory (desktop and MCP resolve the same path). Web auditor history is **localStorage** in the browser
 - No cloud sync, accounts, or remote MCP host in MVP. The web auditor uses a same-origin Next.js route that calls `runAudit()` on the server
@@ -17,17 +17,17 @@ Classic SEO suite (on-page, CWV, backlinks) is **post-MVP**; do not expand MVP s
 
 ## Monorepo layout
 
-| Path                | Role                                                                                                |
-| ------------------- | --------------------------------------------------------------------------------------------------- |
-| `apps/web`          | Next.js landing + site-readiness auditor; `en` / `es`; localStorage history; GitHub CTA for desktop |
-| `apps/desktop`      | Screens, app shell, i18n; Vite + Tauri 2; secure keys; bundles MCP binary; Copy MCP config          |
-| `apps/mcp`          | Stdio MCP: `audit_url`, `list_audits`, `get_audit`                                                  |
-| `packages/shared`   | Types (`AuditInput`, `AuditResult`, `Finding`, …), dimension ids                                    |
-| `packages/analysis` | Crawl, deterministic scorer, LLM probes, `runAudit()`                                               |
-| `packages/db`       | SQLite schema, migrations, save/list/get — no secrets                                               |
-| `packages/ui`       | Design system: tokens, fonts, small primitives (shadcn + Editorial); no screens or i18n             |
-| `packages/auditor`  | Shared auditor views, helpers, and `en` / `es` product copy for desktop and web                     |
-| `packages/report`   | HTML/PDF export from `AuditResult`                                                                  |
+| Path                | Role                                                                                                   |
+| ------------------- | ------------------------------------------------------------------------------------------------------ |
+| `apps/web`          | Next.js landing + site-readiness auditor; `en` / `es`; localStorage history; desktop release downloads |
+| `apps/desktop`      | Screens, app shell, i18n; Vite + Tauri 2; secure keys; bundles MCP binary; Copy MCP config             |
+| `apps/mcp`          | Stdio MCP: `audit_url`, `list_audits`, `get_audit`                                                     |
+| `packages/shared`   | Types (`AuditInput`, `AuditResult`, `Finding`, …), dimension ids                                       |
+| `packages/analysis` | Crawl, deterministic scorer, LLM probes, `runAudit()`                                                  |
+| `packages/db`       | SQLite schema, migrations, save/list/get — no secrets                                                  |
+| `packages/ui`       | Design system: tokens, fonts, small primitives (shadcn + Editorial); no screens or i18n                |
+| `packages/auditor`  | Shared auditor views, helpers, and `en` / `es` product copy for desktop and web                        |
+| `packages/report`   | HTML/PDF export from `AuditResult`                                                                     |
 
 Package manager: **pnpm** (`packageManager` in root `package.json`). Workspace: `apps/*`, `packages/*`.
 

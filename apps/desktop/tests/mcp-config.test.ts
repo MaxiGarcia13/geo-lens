@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildGeoLensMcpConfig,
+  bundledMcpServerConfig,
   formatGeoLensMcpConfig,
 } from '../src/utils/mcp-config.js';
 
@@ -18,5 +19,20 @@ describe('mcp config', () => {
       }),
     );
     expect(json).toContain('geo-lens-mcp.mjs');
+  });
+
+  it('points production config at the bundled sidecar with no extra args', () => {
+    const json = formatGeoLensMcpConfig(
+      bundledMcpServerConfig('/Applications/Geo Lens.app/Contents/MacOS/geo-lens-mcp'),
+    );
+
+    expect(JSON.parse(json)).toEqual({
+      mcpServers: {
+        'geo-lens': {
+          command: '/Applications/Geo Lens.app/Contents/MacOS/geo-lens-mcp',
+          args: [],
+        },
+      },
+    });
   });
 });

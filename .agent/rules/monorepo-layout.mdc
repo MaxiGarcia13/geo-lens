@@ -9,7 +9,7 @@ alwaysApply: false
 ```text
 geo-lens/
 ├── apps/
-│   ├── web/         # Next.js landing + site-readiness auditor; en/es; localStorage history; GitHub CTA
+│   ├── web/         # Next.js landing + site-readiness auditor; en/es; localStorage history; desktop release downloads
 │   ├── desktop/     # Screens, shell, i18n; Tauri; secure keys; bundles geo-lens-mcp
 │   └── mcp/         # MCP server (stdio); same app data dir as desktop
 ├── packages/

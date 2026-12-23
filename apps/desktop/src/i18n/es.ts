@@ -348,7 +348,7 @@ export const es = {
         {
           name: 'Otros clientes MCP',
           body:
-            'Cualquier cliente que pueda lanzar un servidor stdio local puede usar el mismo comando. Apúntalo a apps/mcp/bin/geo-lens-mcp.mjs (dev) o al binario geo-lens-mcp empaquetado cuando el instalador de escritorio lo incluya.',
+            'Cualquier cliente que pueda lanzar un servidor stdio local puede usar el mismo comando. En desarrollo, apúntalo a apps/mcp/bin/geo-lens-mcp.mjs. Con la app de escritorio instalada, usa el binario geo-lens-mcp incluido.',
         },
       ],
       copyLabel: 'Copiar config MCP',

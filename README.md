@@ -152,7 +152,3 @@ In the desktop app, open **Guide → Set up local MCP → Copy MCP config** to p
 ```
 
 After installing the desktop app, Copy MCP config points at the bundled `geo-lens-mcp` binary next to the app executable (`geo-lens-mcp.exe` on Windows).
-
-## License
-
-Private / unpublished unless stated otherwise.

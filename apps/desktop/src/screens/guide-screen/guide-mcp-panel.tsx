@@ -2,7 +2,7 @@ import { Button } from '@geo-lens/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { copyText } from '#/utils/copy-text.js';
-import { formatGeoLensMcpConfig } from '#/utils/mcp-config.js';
+import { resolveGeoLensMcpConfig } from '#/utils/resolve-mcp-config.js';
 
 export function GuideMcpPanel() {
   const { t } = useTranslation();
@@ -13,8 +13,12 @@ export function GuideMcpPanel() {
   }>;
 
   async function handleCopyMcpConfig() {
-    const copied = await copyText(formatGeoLensMcpConfig());
-    setMcpCopyStatus(copied ? 'copied' : 'error');
+    try {
+      const copied = await copyText(await resolveGeoLensMcpConfig());
+      setMcpCopyStatus(copied ? 'copied' : 'error');
+    } catch {
+      setMcpCopyStatus('error');
+    }
   }
 
   return (

@@ -26,7 +26,7 @@ export const es: WebMessages = {
     description:
       'Pega una marca y una URL. Geo Lens comprueba si los sistemas de IA pueden leer y citar tus páginas, y te da una puntuación clara, brechas en lenguaje sencillo y un plan de acción, sin volcados de rastreo.',
     primaryCta: 'Probar App Web ahora',
-    secondaryCta: 'Descargar para Mac y Windows',
+    secondaryCta: 'Descargar para Mac, Windows y Linux',
     meta: 'El historial del navegador se queda en este dispositivo · El desktop incluye geo-lens-mcp para cualquier agente · Interfaz en inglés y español',
   },
   preview: {
@@ -57,6 +57,11 @@ export const es: WebMessages = {
       'Instala la app Tauri para guardar el historial en SQLite local. La misma instalación incluye geo-lens-mcp para que cualquier agente ejecute las mismas auditorías en local.',
     sqliteTitle: 'SQLite local + geo-lens-mcp',
     sqliteBody: 'Privado en tu equipo · Sin dependencia de la nube',
+  },
+  downloads: {
+    macos: 'macOS',
+    windows: 'Windows',
+    linux: 'Linux',
   },
   banner: {
     title: 'La misma comprobación de preparación en tu navegador',

@@ -1,3 +1,4 @@
+mod mcp_sidecar;
 mod secrets;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -9,7 +10,8 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .invoke_handler(tauri::generate_handler![
             secrets::get_secret,
-            secrets::set_secret
+            secrets::set_secret,
+            mcp_sidecar::mcp_sidecar_path
         ])
         .run(tauri::generate_context!())
         .expect("error while running Geo Lens");

@@ -1,12 +1,15 @@
 import type { LandingMessages } from '#/i18n/types.js';
+import type { DesktopDownloads } from '#/utils/desktop-downloads.js';
 import { Card } from '@geo-lens/ui';
 import { ClipboardCheck, Database, FileText } from 'lucide-react';
+import { DesktopDownloadLinks } from '#/components/desktop-download-links.js';
 
 export interface LandingBentoProps {
   messages: LandingMessages;
+  downloads: DesktopDownloads;
 }
 
-export function LandingBento({ messages }: LandingBentoProps) {
+export function LandingBento({ messages, downloads }: LandingBentoProps) {
   const bento = messages.bento;
 
   return (
@@ -60,6 +63,7 @@ export function LandingBento({ messages }: LandingBentoProps) {
             </div>
             <span className="size-2 shrink-0 rounded-full bg-success" aria-hidden="true" />
           </div>
+          <DesktopDownloadLinks downloads={downloads} messages={messages} />
         </Card>
       </div>
     </section>

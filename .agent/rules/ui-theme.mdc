@@ -7,7 +7,7 @@ alwaysApply: true
 
 ## Product surfaces (apps)
 
-The marketing landing lives in **`apps/web`**: brand, purpose, a primary CTA into the web auditor, and a GitHub CTA for the desktop app. Shared auditor screens (home fields, analyzing, result core, action plan, history, guide scores) live in **`packages/auditor`**. The web auditor covers site readiness only with localStorage history. Desktop wraps those views and keeps settings, export, and AI brief in **`apps/desktop`**:
+The marketing landing lives in **`apps/web`**: brand, purpose, a primary CTA into the web auditor, and desktop download links for macOS, Windows, and Linux. Shared auditor screens (home fields, analyzing, result core, action plan, history, guide scores) live in **`packages/auditor`**. The web auditor covers site readiness only with localStorage history. Desktop wraps those views and keeps settings, export, and AI brief in **`apps/desktop`**:
 
 1. **Home** — brand + URL → Analyze
 2. **Analyzing** — plain-language progress steps (localized)

@@ -1,0 +1,156 @@
+name: Publish desktop
+
+on:
+  workflow_call:
+    inputs:
+      tag_name:
+        description: Git tag to publish desktop assets to (e.g. v0.1.0)
+        required: true
+        type: string
+      create_release:
+        description: Create the GitHub release; false only uploads assets
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            artifact: desktop-macos
+          - os: windows-latest
+            artifact: desktop-windows
+          - os: ubuntu-latest
+            artifact: desktop-linux
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag_name }}
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+          cache: pnpm
+
+      - name: Install Linux packaging tools
+        if: runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            build-essential \
+            curl \
+            wget \
+            file \
+            libxdo-dev \
+            libssl-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev
+
+      - name: Install
+        run: pnpm install
+
+      - name: Build desktop app
+        run: pnpm --filter @geo-lens/desktop build:tauri
+
+      - name: Stage release assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist-desktop
+          bundle="apps/desktop/src-tauri/target/release/bundle"
+
+          if [ "${{ runner.os }}" = "macOS" ]; then
+            dmg=$(find "$bundle/dmg" -type f -name '*.dmg' | head -n1)
+            if [ -z "${dmg:-}" ]; then
+              echo "no dmg artifact found" >&2
+              find "$bundle" -type f >&2 || true
+              exit 1
+            fi
+            cp "$dmg" dist-desktop/Geo-Lens-darwin-arm64.dmg
+          fi
+
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            setup=$(find "$bundle" -type f \( -name '*-setup.exe' -o -name '*Setup.exe' \) | head -n1)
+            if [ -z "${setup:-}" ]; then
+              echo "no Setup.exe artifact found" >&2
+              find "$bundle" -type f >&2 || true
+              exit 1
+            fi
+            cp "$setup" dist-desktop/Geo-Lens-windows-x64-Setup.exe
+          fi
+
+          if [ "${{ runner.os }}" = "Linux" ]; then
+            appimage=$(find "$bundle" -type f -name '*.AppImage' | head -n1)
+            deb=$(find "$bundle" -type f -name '*.deb' | head -n1)
+            if [ -z "${appimage:-}" ] || [ -z "${deb:-}" ]; then
+              echo "linux AppImage or deb artifact missing" >&2
+              find "$bundle" -type f >&2 || true
+              exit 1
+            fi
+            cp "$appimage" dist-desktop/Geo-Lens-linux-amd64.AppImage
+            cp "$deb" dist-desktop/Geo-Lens-linux-amd64.deb
+          fi
+
+      - name: Upload staged assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: dist-desktop/*
+          if-no-files-found: error
+
+  publish-release:
+    needs: build-desktop
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag_name }}
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+
+      - name: Download desktop assets
+        uses: actions/download-artifact@v4
+        with:
+          path: dist-desktop
+          merge-multiple: true
+
+      - name: Release notes
+        if: ${{ inputs.create_release }}
+        env:
+          TAG_NAME: ${{ inputs.tag_name }}
+        run: node .github/scripts/write-release-notes.mjs "$TAG_NAME"
+
+      - name: Create release
+        if: ${{ inputs.create_release }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ inputs.tag_name }}
+        run: |
+          set -euo pipefail
+          title="${TAG_NAME#v}"
+          gh release create "$TAG_NAME" dist-desktop/* \
+            --title "$title" \
+            --notes-file release-notes.md
+
+      - name: Upload assets
+        if: ${{ !inputs.create_release }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ inputs.tag_name }}
+        run: gh release upload "$TAG_NAME" dist-desktop/* --clobber

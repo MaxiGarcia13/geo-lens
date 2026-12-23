@@ -1,7 +1,8 @@
 import type { WebLocale } from '#/i18n/locales.js';
 import type { LandingMessages } from '#/i18n/types.js';
+import type { DesktopDownloads } from '#/utils/desktop-downloads.js';
 import appIcon from '@geo-lens/ui/icons/app-icon.png';
-import { GithubCta } from '#/components/github-cta.js';
+import { DownloadCta } from '#/components/download-cta.js';
 import { LocaleSwitcher } from '#/components/locale-switcher.js';
 import { ThemeSwitcher } from '#/components/theme-switcher.js';
 import { WebCta } from '#/components/web-cta.js';
@@ -11,9 +12,10 @@ import { imageSrc } from '#/utils/image-src.js';
 export interface LandingHeaderProps {
   locale: WebLocale;
   messages: LandingMessages;
+  downloads: DesktopDownloads;
 }
 
-export function LandingHeader({ locale, messages }: LandingHeaderProps) {
+export function LandingHeader({ locale, messages, downloads }: LandingHeaderProps) {
   return (
     <header className="sticky top-0 z-20 border-b border-border bg-card">
       <div className="mx-auto flex w-full max-w-280 flex-col gap-4 px-6 py-4 md:min-h-16 md:flex-row md:flex-wrap md:items-center md:justify-between md:py-2 lg:px-8">
@@ -67,7 +69,11 @@ export function LandingHeader({ locale, messages }: LandingHeaderProps) {
             darkLabel={messages.header.themeDark}
           />
           <div className="hidden items-center gap-2 md:flex">
-            <GithubCta label={messages.header.downloadCta} variant="outline" />
+            <DownloadCta
+              downloads={downloads}
+              label={messages.header.downloadCta}
+              variant="outline"
+            />
             <WebCta href={auditHomePath(locale)} label={messages.header.openWebCta} />
           </div>
         </div>

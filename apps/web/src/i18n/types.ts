@@ -51,6 +51,11 @@ export interface LandingMessages {
     sqliteTitle: string;
     sqliteBody: string;
   };
+  downloads: {
+    macos: string;
+    windows: string;
+    linux: string;
+  };
   banner: {
     title: string;
     description: string;

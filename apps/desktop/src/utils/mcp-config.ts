@@ -27,6 +27,13 @@ export function formatGeoLensMcpConfig(
   return `${JSON.stringify(buildGeoLensMcpConfig(server), null, 2)}\n`;
 }
 
+export function bundledMcpServerConfig(sidecarPath: string): GeoLensMcpServerConfig {
+  return {
+    command: sidecarPath,
+    args: [],
+  };
+}
+
 export function defaultDevMcpServerConfig(): GeoLensMcpServerConfig {
   const workspaceRoot = resolveWorkspaceRoot();
   if (workspaceRoot) {

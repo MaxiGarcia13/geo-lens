@@ -4,6 +4,7 @@ export default eslintConfig({
   typescript: true,
   ignores: [
     '**/dist/**',
+    '**/dist-sidecar/**',
     '**/.next/**',
     '**/.turbo/**',
     '**/node_modules/**',

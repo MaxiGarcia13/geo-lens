@@ -1,6 +1,8 @@
 import type { WebLocale } from '#/i18n/locales.js';
 import type { LandingMessages } from '#/i18n/types.js';
-import { GithubCta } from '#/components/github-cta.js';
+import type { DesktopDownloads } from '#/utils/desktop-downloads.js';
+import { DesktopDownloadLinks } from '#/components/desktop-download-links.js';
+import { DownloadCta } from '#/components/download-cta.js';
 import { LandingSnapshotCard } from '#/components/landing-snapshot-card.js';
 import { WebCta } from '#/components/web-cta.js';
 import { auditHomePath } from '#/utils/audit-paths.js';
@@ -8,9 +10,10 @@ import { auditHomePath } from '#/utils/audit-paths.js';
 export interface LandingHeroProps {
   locale: WebLocale;
   messages: LandingMessages;
+  downloads: DesktopDownloads;
 }
 
-export function LandingHero({ locale, messages }: LandingHeroProps) {
+export function LandingHero({ locale, messages, downloads }: LandingHeroProps) {
   return (
     <section className="mx-auto grid w-full max-w-280 grid-cols-1 items-center gap-8 px-6 pt-16 pb-12 lg:grid-cols-12 lg:px-8">
       <div className="flex flex-col gap-6 lg:col-span-7">
@@ -31,13 +34,15 @@ export function LandingHero({ locale, messages }: LandingHeroProps) {
             size="lg"
             icon
           />
-          <GithubCta
+          <DownloadCta
+            downloads={downloads}
             label={messages.hero.secondaryCta}
             size="lg"
             variant="outline"
-            icon="download"
+            icon
           />
         </div>
+        <DesktopDownloadLinks downloads={downloads} messages={messages} />
         <p className="text-xs font-medium text-muted-foreground">{messages.hero.meta}</p>
       </div>
       <div className="lg:col-span-5">
