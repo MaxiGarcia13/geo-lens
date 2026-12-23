@@ -1,25 +1,30 @@
-import type { AuditProgressStep } from '@geo-lens/analysis';
+import type { AuditProgressStep, LlmProviderId } from '@geo-lens/analysis';
 import type { AuditListItem } from '@geo-lens/db';
 import type { AuditResult } from '@geo-lens/shared';
+import type { AuditError } from '#/utils/classify-audit-error.js';
 import { create } from 'zustand';
 import { getAuditDb } from '#/utils/audit-db.js';
+import {
+  classifyAuditError,
+  saveFailedError,
+} from '#/utils/classify-audit-error.js';
 import { runDesktopAudit } from '#/utils/run-desktop-audit.js';
 
 interface AuditState {
   url: string;
   brand: string;
-  region: string;
   includeAiVisibility: boolean;
+  selectedProviderIds: LlmProviderId[];
   activeStepId: AuditProgressStep;
   result: AuditResult | null;
-  auditError: string | null;
+  auditError: AuditError | null;
   isRunning: boolean;
   historyItems: AuditListItem[];
   historyLoaded: boolean;
   setUrl: (url: string) => void;
   setBrand: (brand: string) => void;
-  setRegion: (region: string) => void;
   setIncludeAiVisibility: (include: boolean) => void;
+  setSelectedProviderIds: (providerIds: LlmProviderId[]) => void;
   clearAuditError: () => void;
   runAudit: () => Promise<string | null>;
   loadHistory: () => Promise<void>;
@@ -29,8 +34,8 @@ interface AuditState {
 export const useAuditStore = create<AuditState>((set, get) => ({
   url: '',
   brand: '',
-  region: '',
   includeAiVisibility: false,
+  selectedProviderIds: [],
   activeStepId: 'crawl',
   result: null,
   auditError: null,
@@ -39,11 +44,16 @@ export const useAuditStore = create<AuditState>((set, get) => ({
   historyLoaded: false,
   setUrl: (url) => set({ url }),
   setBrand: (brand) => set({ brand }),
-  setRegion: (region) => set({ region }),
   setIncludeAiVisibility: (includeAiVisibility) => set({ includeAiVisibility }),
+  setSelectedProviderIds: (selectedProviderIds) => set({ selectedProviderIds }),
   clearAuditError: () => set({ auditError: null }),
   runAudit: async () => {
-    const { url, brand, region, includeAiVisibility } = get();
+    const {
+      url,
+      brand,
+      includeAiVisibility,
+      selectedProviderIds,
+    } = get();
     set({
       auditError: null,
       activeStepId: 'crawl',
@@ -51,40 +61,44 @@ export const useAuditStore = create<AuditState>((set, get) => ({
       result: null,
     });
 
+    let result: AuditResult;
     try {
-      const trimmedRegion = region.trim();
-      const result = await runDesktopAudit(
+      result = await runDesktopAudit(
         {
           url: url.trim(),
           brand: includeAiVisibility
             ? brand.trim()
-            : undefined,
+            : (brand.trim() || undefined),
           includeAiVisibility,
-          ...(includeAiVisibility && trimmedRegion
-            ? { region: trimmedRegion }
-            : {}),
         },
         {
           onProgress: (step) => set({ activeStepId: step }),
+          providerIds: includeAiVisibility
+            ? selectedProviderIds
+            : [],
         },
       );
-
-      const db = await getAuditDb();
-      const saved = await db.saveAudit(result);
-      const historyItems = await db.listAudits();
-
-      set({
-        result: saved,
-        historyItems,
-        historyLoaded: true,
-        isRunning: false,
-      });
-      return saved.id ?? null;
     } catch (error) {
       console.error('Audit failed', error);
       set({
         isRunning: false,
-        auditError: 'failed',
+        auditError: classifyAuditError(error),
+      });
+      return null;
+    }
+
+    try {
+      const saved = await persistAudit(result);
+      set({
+        result: saved,
+        isRunning: false,
+      });
+      return saved.id ?? null;
+    } catch (error) {
+      console.error('Audit save failed', error);
+      set({
+        isRunning: false,
+        auditError: saveFailedError(),
       });
       return null;
     }
@@ -109,7 +123,6 @@ export const useAuditStore = create<AuditState>((set, get) => ({
         result,
         url: result.input.url,
         brand: result.input.brand,
-        region: result.input.region ?? '',
         includeAiVisibility: result.input.includeAiVisibility,
         auditError: null,
       });
@@ -119,3 +132,11 @@ export const useAuditStore = create<AuditState>((set, get) => ({
     }
   },
 }));
+
+async function persistAudit(result: AuditResult): Promise<AuditResult> {
+  const db = await getAuditDb();
+  const saved = await db.saveAudit(result);
+  const historyItems = await db.listAudits();
+  useAuditStore.setState({ historyItems, historyLoaded: true });
+  return saved;
+}

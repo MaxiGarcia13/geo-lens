@@ -17,4 +17,6 @@ export interface Finding {
   whatToDo: string;
   status: FindingStatus;
   kind: FindingKind;
+  // Model-generated or variable text interpolated into localized copy.
+  detail?: string;
 }

@@ -1,18 +1,18 @@
-import type { ChatCompletionClient, LlmProbeRequest } from './types.js';
+import type { ChatCompletionClient, ProbeClientConfig } from './types.js';
 import { createOpenAiCompatibleClient } from './openai-compatible-client.js';
 import { LLM_PROVIDERS } from './provider-registry.js';
 
-export function createProbeClients(request: LlmProbeRequest): ChatCompletionClient[] {
-  const fetchImpl = request.fetchImpl ?? globalThis.fetch.bind(globalThis);
+export function createProbeClients(config: ProbeClientConfig): ChatCompletionClient[] {
+  const fetchImpl = config.fetchImpl ?? globalThis.fetch.bind(globalThis);
   const clients: ChatCompletionClient[] = [];
 
   for (const provider of LLM_PROVIDERS) {
-    const apiKey = request.credentials[provider.apiKeyField]?.trim();
+    const apiKey = config.credentials[provider.apiKeyField]?.trim();
     if (!apiKey) {
       continue;
     }
 
-    const model = request.credentials[provider.modelField]?.trim()
+    const model = config.credentials[provider.modelField]?.trim()
       || provider.defaultModel;
 
     clients.push(

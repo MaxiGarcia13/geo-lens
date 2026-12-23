@@ -27,9 +27,9 @@ Export (HTML/PDF) lives in `packages/report`, triggered from result/history — 
 ## Score and gaps
 
 - Traffic-light / clear 0–100 hero score with a one-line localized verdict
-- Dimension bars for readiness (and AI visibility when probed)
+- Dimension bars for site readiness
 - Impact-sorted gap cards (`high` | `medium` | `low`) with actionable localized `whatToDo` copy
-- AI answer evidence only when probe data exists — do not fake empty states as success
+- Page brief and try-it-yourself prompts only when that data exists — do not fake empty states as success
 
 ## Look
 

@@ -3,7 +3,6 @@ import { z } from 'zod';
 import { handleAuditUrl } from './tools/audit-url.js';
 import { handleGetAudit } from './tools/get-audit.js';
 import { handleListAudits } from './tools/list-audits.js';
-import { handleProbeBrand } from './tools/probe-brand.js';
 
 export function createGeoLensMcpServer(): McpServer {
   const server = new McpServer({
@@ -15,7 +14,7 @@ export function createGeoLensMcpServer(): McpServer {
     'audit_url',
     {
       description:
-        'Crawl a URL, score GEO/AEO site readiness, optionally probe AI visibility, and save the audit to local SQLite.',
+        'Crawl a URL, score GEO/AEO site readiness, and save the audit to local SQLite. With AI enabled, one model reads the page and writes a brief. Results include category prompts users can paste into ChatGPT, Perplexity, Claude, or Google to check visibility themselves.',
       inputSchema: {
         url: z.string().describe('Website URL to audit'),
         brand: z
@@ -25,31 +24,26 @@ export function createGeoLensMcpServer(): McpServer {
         region: z
           .string()
           .optional()
-          .describe('Optional region/market to disambiguate the brand in AI probes (e.g. Spain)'),
+          .describe('Optional region/market used in category prompts (e.g. Spain)'),
+        category: z
+          .string()
+          .optional()
+          .describe('Market category buyers search for (e.g. "accounting software for freelancers"); inferred from the page brief when omitted'),
+        competitors: z
+          .array(z.string())
+          .optional()
+          .describe('Competitor names used to build “alternatives to” prompts'),
+        positioning: z
+          .string()
+          .optional()
+          .describe('One line describing how the brand wants to be seen; compared against the page brief'),
         includeAiVisibility: z
           .boolean()
           .optional()
-          .describe('When true, probe AI models for brand mention/citation (requires API keys)'),
+          .describe('When true, ask a model to read the page and write a brief (requires API keys)'),
       },
     },
     async (args) => handleAuditUrl(args),
-  );
-
-  server.registerTool(
-    'probe_brand',
-    {
-      description:
-        'Probe AI models for brand mention and domain citation without running a full site crawl.',
-      inputSchema: {
-        brand: z.string().describe('Brand name to probe'),
-        url: z.string().describe('Official brand website URL (used to score citations, not shown in prompts)'),
-        region: z
-          .string()
-          .optional()
-          .describe('Optional region/market to disambiguate the brand (e.g. Spain)'),
-      },
-    },
-    async (args) => handleProbeBrand(args),
   );
 
   server.registerTool(

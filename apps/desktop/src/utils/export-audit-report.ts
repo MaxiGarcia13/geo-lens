@@ -1,5 +1,5 @@
 import type { ReportLabels } from '@geo-lens/report';
-import type { AuditResult, DimensionId, Impact } from '@geo-lens/shared';
+import type { AuditResult } from '@geo-lens/shared';
 import { buildAuditReportHtml, buildAuditReportPdf } from '@geo-lens/report';
 import { isTauri } from '@tauri-apps/api/core';
 import { save } from '@tauri-apps/plugin-dialog';
@@ -7,20 +7,7 @@ import { writeFile } from '@tauri-apps/plugin-fs';
 
 export type AuditExportFormat = 'html' | 'pdf';
 
-export interface ExportAuditReportLabels {
-  title: string;
-  scoreLabel: string;
-  dimensionsTitle: string;
-  gapsTitle: string;
-  strengthsTitle: string;
-  evidenceTitle: string;
-  brandMentioned: string;
-  brandNotMentioned: string;
-  domainCited: string;
-  domainNotCited: string;
-  dimensionLabels: Record<DimensionId, string>;
-  impactLabels: Record<Impact, string>;
-}
+export type ExportAuditReportLabels = ReportLabels;
 
 export type ExportAuditReportOutcome = 'saved' | 'cancelled';
 
@@ -37,8 +24,8 @@ export async function exportAuditReport(
 
   const bytes = format === 'html'
     ? new TextEncoder().encode(
-      buildAuditReportHtml(result, { labels: reportLabels }),
-    )
+        buildAuditReportHtml(result, { labels: reportLabels }),
+      )
     : await buildAuditReportPdf(result, { labels: reportLabels });
 
   if (isTauri()) {
@@ -68,8 +55,18 @@ async function saveWithTauriDialog(
   const path = await save({
     defaultPath: defaultName,
     filters: format === 'html'
-      ? [{ name: 'HTML', extensions: ['html'] }]
-      : [{ name: 'PDF', extensions: ['pdf'] }],
+      ? [
+          {
+            name: 'HTML',
+            extensions: ['html'],
+          },
+        ]
+      : [
+          {
+            name: 'PDF',
+            extensions: ['pdf'],
+          },
+        ],
   });
 
   if (path == null) {

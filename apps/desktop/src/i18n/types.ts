@@ -19,17 +19,18 @@ export interface DesktopMessages {
     description: string;
     urlLabel: string;
     urlPlaceholder: string;
-    continueLabel: string;
-    step2Title: string;
-    step2Description: string;
-    includeAiLabel: string;
+    urlHint: string;
+    includeAiTitle: string;
+    includeAiDescription: string;
+    keysReadyOne: string;
+    keysReadyOther: string;
+    setupKeysHint: string;
+    manageKeysHint: string;
+    manageKeysLink: string;
     brandLabel: string;
     brandPlaceholder: string;
     brandHint: string;
-    brandRequired: string;
-    regionLabel: string;
-    regionPlaceholder: string;
-    regionHint: string;
+    aiInsightsHint: string;
     submitLabel: string;
     recentTitle: string;
     viewHistory: string;
@@ -47,7 +48,7 @@ export interface DesktopMessages {
     steps: {
       crawl: string;
       score: string;
-      probe: string;
+      brief: string;
     };
   };
   result: {
@@ -67,7 +68,6 @@ export interface DesktopMessages {
     };
     gapsTitle: string;
     strengthsTitle: string;
-    evidenceTitle: string;
     howScoresLink: string;
     exportHtmlLabel: string;
     exportPdfLabel: string;
@@ -77,13 +77,31 @@ export interface DesktopMessages {
     reportDimensionsTitle: string;
     dimensionUnmeasured: string;
     aiProbeKeysLink: string;
-    evidence: {
-      promptLabel: string;
-      answerLabel: string;
-      brandMentioned: string;
-      brandNotMentioned: string;
-      domainCited: string;
-      domainNotCited: string;
+    brief: {
+      title: string;
+      description: string;
+      categoryLabel: string;
+      audienceLabel: string;
+      locationLabel: string;
+      locationUnknown: string;
+      positioning: {
+        match: string;
+        partial: string;
+        mismatch: string;
+      };
+      offeringsTitle: string;
+      claimsTitle: string;
+      answersTitle: string;
+      missingTitle: string;
+    };
+    tryYourself: {
+      title: string;
+      description: string;
+      copyLabel: string;
+      copiedLabel: string;
+      openIn: string;
+      missingCategory: string;
+      missingCategoryExport: string;
     };
   };
   verdicts: {
@@ -98,18 +116,24 @@ export interface DesktopMessages {
   };
   findings: {
     'ai-probe-empty': { problem: string; whatToDo: string };
-    'brand-not-mentioned': { problem: string; whatToDo: string };
+    'ai-category-missing': { problem: string; whatToDo: string };
+    'brand-absent-from-category': { problem: string; whatToDo: string };
+    'competitors-outrank-brand': { problem: string; whatToDo: string };
     'domain-not-cited': { problem: string; whatToDo: string };
+    'page-text-thin': { problem: string; whatToDo: string };
+    'page-brief-missing-info': { problem: string; whatToDo: string };
+    'positioning-mismatch': { problem: string; whatToDo: string };
+    'positioning-partial': { problem: string; whatToDo: string };
     'missing-title': { problem: string; whatToDo: string };
     'title-too-short': { problem: string; whatToDo: string };
     'title-too-long': { problem: string; whatToDo: string };
-    title: { problem: string; whatToDo: string };
+    'title': { problem: string; whatToDo: string };
     'missing-meta-description': { problem: string; whatToDo: string };
     'meta-description-too-short': { problem: string; whatToDo: string };
     'meta-description': { problem: string; whatToDo: string };
     'missing-h1': { problem: string; whatToDo: string };
     'multiple-h1': { problem: string; whatToDo: string };
-    h1: { problem: string; whatToDo: string };
+    'h1': { problem: string; whatToDo: string };
     'missing-robots-txt': { problem: string; whatToDo: string };
     'robots-txt': { problem: string; whatToDo: string };
     'ai-bots-unknown': { problem: string; whatToDo: string };
@@ -232,5 +256,13 @@ export interface DesktopMessages {
     medium: string;
     low: string;
   };
-  auditError: string;
+  auditErrors: {
+    invalidUrl: string;
+    unreachable: string;
+    timeout: string;
+    http: string;
+    notHtml: string;
+    saveFailed: string;
+    generic: string;
+  };
 }

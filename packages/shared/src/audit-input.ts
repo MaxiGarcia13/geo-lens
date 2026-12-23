@@ -3,4 +3,7 @@ export interface AuditInput {
   brand: string;
   includeAiVisibility: boolean;
   region?: string;
+  category?: string;
+  competitors?: string[];
+  positioning?: string;
 }

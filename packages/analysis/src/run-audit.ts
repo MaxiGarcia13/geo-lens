@@ -1,21 +1,22 @@
 import type { AuditInput, AuditResult } from '@geo-lens/shared';
 import type { FetchHtmlOptions } from './crawl/fetch-html.js';
-import type { LlmProbeCredentials } from './llm-probe/types.js';
+import type { LlmProbeCredentials, ResponseLanguage } from './llm-probe/types.js';
 import { brandFromUrl } from '@geo-lens/shared';
 import { collectSiteSignals } from './crawl/collect-site-signals.js';
 import { crawlPageHtml } from './crawl/crawl-page-html.js';
+import { extractPageText } from './crawl/extract-page-text.js';
+import { pageTextFindings } from './llm-probe/brief-findings.js';
 import { hasAnyApiKey } from './llm-probe/has-any-api-key.js';
-import { runLlmProbes } from './llm-probe/run-llm-probes.js';
-import { compositeScore } from './score/composite-score.js';
+import { runAiInsights } from './run-ai-insights.js';
 import { scoreSiteReadiness } from './score/score-site-readiness.js';
-import { siteReadinessVerdict } from './score/verdict.js';
 
-export type AuditProgressStep = 'crawl' | 'score' | 'probe';
+export type AuditProgressStep = 'crawl' | 'score' | 'brief';
 
 export interface RunAuditOptions extends FetchHtmlOptions {
   now?: () => Date;
   onProgress?: (step: AuditProgressStep) => void;
   llmCredentials?: LlmProbeCredentials;
+  responseLanguage?: ResponseLanguage;
 }
 
 export async function runAudit(
@@ -26,15 +27,20 @@ export async function runAudit(
     now = () => new Date(),
     onProgress,
     llmCredentials,
+    responseLanguage = 'en',
     ...fetchOptions
   } = options;
   const url = normalizeAuditUrl(input.url);
   const brand = input.brand?.trim() || brandFromUrl(url);
   const region = input.region?.trim() || undefined;
+  const category = input.category?.trim() || undefined;
+  const positioning = input.positioning?.trim() || undefined;
+  const competitors = normalizeCompetitors(input.competitors);
 
   onProgress?.('crawl');
   const page = await crawlPageHtml(url, fetchOptions);
   const signals = await collectSiteSignals(page.finalUrl, page.html, fetchOptions);
+  const pageText = extractPageText(page.html);
 
   onProgress?.('score');
   const readiness = scoreSiteReadiness({
@@ -42,74 +48,70 @@ export async function runAudit(
     signals,
   });
 
-  let aiScore: number | null = null;
-  let aiEvidence;
-  let findings = readiness.findings;
-  const dimensions = [readiness.dimension];
-
-  const shouldProbe = input.includeAiVisibility
+  const shouldReadPage = input.includeAiVisibility
     && hasAnyApiKey(llmCredentials);
 
-  if (shouldProbe && llmCredentials) {
-    onProgress?.('probe');
-    const probeResult = await runLlmProbes({
-      brand,
-      url,
-      region,
-      credentials: llmCredentials,
-      fetchImpl: fetchOptions.fetchImpl,
-    });
+  const insights = await runAiInsights({
+    url,
+    region,
+    category,
+    competitors,
+    positioning,
+    meta: page.meta,
+    pageText,
+    language: responseLanguage,
+    credentials: shouldReadPage
+      ? llmCredentials
+      : undefined,
+    fetchImpl: fetchOptions.fetchImpl,
+    onProgress,
+  });
 
-    if (probeResult) {
-      aiScore = probeResult.score;
-      aiEvidence = probeResult.evidence;
-      dimensions.push({
-        id: 'ai-visibility',
-        score: probeResult.score,
-      });
-      findings = [
-        ...findings,
-        ...probeResult.findings,
-      ];
-    }
-  }
-
-  const score = compositeScore(readiness.score, aiScore);
-  const verdict = aiScore == null
-    ? readiness.verdict
-    : compositeVerdict(readiness.score, aiScore, score);
+  const findings = [
+    ...readiness.findings,
+    ...pageTextFindings(pageText),
+    ...insights.findings,
+  ];
 
   return {
     input: {
       url,
       brand,
       includeAiVisibility: input.includeAiVisibility,
-      ...(region ? { region } : {}),
+      ...(region
+        ? { region }
+        : {}),
+      ...(category
+        ? { category }
+        : {}),
+      ...(competitors.length > 0
+        ? { competitors }
+        : {}),
+      ...(positioning
+        ? { positioning }
+        : {}),
     },
-    score,
-    verdict,
-    dimensions,
+    score: readiness.score,
+    verdict: readiness.verdict,
+    dimensions: [readiness.dimension],
     findings,
-    aiEvidence,
+    ...(insights.pageBrief
+      ? { pageBrief: insights.pageBrief }
+      : {}),
+    ...(insights.shareablePrompts.length > 0
+      ? { shareablePrompts: insights.shareablePrompts }
+      : {}),
     createdAt: now().toISOString(),
   };
 }
 
-function compositeVerdict(
-  siteScore: number,
-  aiScore: number,
-  combinedScore: number,
-): string {
-  if (combinedScore >= 80) {
-    return 'Strong overall GEO readiness and AI visibility';
-  }
-  if (aiScore < siteScore - 15) {
-    return 'Site readiness is ahead of AI visibility — probes show limited brand presence';
-  }
-  if (siteScore < aiScore - 15) {
-    return 'AI mentions outpace on-page readiness — fix crawl and citation signals next';
-  }
-  return siteReadinessVerdict(combinedScore);
+function normalizeCompetitors(competitors: string[] | undefined): string[] {
+  const names = (competitors ?? [])
+    .map((name) => name.trim())
+    .filter((name) => name.length > 0);
+  return [
+    ...new Set(names),
+  ];
 }
 
 function normalizeAuditUrl(rawUrl: string): string {

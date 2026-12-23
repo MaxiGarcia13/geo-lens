@@ -25,7 +25,7 @@ alwaysApply: true
 | `packages/ui` | Design system: tokens, fonts, styles, small primitives, UI utilities (`cn`) |
 | `packages/report` | HTML/PDF export from `AuditResult` |
 | `apps/desktop` | Screens, app shell/chrome, i18n; Tauri wiring to analysis / db / report; MCP binary; Copy MCP config |
-| `apps/mcp` | Stdio tools: `audit_url`, `probe_brand`, `list_audits`, `get_audit` (same data dir as desktop) |
+| `apps/mcp` | Stdio tools: `audit_url`, `list_audits`, `get_audit` (same data dir as desktop) |
 
 ## UI boundary (`packages/ui` vs apps)
 

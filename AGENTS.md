@@ -6,7 +6,7 @@ Humans: product narrative and setup live in [README.md](README.md). Visual token
 
 ## Purpose (MVP)
 
-- Local-first **GEO/AEO** audits: site readiness for AI citation + optional AI visibility probes
+- Local-first **GEO/AEO** audits: site readiness for AI citation, an optional page brief, and prompts the user checks in consumer AI apps
 - Two surfaces on one core: **Tauri desktop** (`apps/desktop`) and **stdio MCP** (`apps/mcp` / `geo-lens-mcp`)
 - Non-technical UX: hero score, plain-English gaps, action plan — not crawl dumps
 - Persistence: **one shared SQLite** in the OS app data directory (desktop and MCP resolve the same path)
@@ -19,7 +19,7 @@ Classic SEO suite (on-page, CWV, backlinks) is **post-MVP**; do not expand MVP s
 | Path                | Role                                                                                       |
 | ------------------- | ------------------------------------------------------------------------------------------ |
 | `apps/desktop`      | Screens, app shell, i18n; Vite + Tauri 2; secure keys; bundles MCP binary; Copy MCP config |
-| `apps/mcp`          | Stdio MCP: `audit_url`, `probe_brand`, `list_audits`, `get_audit`                          |
+| `apps/mcp`          | Stdio MCP: `audit_url`, `list_audits`, `get_audit`                                         |
 | `packages/shared`   | Types (`AuditInput`, `AuditResult`, `Finding`, …), dimension ids                           |
 | `packages/analysis` | Crawl, deterministic scorer, LLM probes, `runAudit()`                                      |
 | `packages/db`       | SQLite schema, migrations, save/list/get — no secrets                                      |

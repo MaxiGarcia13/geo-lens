@@ -17,22 +17,26 @@ export const en = {
     },
   },
   home: {
-    title: 'New audit',
+    title: 'Run GEO & AEO Audit',
     description: 'Check how ready your site is for AI citation.',
     urlLabel: 'Website URL',
     urlPlaceholder: 'https://example.com',
-    continueLabel: 'Continue',
-    step2Title: 'AI visibility options',
-    step2Description: 'Optional: probe whether AI answers mention your brand.',
-    includeAiLabel: 'Also probe AI visibility (needs <keysLink>API keys</keysLink>)',
+    urlHint: 'Paste your homepage or key landing page.',
+    includeAiTitle: 'Read the page like an AI',
+    includeAiDescription:
+      'Ask a model how it understands your page. It reads the page text, not what it remembers about your brand.',
+    keysReadyOne: '{{count}} key ready',
+    keysReadyOther: '{{count}} keys ready',
+    setupKeysHint:
+      'Add an API key in <keysLink>Settings</keysLink> to let AI read your page.',
+    manageKeysHint: 'Optional — turn this on so AI can read your page. <keysLink>Manage API keys</keysLink>',
+    manageKeysLink: 'Manage API keys →',
     brandLabel: 'Brand name',
-    brandPlaceholder: 'Acme',
-    brandHint: 'Used when checking whether AI answers mention your brand.',
-    brandRequired: 'Enter a brand name to run AI visibility probes.',
-    regionLabel: 'Region / market (optional)',
-    regionPlaceholder: 'Spain',
-    regionHint: 'Helps disambiguate similar names. Does not reveal your website to the model.',
-    submitLabel: 'Run GEO & AEO audit',
+    brandPlaceholder: 'e.g. Northstar Legal',
+    brandHint: 'Optional. Used as the site name in history and reports.',
+    aiInsightsHint:
+      'The model reads your page text and writes a brief. It does not ask whether it already knows your brand.',
+    submitLabel: 'Run GEO & AEO Audit',
     recentTitle: 'Recent local audits',
     viewHistory: 'View all history',
     recentEmpty: 'No audits yet.',
@@ -49,7 +53,7 @@ export const en = {
     steps: {
       crawl: 'Reading your pages and site signals',
       score: 'Scoring readiness and listing gaps',
-      probe: 'Checking whether AI answers mention your brand',
+      brief: 'Reading your page like an AI would',
     },
   },
   result: {
@@ -69,7 +73,6 @@ export const en = {
     },
     gapsTitle: 'Top gaps',
     strengthsTitle: 'What’s working',
-    evidenceTitle: 'AI answer evidence',
     howScoresLink: 'How scores are calculated',
     exportHtmlLabel: 'Export HTML',
     exportPdfLabel: 'Export PDF',
@@ -79,13 +82,34 @@ export const en = {
     reportDimensionsTitle: 'Dimensions',
     dimensionUnmeasured: 'Not measured',
     aiProbeKeysLink: 'Open API keys settings',
-    evidence: {
-      promptLabel: 'Prompt',
-      answerLabel: 'Answer',
-      brandMentioned: 'Brand mentioned',
-      brandNotMentioned: 'Brand not mentioned',
-      domainCited: 'Domain cited',
-      domainNotCited: 'Domain not cited',
+    brief: {
+      title: 'How AI reads your page',
+      description: 'Written by {{provider}} from your page content only — not from what the model remembers.',
+      categoryLabel: 'Category',
+      audienceLabel: 'Audience',
+      locationLabel: 'Location',
+      locationUnknown: 'Not stated on the page',
+      positioning: {
+        match: 'Matches your positioning',
+        partial: 'Partly matches your positioning',
+        mismatch: 'Does not match your positioning',
+      },
+      offeringsTitle: 'What you offer',
+      claimsTitle: 'Claims AI can quote',
+      answersTitle: 'Questions your page answers',
+      missingTitle: 'What AI could not find',
+    },
+    tryYourself: {
+      title: 'Try it yourself',
+      description:
+        'Open these prompts in the AI apps your buyers use. Those apps search the web, so you see what a buyer would see today.',
+      copyLabel: 'Copy',
+      copiedLabel: 'Copied',
+      openIn: 'Open in {{app}}',
+      missingCategory:
+        'The category could not be determined, so there are no prompts to try. Turn on the page brief so Geo Lens can read a category from the page.',
+      missingCategoryExport:
+        'The category could not be determined, so there are no prompts to try.',
     },
   },
   verdicts: {
@@ -106,10 +130,39 @@ export const en = {
       whatToDo:
         'None of the configured AI providers returned an answer. Check your API keys in Settings, then run the audit again with AI visibility enabled.',
     },
-    'brand-not-mentioned': {
-      problem: 'Probed AI answers did not mention this brand.',
+    'ai-category-missing': {
+      problem: 'AI visibility could not be measured because no market category is known.',
       whatToDo:
-        'Publish clear brand entity pages and earn third-party mentions AI models can learn from.',
+        'Turn on the page brief so Geo Lens can read a category from the page, then run the audit again.',
+    },
+    'brand-absent-from-category': {
+      problem: 'AI answers for your category did not mention this brand.',
+      whatToDo:
+        'Publish pages that name your category, audience, and region in plain words, and earn mentions on comparison and review sites AI models read.',
+    },
+    'competitors-outrank-brand': {
+      problem: 'Competitors appear in more AI answers than you: {{detail}}.',
+      whatToDo:
+        'Study the pages and listings that cite these competitors, then publish comparison and use-case content that answers the same questions.',
+    },
+    'page-text-thin': {
+      problem: 'AI crawlers see almost no text on this page without running JavaScript.',
+      whatToDo:
+        'Render the main content in the HTML (server-side or static) so AI assistants can read and cite it.',
+    },
+    'page-brief-missing-info': {
+      problem: 'AI could not find this on the page: {{detail}}',
+      whatToDo:
+        'State it clearly on the page (a short section or FAQ entry) so AI answers can quote it.',
+    },
+    'positioning-mismatch': {
+      problem: 'AI reads this page differently from how you want to be seen: {{detail}}',
+      whatToDo:
+        'Rewrite the headline, intro, and meta description so they state your intended positioning in plain words.',
+    },
+    'positioning-partial': {
+      problem: 'AI only partly matches your intended positioning: {{detail}}',
+      whatToDo: 'Make the missing part of your positioning explicit near the top of the page.',
     },
     'domain-not-cited': {
       problem: 'Models mentioned the brand but did not cite the site.',
@@ -128,7 +181,7 @@ export const en = {
       problem: 'The page title is very long and may be truncated in answers.',
       whatToDo: 'Shorten the title to roughly 50–60 characters while keeping the brand.',
     },
-    title: {
+    'title': {
       problem: 'Page has a clear title tag.',
       whatToDo: 'Keep the title unique and descriptive so AI systems can name the page accurately.',
     },
@@ -154,7 +207,7 @@ export const en = {
       problem: 'The page has multiple H1 headings.',
       whatToDo: 'Keep a single H1 for the main topic and demote other headings to H2/H3.',
     },
-    h1: {
+    'h1': {
       problem: 'Page has a single clear H1.',
       whatToDo: 'Keep one primary heading so the main topic stays unambiguous for citation.',
     },
@@ -242,7 +295,7 @@ export const en = {
     scores: {
       title: 'How scores work',
       intro:
-        'Geo Lens gives you one overall score from 0 to 100, plus a short verdict. Strong means 80 or higher — mid‑70s still means clear gaps to fix. That number comes from two checks: how ready your site is to be understood and cited by AI, and — if you turn it on — whether AI chat tools already talk about your brand.',
+        'Geo Lens gives you one overall score from 0 to 100, plus a short verdict. Strong means 80 or higher — mid‑70s still means clear gaps to fix. That number is how ready your site is to be understood and cited by AI.',
       siteReadiness: {
         title: 'Site readiness (always runs)',
         body:
@@ -255,21 +308,20 @@ export const en = {
         ],
       },
       aiVisibility: {
-        title: 'AI visibility (optional)',
+        title: 'How AI reads your page (optional)',
         body:
-          'If you enable “Also probe AI visibility” and add API keys in Settings, Geo Lens asks real AI models about your brand — the same kind of questions a buyer might type.',
+          'If you turn this on and add API keys in Settings, one model reads your page text and writes a brief. Whether buyers find you in ChatGPT or Perplexity is something you check yourself, because those apps search the web.',
         steps: [
-          'It uses whichever keys you saved (OpenAI, Anthropic, Gemini, Grok, Groq, OpenRouter). Every provider with a key gets asked.',
-          'It sends a couple of plain questions naming your brand (and optional region), such as “Tell me about [your brand] in Spain” — without telling the model your website.',
-          'For each answer, it checks two simple things: does the reply name your brand, and does it include your website?',
-          'Half of the AI score comes from brand mentions, half from website citations. More yeses → a higher score.',
-          'You will see the full answers on the result screen as evidence. Failed or empty replies are skipped so one bad call does not invent a score.',
+          'The model reads only your page, not what it remembers about your brand.',
+          'The brief says what you do, who it is for, which buyer questions the page answers, and what is missing.',
+          'Missing facts become gaps in the action plan.',
+          'If the brief finds a category, Geo Lens builds prompts that never name your brand. Copy them or open them in ChatGPT, Perplexity, Claude, or Google and see if you appear.',
         ],
       },
       overall: {
         title: 'Your overall score',
         body:
-          'Without AI probes, the big number is just site readiness. With probes, it is 70% site readiness and 30% AI visibility — so a solid site still matters most, while AI presence can lift or lower the total.',
+          'The big number is site readiness. The page brief and the prompts to try yourself do not change that score.',
       },
       gaps: {
         title: 'Gaps and the action plan',
@@ -310,7 +362,7 @@ export const en = {
   },
   settings: {
     title: 'Settings',
-    description: 'API keys stay in OS secure storage — never in SQLite. Add at least one provider to probe AI visibility.',
+    description: 'API keys stay in OS secure storage — never in SQLite. Add at least one provider so AI can read your page.',
     navLabel: 'Settings sections',
     sections: {
       general: 'General',
@@ -355,5 +407,14 @@ export const en = {
     medium: 'Medium impact',
     low: 'Low impact',
   },
-  auditError: 'Could not finish the audit. Check the URL and try again.',
+  auditErrors: {
+    invalidUrl: 'Enter a valid website URL, such as https://example.com.',
+    unreachable:
+      'Could not connect to this website. Check the URL, or try again later if the site is down. Some servers use an outdated HTTPS setup that Geo Lens cannot open.',
+    timeout: 'The website took too long to respond. Try again in a moment.',
+    http: 'The website returned an error ({{status}}). Check the URL and try again.',
+    notHtml: 'That URL did not return a web page.',
+    saveFailed: 'The audit finished, but it could not be saved on this machine.',
+    generic: 'Could not finish the audit. Try again.',
+  },
 } as const satisfies DesktopMessages;

@@ -2,11 +2,14 @@ import { cn } from '@geo-lens/ui';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
+export type AiMeasurementFindingId = 'ai-probe-empty' | 'ai-category-missing';
+
 export interface AiProbeNoticeProps {
+  findingId: AiMeasurementFindingId;
   className?: string;
 }
 
-export function AiProbeNotice({ className }: AiProbeNoticeProps) {
+export function AiProbeNotice({ findingId: copyKey, className }: AiProbeNoticeProps) {
   const { t } = useTranslation();
 
   return (
@@ -18,17 +21,21 @@ export function AiProbeNotice({ className }: AiProbeNoticeProps) {
       )}
     >
       <p className="text-sm font-medium text-foreground">
-        {t('findings.ai-probe-empty.problem')}
+        {t(`findings.${copyKey}.problem`)}
       </p>
       <p className="text-sm text-muted-foreground">
-        {t('findings.ai-probe-empty.whatToDo')}
+        {t(`findings.${copyKey}.whatToDo`)}
       </p>
-      <Link
-        to="/settings/api-keys"
-        className="w-fit text-sm font-medium text-primary underline underline-offset-2 transition-colors duration-100 ease-out hover:text-primary/80"
-      >
-        {t('result.aiProbeKeysLink')}
-      </Link>
+      {copyKey === 'ai-probe-empty'
+        ? (
+            <Link
+              to="/settings/api-keys"
+              className="w-fit text-sm font-medium text-primary underline underline-offset-2 transition-colors duration-100 ease-out hover:text-primary/80"
+            >
+              {t('result.aiProbeKeysLink')}
+            </Link>
+          )
+        : null}
     </aside>
   );
 }

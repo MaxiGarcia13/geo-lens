@@ -6,11 +6,13 @@ export interface ReportLabels {
   dimensionsTitle: string;
   gapsTitle: string;
   strengthsTitle: string;
-  evidenceTitle: string;
-  brandMentioned: string;
-  brandNotMentioned: string;
-  domainCited: string;
-  domainNotCited: string;
+  briefTitle: string;
+  briefCategoryLabel: string;
+  briefAudienceLabel: string;
+  briefAnswersTitle: string;
+  briefMissingTitle: string;
+  promptsTitle: string;
+  promptsMissingCategory: string;
   dimensionLabels: Record<DimensionId, string>;
   impactLabels: Record<Impact, string>;
 }
@@ -21,11 +23,14 @@ export const DEFAULT_REPORT_LABELS: ReportLabels = {
   dimensionsTitle: 'Dimensions',
   gapsTitle: 'Actionable gaps',
   strengthsTitle: 'What’s working',
-  evidenceTitle: 'AI answer evidence',
-  brandMentioned: 'Brand mentioned',
-  brandNotMentioned: 'Brand not mentioned',
-  domainCited: 'Domain cited',
-  domainNotCited: 'Domain not cited',
+  briefTitle: 'How AI reads your page',
+  briefCategoryLabel: 'Category',
+  briefAudienceLabel: 'Audience',
+  briefAnswersTitle: 'Questions your page answers',
+  briefMissingTitle: 'What AI could not find',
+  promptsTitle: 'Prompts to try yourself',
+  promptsMissingCategory:
+    'The category could not be determined, so there are no prompts to try.',
   dimensionLabels: {
     'site-readiness': 'Site readiness',
     'ai-visibility': 'AI visibility',

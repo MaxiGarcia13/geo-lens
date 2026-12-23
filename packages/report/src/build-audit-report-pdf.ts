@@ -2,6 +2,7 @@ import type { AuditResult } from '@geo-lens/shared';
 import type { ReportLabels } from './report-labels.js';
 import { isPassFinding, isSiteGapFinding } from '@geo-lens/shared';
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
+import { buildInsightBlocks } from './build-insight-blocks.js';
 import { DEFAULT_REPORT_LABELS } from './report-labels.js';
 import { sanitizePdfText } from './sanitize-pdf-text.js';
 
@@ -73,7 +74,7 @@ export async function buildAuditReportPdf(
   y -= lineGap;
 
   drawText(labels.dimensionsTitle, 14, true);
-  for (const dimension of result.dimensions) {
+  for (const dimension of result.dimensions.filter((item) => item.id === 'site-readiness')) {
     drawText(
       `${labels.dimensionLabels[dimension.id]}: ${dimension.score ?? '—'}`,
       11,
@@ -107,21 +108,19 @@ export async function buildAuditReportPdf(
     }
   }
 
-  const evidence = result.aiEvidence ?? [];
-  if (evidence.length > 0) {
+  for (const block of buildInsightBlocks(result, labels)) {
     y -= lineGap;
-    drawText(labels.evidenceTitle, 14, true);
-    for (const item of evidence) {
-      drawText(item.providerLabel, 10, true, rgb(0, 0.33, 0.33));
-      drawText(`Prompt: ${item.prompt}`, 10);
-      drawText(`Answer: ${item.answerSnippet}`, 10);
-      drawText(
-        `${item.brandMentioned ? labels.brandMentioned : labels.brandNotMentioned} · ${item.domainCited ? labels.domainCited : labels.domainNotCited}`,
-        9,
-        false,
-        rgb(0.24, 0.29, 0.28),
-      );
-      y -= 8;
+    drawText(block.title, 14, true);
+    for (const line of block.lines) {
+      drawText(line, 11);
+    }
+    for (const group of block.groups) {
+      if (group.title) {
+        drawText(group.title, 11, true);
+      }
+      for (const item of group.items) {
+        drawText(`- ${item}`, 10);
+      }
     }
   }
 

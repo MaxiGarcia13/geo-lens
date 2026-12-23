@@ -1,4 +1,5 @@
-import type { DimensionId, Impact, ScoreBand } from '@geo-lens/shared';
+import type { DimensionId, Finding, Impact, ScoreBand } from '@geo-lens/shared';
+import type { AiMeasurementFindingId } from './ai-probe-notice.js';
 import { isPassFinding, isSiteGapFinding, scoreBandFromScore } from '@geo-lens/shared';
 import {
   cn,
@@ -13,12 +14,12 @@ import { auditHomePath } from '#/utils/audit-paths.js';
 import { localizeFinding } from '#/utils/localize-finding.js';
 import { localizeVerdict } from '#/utils/localize-verdict.js';
 import { rankFindingsByImpact } from '#/utils/rank-findings-by-impact.js';
-import { AiEvidenceCard } from './ai-evidence-card.js';
 import { AiProbeNotice } from './ai-probe-notice.js';
+import { PageBriefSection } from './page-brief-section.js';
 import { ResultExportActions } from './result-export-actions.js';
 import { ResultGapsSection } from './result-gaps-section.js';
-import { ResultSection } from './result-section.js';
 import { ResultStrengthsSection } from './result-strengths-section.js';
+import { TryItYourselfSection } from './try-it-yourself-section.js';
 
 const TOP_GAP_COUNT = 3;
 
@@ -46,8 +47,7 @@ export function ResultScreen({ className }: ResultScreenProps) {
   const siteGaps = rankFindingsByImpact(auditResult.findings.filter(isSiteGapFinding));
   const topGaps = siteGaps.slice(0, TOP_GAP_COUNT);
   const strengths = auditResult.findings.filter(isPassFinding);
-  const evidence = auditResult.aiEvidence ?? [];
-  const aiProbeFailed = auditResult.findings.some((finding) => finding.id === 'ai-probe-empty');
+  const aiMeasurementFindingId = findAiMeasurementFindingId(auditResult.findings);
   const verdict = localizeVerdict(auditResult, t);
   const localizedFindings = auditResult.findings.map((finding) => {
     const copy = localizeFinding(finding, t);
@@ -76,18 +76,20 @@ export function ResultScreen({ className }: ResultScreenProps) {
         </ScoreHero>
 
         <section className="flex flex-col gap-4">
-          {auditResult.dimensions.map((dimension) => (
-            <DimensionBar
-              key={dimension.id}
-              label={dimensionLabels[dimension.id]}
-              score={dimension.score}
-              valueLabel={dimension.score == null
-                ? t('result.dimensionUnmeasured')
-                : undefined}
-            />
-          ))}
-          {aiProbeFailed
-            ? <AiProbeNotice />
+          {auditResult.dimensions
+            .filter((dimension) => dimension.id === 'site-readiness')
+            .map((dimension) => (
+              <DimensionBar
+                key={dimension.id}
+                label={dimensionLabels[dimension.id]}
+                score={dimension.score}
+                valueLabel={dimension.score == null
+                  ? t('result.dimensionUnmeasured')
+                  : undefined}
+              />
+            ))}
+          {aiMeasurementFindingId
+            ? <AiProbeNotice findingId={aiMeasurementFindingId} />
             : null}
         </section>
 
@@ -104,21 +106,23 @@ export function ResultScreen({ className }: ResultScreenProps) {
           impactLabels={impactLabels}
         />
 
-        <ResultStrengthsSection findings={strengths} />
-
-        {evidence.length > 0
-          ? (
-              <ResultSection title={t('result.evidenceTitle')}>
-                {evidence.map((item) => (
-                  <AiEvidenceCard
-                    key={`${item.providerLabel}-${item.prompt}`}
-                    evidence={item}
-                  />
-                ))}
-              </ResultSection>
-            )
+        {auditResult.pageBrief
+          ? <PageBriefSection brief={auditResult.pageBrief} />
           : null}
+
+        <TryItYourselfSection result={auditResult} />
+
+        <ResultStrengthsSection findings={strengths} />
       </div>
     </ScreenShell>
   );
+}
+
+function findAiMeasurementFindingId(findings: Finding[]): AiMeasurementFindingId | null {
+  for (const finding of findings) {
+    if (finding.id === 'ai-probe-empty' || finding.id === 'ai-category-missing') {
+      return finding.id;
+    }
+  }
+  return null;
 }

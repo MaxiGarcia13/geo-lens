@@ -1,7 +1,9 @@
 import type { AuditResult } from '@geo-lens/shared';
 import type { ReportLabels } from './report-labels.js';
 import { isPassFinding, isSiteGapFinding } from '@geo-lens/shared';
+import { buildInsightBlocks } from './build-insight-blocks.js';
 import { escapeHtml } from './escape-html.js';
+import { renderInsightBlocksHtml } from './render-insight-blocks-html.js';
 import { DEFAULT_REPORT_LABELS } from './report-labels.js';
 
 export interface BuildAuditReportHtmlOptions {
@@ -25,7 +27,6 @@ export function buildAuditReportHtml(
     },
   };
 
-  const evidence = result.aiEvidence ?? [];
   const siteGaps = result.findings.filter(isSiteGapFinding);
   const strengths = result.findings.filter(isPassFinding);
   const findingsHtml = siteGaps.map((finding) => `
@@ -42,28 +43,15 @@ export function buildAuditReportHtml(
     </article>
   `).join('\n');
 
-  const dimensionsHtml = result.dimensions.map((dimension) => `
+  const dimensionsHtml = result.dimensions
+    .filter((dimension) => dimension.id === 'site-readiness')
+    .map((dimension) => `
     <li>
       <span>${escapeHtml(labels.dimensionLabels[dimension.id])}</span>
       <strong>${dimension.score ?? '—'}</strong>
     </li>
-  `).join('\n');
-
-  const evidenceHtml = evidence.length === 0
-    ? ''
-    : `
-      <section>
-        <h2>${escapeHtml(labels.evidenceTitle)}</h2>
-        ${evidence.map((item) => `
-          <article class="evidence">
-            <p class="meta">${escapeHtml(item.providerLabel)}</p>
-            <p><strong>Prompt:</strong> ${escapeHtml(item.prompt)}</p>
-            <p class="answer"><strong>Answer:</strong> ${escapeHtml(item.answerSnippet)}</p>
-            <p>${escapeHtml(item.brandMentioned ? labels.brandMentioned : labels.brandNotMentioned)} · ${escapeHtml(item.domainCited ? labels.domainCited : labels.domainNotCited)}</p>
-          </article>
-        `).join('\n')}
-      </section>
-    `;
+  `)
+    .join('\n');
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -123,7 +111,7 @@ export function buildAuditReportHtml(
       border: 1px solid var(--border);
       border-radius: 8px;
     }
-    .gap, .pass, .evidence {
+    .gap, .pass {
       display: grid;
       gap: 8px;
       padding: 16px;
@@ -132,7 +120,8 @@ export function buildAuditReportHtml(
       border-radius: 8px;
     }
     .impact { color: var(--accent); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
-    .answer { white-space: pre-wrap; }
+    .insight ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+    .insight h3 { font-size: 1rem; }
     .stack { display: grid; gap: 16px; }
   </style>
 </head>
@@ -165,7 +154,7 @@ export function buildAuditReportHtml(
       ${strengthsHtml || '<p class="muted">No passing checks recorded.</p>'}
     </section>
 
-    ${evidenceHtml}
+    ${renderInsightBlocksHtml(buildInsightBlocks(result, labels))}
   </main>
 </body>
 </html>`;

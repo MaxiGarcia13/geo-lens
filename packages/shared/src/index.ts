@@ -9,17 +9,22 @@ export {
   MVP_OPTIONAL_DIMENSION_IDS,
 } from './dimension-id.js';
 export type { DimensionScore } from './dimension-score.js';
+export { findingKind } from './finding-kind.js';
 export {
   type Finding,
   FINDING_KINDS,
-  type FindingKind,
   FINDING_STATUSES,
+  type FindingKind,
   type FindingStatus,
 } from './finding.js';
-export { findingKind } from './finding-kind.js';
 export { type Impact, IMPACT_LEVELS } from './impact.js';
 export { isPassFinding } from './is-pass-finding.js';
 export { isSiteGapFinding } from './is-site-gap-finding.js';
+export {
+  type PageBrief,
+  POSITIONING_MATCHES,
+  type PositioningMatch,
+} from './page-brief.js';
 export {
   SCORE_BAND_THRESHOLDS,
   SCORE_BANDS,

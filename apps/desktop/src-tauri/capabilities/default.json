@@ -46,6 +46,15 @@
         { "path": "$HOME/**" }
       ]
     },
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        { "url": "https://chatgpt.com/*" },
+        { "url": "https://www.perplexity.ai/*" },
+        { "url": "https://claude.ai/*" },
+        { "url": "https://www.google.com/*" }
+      ]
+    },
     "http:default",
     {
       "identifier": "http:allow-fetch",

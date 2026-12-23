@@ -18,6 +18,10 @@ export {
   type PageMeta,
 } from './extract-page-meta.js';
 export {
+  extractPageText,
+  MAX_PAGE_TEXT_CHARS,
+} from './extract-page-text.js';
+export {
   DEFAULT_FETCH_TIMEOUT_MS,
   DEFAULT_USER_AGENT,
   type FetchedHtml,

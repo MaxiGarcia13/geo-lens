@@ -77,6 +77,42 @@ describe('runAudit', () => {
     expect(result.input.brand).toBe('Acme');
   });
 
+  it('keeps market inputs and shareable prompts without API keys', async () => {
+    const fetchImpl = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.endsWith('/robots.txt')) {
+        return textResponse(url, robots);
+      }
+      if (url.endsWith('/llms.txt')) {
+        return textResponse(url, llms);
+      }
+      return htmlResponse('https://example.com/', pageHtml);
+    });
+
+    const result = await runAudit(
+      {
+        url: 'example.com',
+        brand: 'Acme',
+        includeAiVisibility: false,
+        category: ' analytics software ',
+        competitors: ['Mixpanel', ' ', 'Mixpanel'],
+        positioning: 'Analytics for shops',
+      },
+      { fetchImpl, responseLanguage: 'es' },
+    );
+
+    expect(result.input).toMatchObject({
+      category: 'analytics software',
+      competitors: ['Mixpanel'],
+      positioning: 'Analytics for shops',
+    });
+    expect(result.shareablePrompts?.[0]).toContain('mejores analytics software');
+    expect(result.pageBrief).toBeUndefined();
+    expect(result.aiEvidence).toBeUndefined();
+    expect(result.score).toBe(result.dimensions[0]?.score);
+    expect(result.dimensions.map((dimension) => dimension.id)).toEqual(['site-readiness']);
+  });
+
   it('rejects empty and non-http URLs', async () => {
     await expect(
       runAudit({ url: '   ', brand: 'Acme', includeAiVisibility: false }),

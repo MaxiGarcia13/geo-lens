@@ -9,7 +9,7 @@ Geo Lens helps marketing and SEO leads see how ready a site is to be cited by AI
 AI assistants increasingly answer questions instead of sending traffic to your site. Teams need to know:
 
 1. **Site readiness** — Can AI bots read and cite your pages? (`robots`, schema, `llms.txt`, clear content)
-2. **AI visibility** — Do models mention or cite your brand for real prompts?
+2. **Page understanding** — How does a model read your page? Whether buyers find you in ChatGPT or Perplexity is something you check yourself, with prompts Geo Lens prepares.
 
 Geo Lens turns that into a **0–100 score**, plain-English gaps, and an action plan. History stays on your machine (SQLite). The same engine powers a local MCP server for Cursor and other agents.
 
@@ -30,25 +30,28 @@ flowchart TB
   desktop --> db
   mcp --> db
   analysis -->|"crawl + score"| onpage[Site readiness]
-  analysis -->|"optional LLM probes"| visibility[AI visibility]
+  analysis -->|"optional page brief"| brief[How AI reads the page]
   onpage --> result[AuditResult]
-  visibility --> result
+  brief --> result
   result --> db
   result --> ui[Visual report / export]
 ```
 
-1. Enter a **brand** and **URL**.
+1. Enter a **brand** and **URL**. Optionally turn on the page brief if API keys are configured.
 2. Analysis crawls on-page signals and scores readiness with a deterministic rubric.
-3. If API keys are configured, it probes the providers you configured (OpenAI, Anthropic, Gemini, Grok, Groq, OpenRouter) for mention/citation.
-4. Results show a hero score, dimension bars, top gaps, and an action plan.
-5. Runs are saved to a **shared local SQLite** file used by both the desktop app and MCP.
+3. If API keys are configured (OpenAI, Anthropic, Gemini, Grok, Groq, OpenRouter) and the page brief is on, one model reads the crawled page text — not its training memory — and reports what the business is, who it serves, which buyer questions the page answers, and what is missing. Missing facts become gaps.
+4. Results show a hero score (site readiness), top gaps, the page brief, and an action plan.
+5. **Try it yourself** — if the page brief inferred a category, the result lists category prompts that never name the brand, with copy buttons and links to ChatGPT, Perplexity, Claude, and Google AI Mode. Those apps search the web, so you see what a buyer would see. Geo Lens does not ask models these questions itself: an API answer depends on training data and on whether that call can search the web.
+6. Runs are saved to a **shared local SQLite** file used by both the desktop app and MCP.
 
 ## Two surfaces
 
 | Surface                          | Who                        | What                                                                           |
 | -------------------------------- | -------------------------- | ------------------------------------------------------------------------------ |
 | **Desktop app** (`apps/desktop`) | Marketing / SEO / founders | Visual audits, history, settings, export                                       |
-| **MCP server** (`apps/mcp`)      | Agents in Cursor / Claude  | Same audits via tools (`audit_url`, `probe_brand`, `list_audits`, `get_audit`) |
+| **MCP server** (`apps/mcp`)      | Agents in Cursor / Claude  | Same audits via tools (`audit_url`, `list_audits`, `get_audit`) |
+
+`audit_url` accepts optional `category`, `competitors`, and `positioning`. The saved result includes `shareablePrompts` for a person to check in a consumer AI app.
 
 Install the desktop app and you also get **`geo-lens-mcp`**. Cursor launches it over **stdio** — the UI does not need to be open. Both surfaces share one analysis core and one SQLite data directory.
 

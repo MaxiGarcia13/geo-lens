@@ -26,7 +26,7 @@ export function AnalyzingScreen({ className }: AnalyzingScreenProps) {
   }
 
   const stepIds: AuditProgressStep[] = includeAiVisibility
-    ? ['crawl', 'score', 'probe']
+    ? ['crawl', 'score', 'brief']
     : ['crawl', 'score'];
   const activeIndex = stepIds.indexOf(activeStepId);
 

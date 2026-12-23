@@ -1,6 +1,6 @@
 import { brandFromUrl } from '@geo-lens/shared';
 import { cn } from '@geo-lens/ui';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { useAuditStore } from '#/stores/audit-store.js';
@@ -9,11 +9,9 @@ import {
   auditHomePath,
   auditResultPath,
 } from '#/utils/audit-paths.js';
-import { HomeAiOptionsForm } from './home-ai-options-form.js';
+import { localizeAuditError } from '#/utils/localize-audit-error.js';
+import { HomeAuditForm } from './home-audit-form.js';
 import { HomeRecentAudits } from './home-recent-audits.js';
-import { HomeUrlForm } from './home-url-form.js';
-
-type HomeStep = 'url' | 'options';
 
 export interface HomeScreenProps {
   className?: string;
@@ -22,19 +20,18 @@ export interface HomeScreenProps {
 export function HomeScreen({ className }: HomeScreenProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const [step, setStep] = useState<HomeStep>('url');
   const url = useAuditStore((state) => state.url);
   const brand = useAuditStore((state) => state.brand);
-  const region = useAuditStore((state) => state.region);
   const includeAiVisibility = useAuditStore((state) => state.includeAiVisibility);
+  const selectedProviderIds = useAuditStore((state) => state.selectedProviderIds);
   const isRunning = useAuditStore((state) => state.isRunning);
   const auditError = useAuditStore((state) => state.auditError);
   const historyItems = useAuditStore((state) => state.historyItems);
   const historyLoaded = useAuditStore((state) => state.historyLoaded);
   const setUrl = useAuditStore((state) => state.setUrl);
   const setBrand = useAuditStore((state) => state.setBrand);
-  const setRegion = useAuditStore((state) => state.setRegion);
   const setIncludeAiVisibility = useAuditStore((state) => state.setIncludeAiVisibility);
+  const setSelectedProviderIds = useAuditStore((state) => state.setSelectedProviderIds);
   const clearAuditError = useAuditStore((state) => state.clearAuditError);
   const runAudit = useAuditStore((state) => state.runAudit);
   const loadHistory = useAuditStore((state) => state.loadHistory);
@@ -46,12 +43,14 @@ export function HomeScreen({ className }: HomeScreenProps) {
 
   async function handleSubmit() {
     clearAuditError();
+    if (brand.trim() === '' && url.trim() !== '') {
+      setBrand(brandFromUrl(url.trim()));
+    }
     void navigate(auditAnalyzingPath());
     const auditId = await runAudit();
     void navigate(auditId
       ? auditResultPath(auditId)
       : auditHomePath());
-    setStep('url');
   }
 
   async function handleOpenRecent(id: string) {
@@ -70,47 +69,25 @@ export function HomeScreen({ className }: HomeScreenProps) {
         <p className="text-base text-muted-foreground">{t('home.description')}</p>
       </div>
 
-      {step === 'url'
-        ? (
-            <HomeUrlForm
-              url={url}
-              disabled={isRunning}
-              onUrlChange={setUrl}
-              onContinue={() => {
-                clearAuditError();
-                if (brand.trim() === '') {
-                  setBrand(brandFromUrl(url.trim()));
-                }
-                setStep('options');
-              }}
-            />
-          )
-        : (
-            <HomeAiOptionsForm
-              url={url}
-              brand={brand}
-              region={region}
-              includeAiVisibility={includeAiVisibility}
-              disabled={isRunning}
-              onBrandChange={setBrand}
-              onRegionChange={setRegion}
-              onIncludeAiVisibilityChange={(include) => {
-                setIncludeAiVisibility(include);
-                if (include && brand.trim() === '') {
-                  setBrand(brandFromUrl(url.trim()));
-                }
-              }}
-              onBack={() => setStep('url')}
-              onSubmit={() => {
-                void handleSubmit();
-              }}
-            />
-          )}
+      <HomeAuditForm
+        url={url}
+        brand={brand}
+        includeAiVisibility={includeAiVisibility}
+        selectedProviderIds={selectedProviderIds}
+        disabled={isRunning}
+        onUrlChange={setUrl}
+        onBrandChange={setBrand}
+        onIncludeAiVisibilityChange={setIncludeAiVisibility}
+        onSelectedProviderIdsChange={setSelectedProviderIds}
+        onSubmit={() => {
+          void handleSubmit();
+        }}
+      />
 
       {auditError
         ? (
             <p className="text-sm text-destructive" role="alert">
-              {t('auditError')}
+              {localizeAuditError(auditError, t)}
             </p>
           )
         : null}

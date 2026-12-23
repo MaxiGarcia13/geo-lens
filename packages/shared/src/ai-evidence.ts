@@ -4,4 +4,7 @@ export interface AiEvidence {
   answerSnippet: string;
   brandMentioned: boolean;
   domainCited: boolean;
+  // Optional so audits saved before category probes still load.
+  brandRank?: number | null;
+  competitorsMentioned?: string[];
 }

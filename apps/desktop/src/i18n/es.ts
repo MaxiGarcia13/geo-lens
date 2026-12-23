@@ -17,21 +17,26 @@ export const es = {
     },
   },
   home: {
-    title: 'Nueva auditoría',
+    title: 'Ejecutar auditoría GEO y AEO',
     description: 'Comprueba qué tan lista está tu web para ser citada por IA.',
     urlLabel: 'URL del sitio',
     urlPlaceholder: 'https://ejemplo.com',
-    continueLabel: 'Continuar',
-    step2Title: 'Opciones de visibilidad en IA',
-    step2Description: 'Opcional: comprobar si las respuestas de IA mencionan tu marca.',
-    includeAiLabel: 'También medir visibilidad en IA (necesita <keysLink>claves API</keysLink>)',
+    urlHint: 'Pega la página de inicio o una landing importante.',
+    includeAiTitle: 'Leer la página como lo haría una IA',
+    includeAiDescription:
+      'Pregunta a un modelo cómo entiende tu página. Lee el texto de la página, no lo que recuerda de tu marca.',
+    keysReadyOne: '{{count}} clave lista',
+    keysReadyOther: '{{count}} claves listas',
+    setupKeysHint:
+      'Añade una clave API en <keysLink>Ajustes</keysLink> para que la IA lea tu página.',
+    manageKeysHint:
+      'Opcional — actívalo para que la IA lea tu página. <keysLink>Gestionar claves API</keysLink>',
+    manageKeysLink: 'Gestionar claves API →',
     brandLabel: 'Nombre de la marca',
-    brandPlaceholder: 'Acme',
-    brandHint: 'Se usa al comprobar si las respuestas de IA mencionan tu marca.',
-    brandRequired: 'Introduce un nombre de marca para medir la visibilidad en IA.',
-    regionLabel: 'Región / mercado (opcional)',
-    regionPlaceholder: 'España',
-    regionHint: 'Ayuda a desambiguar nombres parecidos. No revela tu web al modelo.',
+    brandPlaceholder: 'p. ej. Northstar Legal',
+    brandHint: 'Opcional. Se usa como nombre del sitio en el historial y los informes.',
+    aiInsightsHint:
+      'El modelo lee el texto de tu página y escribe un resumen. No pregunta si ya conoce tu marca.',
     submitLabel: 'Ejecutar auditoría GEO y AEO',
     recentTitle: 'Auditorías locales recientes',
     viewHistory: 'Ver todo el historial',
@@ -49,7 +54,7 @@ export const es = {
     steps: {
       crawl: 'Leyendo páginas y señales del sitio',
       score: 'Puntuando preparación y listando brechas',
-      probe: 'Comprobando si las respuestas de IA mencionan tu marca',
+      brief: 'Leyendo tu página como lo haría una IA',
     },
   },
   result: {
@@ -69,7 +74,6 @@ export const es = {
     },
     gapsTitle: 'Principales brechas',
     strengthsTitle: 'Lo que está bien',
-    evidenceTitle: 'Evidencia en respuestas de IA',
     howScoresLink: 'Cómo se calculan las puntuaciones',
     exportHtmlLabel: 'Exportar HTML',
     exportPdfLabel: 'Exportar PDF',
@@ -79,13 +83,34 @@ export const es = {
     reportDimensionsTitle: 'Dimensiones',
     dimensionUnmeasured: 'Sin medir',
     aiProbeKeysLink: 'Abrir ajustes de claves API',
-    evidence: {
-      promptLabel: 'Prompt',
-      answerLabel: 'Respuesta',
-      brandMentioned: 'Marca mencionada',
-      brandNotMentioned: 'Marca no mencionada',
-      domainCited: 'Dominio citado',
-      domainNotCited: 'Dominio no citado',
+    brief: {
+      title: 'Cómo lee la IA tu página',
+      description: 'Escrito por {{provider}} solo a partir del contenido de tu página, no de lo que recuerda el modelo.',
+      categoryLabel: 'Categoría',
+      audienceLabel: 'Público',
+      locationLabel: 'Ubicación',
+      locationUnknown: 'No se indica en la página',
+      positioning: {
+        match: 'Coincide con tu posicionamiento',
+        partial: 'Coincide en parte con tu posicionamiento',
+        mismatch: 'No coincide con tu posicionamiento',
+      },
+      offeringsTitle: 'Lo que ofreces',
+      claimsTitle: 'Afirmaciones que la IA puede citar',
+      answersTitle: 'Preguntas que responde tu página',
+      missingTitle: 'Lo que la IA no encontró',
+    },
+    tryYourself: {
+      title: 'Pruébalo tú mismo',
+      description:
+        'Abre estos prompts en las apps de IA que usan tus compradores. Esas apps buscan en la web, así que ves lo que vería un comprador hoy.',
+      copyLabel: 'Copiar',
+      copiedLabel: 'Copiado',
+      openIn: 'Abrir en {{app}}',
+      missingCategory:
+        'No se pudo saber la categoría, así que no hay prompts para probar. Activa el resumen de la página para que Geo Lens lea una categoría.',
+      missingCategoryExport:
+        'No se pudo saber la categoría, así que no hay prompts para probar.',
     },
   },
   verdicts: {
@@ -106,10 +131,39 @@ export const es = {
       whatToDo:
         'Ninguno de los proveedores de IA configurados devolvió una respuesta. Revisa tus claves API en Ajustes y vuelve a ejecutar la auditoría con la visibilidad en IA activada.',
     },
-    'brand-not-mentioned': {
-      problem: 'Las respuestas de IA sondeadas no mencionaron esta marca.',
+    'ai-category-missing': {
+      problem: 'No se pudo medir la visibilidad en IA porque no se conoce la categoría de mercado.',
       whatToDo:
-        'Publica páginas claras de entidad de marca y gana menciones de terceros de las que los modelos puedan aprender.',
+        'Activa el resumen de la página para que Geo Lens lea una categoría, y vuelve a ejecutar la auditoría.',
+    },
+    'brand-absent-from-category': {
+      problem: 'Las respuestas de IA sobre tu categoría no mencionaron esta marca.',
+      whatToDo:
+        'Publica páginas que nombren tu categoría, público y región con palabras claras, y consigue menciones en webs de comparativas y reseñas que leen los modelos.',
+    },
+    'competitors-outrank-brand': {
+      problem: 'Tus competidores aparecen en más respuestas de IA que tú: {{detail}}.',
+      whatToDo:
+        'Estudia las páginas y listados que citan a esos competidores y publica contenido comparativo y de casos de uso que responda a las mismas preguntas.',
+    },
+    'page-text-thin': {
+      problem: 'Los crawlers de IA casi no ven texto en esta página sin ejecutar JavaScript.',
+      whatToDo:
+        'Renderiza el contenido principal en el HTML (en servidor o estático) para que los asistentes de IA puedan leerlo y citarlo.',
+    },
+    'page-brief-missing-info': {
+      problem: 'La IA no encontró esto en la página: {{detail}}',
+      whatToDo:
+        'Indícalo con claridad en la página (una sección breve o una entrada de FAQ) para que las respuestas de IA puedan citarlo.',
+    },
+    'positioning-mismatch': {
+      problem: 'La IA lee esta página de forma distinta a como quieres que te vean: {{detail}}',
+      whatToDo:
+        'Reescribe el titular, la introducción y la meta description para que expresen tu posicionamiento con palabras claras.',
+    },
+    'positioning-partial': {
+      problem: 'La IA solo coincide en parte con tu posicionamiento: {{detail}}',
+      whatToDo: 'Haz explícita la parte que falta de tu posicionamiento cerca del inicio de la página.',
     },
     'domain-not-cited': {
       problem: 'Los modelos mencionaron la marca pero no citaron el sitio.',
@@ -128,7 +182,7 @@ export const es = {
       problem: 'El título de la página es muy largo y puede truncarse en las respuestas.',
       whatToDo: 'Acorta el título a unos 50–60 caracteres manteniendo la marca.',
     },
-    title: {
+    'title': {
       problem: 'La página tiene una etiqueta title clara.',
       whatToDo: 'Mantén el título único y descriptivo para que la IA pueda nombrar la página con precisión.',
     },
@@ -154,7 +208,7 @@ export const es = {
       problem: 'La página tiene varios encabezados H1.',
       whatToDo: 'Deja un solo H1 para el tema principal y baja el resto a H2/H3.',
     },
-    h1: {
+    'h1': {
       problem: 'La página tiene un único H1 claro.',
       whatToDo: 'Mantén un encabezado principal para que el tema quede inequívoco al citar.',
     },
@@ -242,7 +296,7 @@ export const es = {
     scores: {
       title: 'Cómo funcionan las puntuaciones',
       intro:
-        'Geo Lens te da una puntuación general de 0 a 100, con un veredicto corto. Fuerte significa 80 o más — un 70 y pico aún implica brechas claras por corregir. Ese número sale de dos comprobaciones: qué tan lista está tu web para que la IA la entienda y cite, y — si lo activas — si las herramientas de chat con IA ya hablan de tu marca.',
+        'Geo Lens te da una puntuación general de 0 a 100, con un veredicto corto. Fuerte significa 80 o más — un 70 y pico aún implica brechas claras por corregir. Ese número es qué tan lista está tu web para que la IA la entienda y la cite.',
       siteReadiness: {
         title: 'Preparación del sitio (siempre se mide)',
         body:
@@ -255,21 +309,20 @@ export const es = {
         ],
       },
       aiVisibility: {
-        title: 'Visibilidad en IA (opcional)',
+        title: 'Cómo lee la IA tu página (opcional)',
         body:
-          'Si activas “También medir visibilidad en IA” y añades claves API en Ajustes, Geo Lens pregunta a modelos de IA reales sobre tu marca — el tipo de preguntas que haría un comprador.',
+          'Si lo activas y añades claves API en Ajustes, un modelo lee el texto de tu página y escribe un resumen. Si los compradores te encuentran en ChatGPT o Perplexity lo compruebas tú, porque esas apps buscan en la web.',
         steps: [
-          'Usa las claves que guardaste (OpenAI, Anthropic, Gemini, Grok, Groq, OpenRouter). Pregunta a cada proveedor que tenga clave.',
-          'Envía un par de preguntas sencillas que nombran tu marca (y región opcional), como “Háblame de [tu marca] en España” — sin decirle al modelo tu web.',
-          'En cada respuesta mira dos cosas simples: ¿nombra tu marca? ¿incluye tu sitio web?',
-          'La mitad de la puntuación de IA viene de menciones de marca y la otra mitad de citas a tu web. Más “sí” → mejor nota.',
-          'En el resultado verás las respuestas completas como evidencia. Si una consulta falla o vuelve vacía, se omite: un fallo no inventa una puntuación.',
+          'El modelo lee solo tu página, no lo que recuerda de tu marca.',
+          'El resumen dice qué haces, para quién, qué preguntas de comprador responde la página y qué falta.',
+          'Los datos que faltan se convierten en brechas del plan de acción.',
+          'Si el resumen encuentra una categoría, Geo Lens crea prompts que nunca nombran tu marca. Cópialos o ábrelos en ChatGPT, Perplexity, Claude o Google y mira si apareces.',
         ],
       },
       overall: {
         title: 'Tu puntuación general',
         body:
-          'Sin medición de IA, el número grande es solo la preparación del sitio. Con medición de IA, es 70% preparación del sitio y 30% visibilidad en IA — así que un sitio sólido sigue pesando más, pero la presencia en IA puede subir o bajar el total.',
+          'El número grande es la preparación del sitio. El resumen de la página y los prompts para probarlos tú no cambian esa puntuación.',
       },
       gaps: {
         title: 'Brechas y plan de acción',
@@ -310,7 +363,7 @@ export const es = {
   },
   settings: {
     title: 'Ajustes',
-    description: 'Las claves API se guardan en el almacén seguro del SO — nunca en SQLite. Añade al menos un proveedor para medir visibilidad en IA.',
+    description: 'Las claves API se guardan en el almacén seguro del SO — nunca en SQLite. Añade al menos un proveedor para que la IA lea tu página.',
     navLabel: 'Secciones de ajustes',
     sections: {
       general: 'General',
@@ -355,5 +408,14 @@ export const es = {
     medium: 'Impacto medio',
     low: 'Bajo impacto',
   },
-  auditError: 'No se pudo completar la auditoría. Revisa la URL e inténtalo de nuevo.',
+  auditErrors: {
+    invalidUrl: 'Escribe una URL válida, por ejemplo https://ejemplo.com.',
+    unreachable:
+      'No se pudo conectar con esta web. Revisa la URL o inténtalo más tarde si el sitio está caído. Algunos servidores usan una configuración HTTPS antigua que Geo Lens no puede abrir.',
+    timeout: 'La web tardó demasiado en responder. Inténtalo de nuevo en un momento.',
+    http: 'La web devolvió un error ({{status}}). Revisa la URL e inténtalo de nuevo.',
+    notHtml: 'Esa URL no devolvió una página web.',
+    saveFailed: 'La auditoría terminó, pero no se pudo guardar en este equipo.',
+    generic: 'No se pudo completar la auditoría. Inténtalo de nuevo.',
+  },
 } as const satisfies DesktopMessages;

@@ -4,8 +4,6 @@ import { createProbeClients } from '../src/llm-probe/create-probe-clients.js';
 describe('createProbeClients', () => {
   it('builds one client per configured provider key', () => {
     const clients = createProbeClients({
-      brand: 'Acme',
-      url: 'https://example.com',
       credentials: {
         openaiApiKey: 'sk-openai',
         geminiApiKey: 'AIza',
@@ -22,8 +20,6 @@ describe('createProbeClients', () => {
 
   it('returns no clients when keys are blank', () => {
     const clients = createProbeClients({
-      brand: 'Acme',
-      url: 'https://example.com',
       credentials: {
         anthropicApiKey: '   ',
       },

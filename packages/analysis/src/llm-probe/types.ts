@@ -1,4 +1,4 @@
-import type { AiEvidence, Finding } from '@geo-lens/shared';
+export type ResponseLanguage = 'en' | 'es';
 
 export interface LlmProbeCredentials {
   openaiApiKey?: string;
@@ -15,19 +15,9 @@ export interface LlmProbeCredentials {
   openRouterModel?: string;
 }
 
-export interface LlmProbeRequest {
-  brand: string;
-  url: string;
-  region?: string;
+export interface ProbeClientConfig {
   credentials: LlmProbeCredentials;
   fetchImpl?: typeof fetch;
-}
-
-export interface LlmProbeResult {
-  score: number | null;
-  verdict: string;
-  evidence: AiEvidence[];
-  findings: Finding[];
 }
 
 export interface ChatCompletionClient {

@@ -3,8 +3,14 @@ import type { TFunction } from 'i18next';
 
 type LocalizedFindingId
   = | 'ai-probe-empty'
-    | 'brand-not-mentioned'
+    | 'ai-category-missing'
+    | 'brand-absent-from-category'
+    | 'competitors-outrank-brand'
     | 'domain-not-cited'
+    | 'page-text-thin'
+    | 'page-brief-missing-info'
+    | 'positioning-mismatch'
+    | 'positioning-partial'
     | 'missing-title'
     | 'title-too-short'
     | 'title-too-long'
@@ -30,8 +36,14 @@ type LocalizedFindingId
 
 const LOCALIZED_FINDING_IDS = new Set<string>([
   'ai-probe-empty',
-  'brand-not-mentioned',
+  'ai-category-missing',
+  'brand-absent-from-category',
+  'competitors-outrank-brand',
   'domain-not-cited',
+  'page-text-thin',
+  'page-brief-missing-info',
+  'positioning-mismatch',
+  'positioning-partial',
   'missing-title',
   'title-too-short',
   'title-too-long',
@@ -56,32 +68,40 @@ const LOCALIZED_FINDING_IDS = new Set<string>([
   'llms-txt',
 ]);
 
+// Missing-info findings are numbered (page-brief-missing-info-1, -2, …) to keep ids unique.
+const NUMBERED_FINDING_ID_PATTERN = /^(page-brief-missing-info)-\d+$/;
+
 function isLocalizedFindingId(id: string): id is LocalizedFindingId {
   return LOCALIZED_FINDING_IDS.has(id);
+}
+
+function catalogFindingId(id: string): string {
+  return id.match(NUMBERED_FINDING_ID_PATTERN)?.[1] ?? id;
 }
 
 export function localizeFinding(
   finding: Finding,
   t: TFunction,
 ): Pick<Finding, 'problem' | 'whatToDo'> {
-  if (!isLocalizedFindingId(finding.id)) {
+  const catalogId = catalogFindingId(finding.id);
+  if (!isLocalizedFindingId(catalogId)) {
     return {
       problem: finding.problem,
       whatToDo: finding.whatToDo,
     };
   }
 
-  if (finding.id === 'ai-bots-blocked' || finding.id === 'ai-bots-partially-blocked') {
+  if (catalogId === 'ai-bots-blocked' || catalogId === 'ai-bots-partially-blocked') {
     const names = botNamesFromProblem(finding.problem);
     return {
-      problem: t(`findings.${finding.id}.problem`, { names }),
-      whatToDo: t(`findings.${finding.id}.whatToDo`),
+      problem: t(`findings.${catalogId}.problem`, { names }),
+      whatToDo: t(`findings.${catalogId}.whatToDo`),
     };
   }
 
   return {
-    problem: t(`findings.${finding.id}.problem`),
-    whatToDo: t(`findings.${finding.id}.whatToDo`),
+    problem: t(`findings.${catalogId}.problem`, { detail: finding.detail ?? '' }),
+    whatToDo: t(`findings.${catalogId}.whatToDo`),
   };
 }
 
