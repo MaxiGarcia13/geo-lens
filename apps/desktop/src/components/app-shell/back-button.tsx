@@ -1,5 +1,4 @@
-import { Button, cn } from '@geo-lens/ui';
-import { ArrowLeft } from 'lucide-react';
+import { BackButton as SharedBackButton } from '@geo-lens/auditor';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router';
 import { parseAuditIdFromPath } from '#/utils/audit-paths.js';
@@ -42,18 +41,11 @@ export function BackButton({ className }: BackButtonProps) {
   }
 
   return (
-    <Button
-      type="button"
-      variant="ghost"
-      size="sm"
-      className={cn(
-        'h-auto gap-2 self-start px-0 py-0 text-primary hover:bg-transparent hover:text-primary/80',
-        className,
-      )}
+    <SharedBackButton
+      className={className}
+      label={t('shell.back')}
+      variant="back"
       onClick={() => navigate(-1)}
-    >
-      <ArrowLeft className="size-4" aria-hidden />
-      {t('shell.back')}
-    </Button>
+    />
   );
 }

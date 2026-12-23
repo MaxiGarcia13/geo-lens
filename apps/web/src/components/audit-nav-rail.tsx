@@ -1,12 +1,11 @@
 'use client';
 
-import type { ReactNode } from 'react';
 import type { WebLocale } from '#/i18n/locales.js';
 import type { AuditMessages } from '#/i18n/types.js';
-import { Button, cn } from '@geo-lens/ui';
+import { NavRailItem } from '@geo-lens/auditor';
 import { BookOpen, History, Radar } from 'lucide-react';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { WebAuditLink } from '#/components/web-audit-link.js';
 import {
   auditGuidePath,
   auditHistoryPath,
@@ -31,57 +30,30 @@ export function AuditNavRail({ locale, messages }: AuditNavRailProps) {
     >
       <div className="flex flex-col items-center gap-6">
         <nav className="flex flex-col items-center gap-2">
-          <AuditNavItem
+          <NavRailItem
             href={auditHomePath(locale)}
             label={messages.shell.newAudit}
             active={activeNav === 'home'}
             icon={<Radar className="size-5" aria-hidden="true" />}
+            linkComponent={WebAuditLink}
           />
-          <AuditNavItem
+          <NavRailItem
             href={auditHistoryPath(locale)}
             label={messages.shell.history}
             active={activeNav === 'history'}
             icon={<History className="size-5" aria-hidden="true" />}
+            linkComponent={WebAuditLink}
           />
-          <AuditNavItem
+          <NavRailItem
             href={auditGuidePath(locale)}
             label={messages.shell.guide}
             active={activeNav === 'guide'}
             icon={<BookOpen className="size-5" aria-hidden="true" />}
+            linkComponent={WebAuditLink}
           />
         </nav>
       </div>
     </aside>
-  );
-}
-
-function AuditNavItem({
-  href,
-  label,
-  active,
-  icon,
-}: {
-  href: string;
-  label: string;
-  active: boolean;
-  icon: ReactNode;
-}) {
-  return (
-    <Button
-      asChild
-      variant={active ? 'default' : 'ghost'}
-      size="icon"
-      className={cn(!active && 'text-muted-foreground hover:bg-muted hover:text-foreground')}
-    >
-      <Link
-        href={href}
-        title={label}
-        aria-label={label}
-        aria-current={active ? 'page' : undefined}
-      >
-        {icon}
-      </Link>
-    </Button>
   );
 }
 

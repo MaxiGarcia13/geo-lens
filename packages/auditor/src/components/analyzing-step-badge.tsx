@@ -1,16 +1,16 @@
 import { cn } from '@geo-lens/ui';
 
-export interface AuditAnalyzingStepBadgeProps {
+export interface AnalyzingStepBadgeProps {
   index: number;
   active: boolean;
   done: boolean;
 }
 
-export function AuditAnalyzingStepBadge({
+export function AnalyzingStepBadge({
   index,
   active,
   done,
-}: AuditAnalyzingStepBadgeProps) {
+}: AnalyzingStepBadgeProps) {
   return (
     <span className="relative flex size-8 shrink-0 items-center justify-center">
       {active

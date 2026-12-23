@@ -17,6 +17,7 @@ geo-lens/
 │   ├── analysis/    # crawl + score + llm-probe + runAudit()
 │   ├── db/          # SQLite schema, migrations, queries
 │   ├── ui/          # Design system: tokens, primitives, styles
+│   ├── auditor/     # Shared auditor views, helpers, and product copy
 │   └── report/      # HTML/PDF export
 ├── pnpm-workspace.yaml
 ├── turbo.json
@@ -29,9 +30,10 @@ geo-lens/
 | `packages/analysis` | Fetch HTML/robots/schema/`llms.txt`, scoring, LLM probes, `runAudit` | UI components, SQLite, Tauri commands |
 | `packages/db` | Schema, migrations, list/get/save audits | Scoring, LLM calls, secrets |
 | `packages/ui` | Design tokens, fonts, small primitives, `cn` / style helpers | Screens, app shells, i18n catalogs, routing, DB/Tauri |
+| `packages/auditor` | Shared auditor views, helpers, and `en` / `es` product copy | Routing, persistence, Tauri, Next.js, landing, settings |
 | `packages/report` | Export builders from `AuditResult` | Live crawling or UI state |
-| `apps/web` | Landing, web auditor screens, locale routing, website i18n, Next.js audit API | Desktop SQLite, OS API keys, desktop screens, Tauri |
-| `apps/desktop` | Screens, layout shell, i18n, Tauri commands, secure storage, MCP binary bundle | Rubric math duplicated from analysis; redesign of shared primitives |
+| `apps/web` | Landing, web auditor wrappers, locale routing, website i18n, Next.js audit API | Desktop SQLite, OS API keys, desktop screens, Tauri |
+| `apps/desktop` | App shell, desktop-only screens, i18n leftovers, Tauri commands, secure storage, MCP binary bundle | Rubric math duplicated from analysis; redesign of shared primitives |
 | `apps/mcp` | Stdio MCP handlers calling analysis/db; shared data dir | Custom scoring forks, separate DB path |
 
 ```text
@@ -52,4 +54,4 @@ packages/db → store openaiApiKey
 apps/desktop → secure storage; analysis receives keys at call time
 ```
 
-Workspace packages depend inward toward `shared`. Do not create circular imports between `ui`, `analysis`, and `db`. Apps may depend on `ui`, `analysis`, `db`, `report`, and `shared`.
+Workspace packages depend inward toward `shared`. Do not create circular imports between `ui`, `auditor`, `analysis`, and `db`. `auditor` may depend on `ui` and `shared`. Apps may depend on `ui`, `auditor`, `analysis`, `db`, `report`, and `shared`.

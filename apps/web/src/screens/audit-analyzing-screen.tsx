@@ -2,10 +2,9 @@
 
 import type { WebLocale } from '#/i18n/locales.js';
 import type { AuditMessages } from '#/i18n/types.js';
-import { cn } from '@geo-lens/ui';
+import { AnalyzingView } from '@geo-lens/auditor';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { AuditAnalyzingStepBadge } from '#/components/audit-analyzing-step-badge.js';
 import { AuditBackButton } from '#/components/audit-back-button.js';
 import { saveStoredAudit } from '#/utils/audit-history.js';
 import { auditHomePath, auditResultPath } from '#/utils/audit-paths.js';
@@ -98,45 +97,12 @@ export function AuditAnalyzingScreen({
     };
   }, [locale, router]);
 
-  const activeIndex = STEP_IDS.indexOf(activeStepId);
-
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-col gap-4">
-      <AuditBackButton locale={locale} label={messages.shell.back} />
-      <div className="flex flex-col gap-8">
-        <div className="flex flex-col gap-2">
-          <h1 className="font-display text-2xl font-bold tracking-tight text-foreground">
-            {messages.analyzing.title}
-          </h1>
-          <p className="text-base text-muted-foreground">{messages.analyzing.description}</p>
-        </div>
-
-        <ol className="flex flex-col gap-4">
-          {STEP_IDS.map((stepId, index) => {
-            const done = activeIndex > index;
-            const active = stepId === activeStepId;
-
-            return (
-              <li
-                key={stepId}
-                className={cn(
-                  'flex items-center gap-4 text-sm',
-                  active && 'font-medium text-foreground',
-                  done && 'text-muted-foreground',
-                  !active && !done && 'text-muted-foreground/70',
-                )}
-              >
-                <AuditAnalyzingStepBadge
-                  index={index}
-                  active={active}
-                  done={done}
-                />
-                <span>{messages.analyzing.steps[stepId]}</span>
-              </li>
-            );
-          })}
-        </ol>
-      </div>
-    </div>
+    <AnalyzingView
+      messages={messages}
+      stepIds={STEP_IDS}
+      activeStepId={activeStepId}
+      backButton={<AuditBackButton locale={locale} label={messages.shell.back} />}
+    />
   );
 }

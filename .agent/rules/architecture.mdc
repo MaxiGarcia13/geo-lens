@@ -14,7 +14,7 @@ alwaysApply: true
 - Persistence: **SQLite** via `packages/db` in a **shared** OS app data directory used by both desktop and MCP (no cloud sync / Postgres in MVP). Web auditor history is **localStorage**
 - LLM keys: user-supplied in Settings (OS secure storage); on-page audit runs without keys; MCP uses the same key access path. Web readiness does not call a model
 - Code, docs, and MCP tool names/descriptions: **English**
-- UI language (`en` | `es`) via i18n in **`apps/desktop`** and **`apps/web`** — not in `packages/shared` or `packages/ui`
+- Shared auditor UI language (`en` | `es`) lives in **`packages/auditor`**. App-only catalogs stay in **`apps/desktop`** and **`apps/web`** — not in `packages/shared` or `packages/ui`
 
 ## Packages
 
@@ -24,17 +24,19 @@ alwaysApply: true
 | `packages/analysis` | Crawl + deterministic scorer + optional LLM probe + `runAudit()` |
 | `packages/db` | SQLite schema, migrations, save/list/get; no secrets in DB |
 | `packages/ui` | Design system: tokens, fonts, styles, small primitives, UI utilities (`cn`) |
+| `packages/auditor` | Shared auditor views, helpers, and product copy for desktop and web |
 | `packages/report` | HTML/PDF export from `AuditResult` |
-| `apps/web` | Next.js landing + site-readiness auditor, locale routes, website i18n; server `runAudit()`; compose `@geo-lens/ui` |
-| `apps/desktop` | Screens, app shell/chrome, i18n; Tauri wiring to analysis / db / report; MCP binary; Copy MCP config |
+| `apps/web` | Next.js landing + site-readiness auditor wrappers, locale routes, website i18n; server `runAudit()`; compose `@geo-lens/ui` and `@geo-lens/auditor` |
+| `apps/desktop` | App shell/chrome, desktop-only screens, i18n leftovers; Tauri wiring to analysis / db / report; MCP binary; Copy MCP config |
 | `apps/mcp` | Stdio tools: `audit_url`, `list_audits`, `get_audit` (same data dir as desktop) |
 
 ## UI boundary (`packages/ui` vs apps)
 
 - **`packages/ui`**: shared look — Button, Card, Input, SegmentedControl, ScoreHero, DimensionBar, GapCard, theme CSS. Props-only; no routing, persistence, or platform APIs
-- **`apps/desktop`**: screens (home, analyzing, result, action plan, history, settings), layout shells, navigation, i18n catalogs, and Tauri wiring
-- **`apps/web`**: marketing landing, site-readiness auditor screens, locale routing, website i18n catalogs, and the Next.js audit API
-- Apps compose primitives from `@geo-lens/ui` so product screens stay in the app while buttons/cards/score chrome stay shared
+- **`packages/auditor`**: shared auditor views (analyzing, result core, action plan, history, recent audits, home fields, guide scores), helpers, and shared `en` / `es` copy. Props-only; no Next.js, React Router, Tauri, SQLite, or localStorage
+- **`apps/desktop`**: app shell, desktop-only screens (settings, MCP guide, export, brief), and Tauri wiring around shared auditor views
+- **`apps/web`**: marketing landing, locale routing, web wrappers around shared auditor views, website i18n, and the Next.js audit API
+- Apps compose primitives from `@geo-lens/ui` and shared auditor views from `@geo-lens/auditor`
 - Do not put full screens or app-only chrome in `packages/ui`
 
 ## Boundaries
@@ -55,7 +57,7 @@ alwaysApply: true
 
 - Add cloud sync, accounts, Electron, or a hosted remote API for MVP
 - Put secrets (API keys) in the database, repo, or client-visible config files
-- Put UI language/i18n catalogs in `packages/shared` or `packages/ui` — keep them in the apps (`apps/desktop`, `apps/web`)
+- Put UI language/i18n catalogs in `packages/shared` or `packages/ui`. Shared auditor copy belongs in `packages/auditor`; app-only catalogs stay in the apps
 - Put product screens or app shells in `packages/ui`
 - Let UI components scrape HTML or compute rubric scores themselves
 - Invent multi-engine fleets or full classic SEO (CWV/backlinks) in MVP

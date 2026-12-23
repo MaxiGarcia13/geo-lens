@@ -3,6 +3,7 @@ import { cn } from '@geo-lens/ui';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
+import { useAuditorMessages } from '#/hooks/use-auditor-messages.js';
 import { useAuditStore } from '#/stores/audit-store.js';
 import {
   auditAnalyzingPath,
@@ -19,6 +20,7 @@ export interface HomeScreenProps {
 
 export function HomeScreen({ className }: HomeScreenProps) {
   const { t } = useTranslation();
+  const messages = useAuditorMessages();
   const navigate = useNavigate();
   const url = useAuditStore((state) => state.url);
   const brand = useAuditStore((state) => state.brand);
@@ -66,7 +68,7 @@ export function HomeScreen({ className }: HomeScreenProps) {
         <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground">
           {t('shell.brand')}
         </h1>
-        <p className="text-base text-muted-foreground">{t('home.description')}</p>
+        <p className="text-base text-muted-foreground">{messages.home.description}</p>
       </div>
 
       <HomeAuditForm
@@ -87,7 +89,7 @@ export function HomeScreen({ className }: HomeScreenProps) {
       {auditError
         ? (
             <p className="text-sm text-destructive" role="alert">
-              {localizeAuditError(auditError, t)}
+              {localizeAuditError(auditError, messages, t('auditErrors.saveFailed'))}
             </p>
           )
         : null}

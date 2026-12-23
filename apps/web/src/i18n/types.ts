@@ -1,5 +1,4 @@
-import type { Impact, ScoreBand } from '@geo-lens/shared';
-import type { WebAuditErrorCode } from '#/utils/classify-web-audit-error.js';
+import type { AuditorMessages } from '@geo-lens/auditor';
 
 export interface LandingMessages {
   meta: {
@@ -66,86 +65,31 @@ export interface LandingMessages {
   };
 }
 
-export interface FindingCopy {
-  problem: string;
-  whatToDo: string;
-}
-
-export interface AuditMessages {
-  shell: {
-    newAudit: string;
-    history: string;
-    guide: string;
+export interface AuditMessages extends AuditorMessages {
+  shell: AuditorMessages['shell'] & {
     landing: string;
     navLabel: string;
-    back: string;
   };
-  home: {
-    title: string;
-    description: string;
-    brandLabel: string;
-    brandPlaceholder: string;
-    brandHint: string;
-    urlLabel: string;
-    urlPlaceholder: string;
-    urlHint: string;
-    submitLabel: string;
+  home: AuditorMessages['home'] & {
     recentTitle: string;
-    viewHistory: string;
-    recentEmpty: string;
-    colBrand: string;
-    colScore: string;
-    colChecked: string;
-    colAction: string;
-    scoreValue: string;
-    openLabel: string;
   };
-  guide: {
-    title: string;
-    intro: string;
-    siteReadinessTitle: string;
-    siteReadinessBody: string;
-    siteChecks: string[];
-    overallTitle: string;
+  guide: AuditorMessages['guide'] & {
     overallBody: string;
-    gapsTitle: string;
-    gapsBody: string;
   };
-  analyzing: {
-    title: string;
-    description: string;
-    steps: {
-      crawl: string;
-      score: string;
-    };
-  };
-  result: {
-    bandLabels: Record<ScoreBand, string>;
-    dimensionLabel: string;
-    impactLabels: Record<Impact, string>;
-    gapsTitle: string;
-    strengthsTitle: string;
+  result: AuditorMessages['result'] & {
     actionPlanCta: string;
     newAuditCta: string;
     missing: string;
   };
-  actionPlan: {
-    title: string;
-    description: string;
-    empty: string;
+  actionPlan: AuditorMessages['actionPlan'] & {
     backToResult: string;
-    impactLabels: Record<Impact, string>;
   };
-  history: {
-    title: string;
+  history: AuditorMessages['history'] & {
     description: string;
-    empty: string;
-    openLabel: string;
-    bandLabels: Record<ScoreBand, string>;
   };
-  verdicts: Record<ScoreBand, string>;
-  errors: Record<WebAuditErrorCode, string>;
-  findings: Record<string, FindingCopy>;
+  errors: AuditorMessages['errors'] & {
+    blockedUrl: string;
+  };
 }
 
 export interface WebMessages extends LandingMessages {

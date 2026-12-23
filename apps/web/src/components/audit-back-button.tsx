@@ -1,23 +1,37 @@
 'use client';
 
 import type { WebLocale } from '#/i18n/locales.js';
-import { Button, cn } from '@geo-lens/ui';
-import { ArrowLeft } from 'lucide-react';
+import { BackButton } from '@geo-lens/auditor';
 import { useRouter } from 'next/navigation';
+import { WebAuditLink } from '#/components/web-audit-link.js';
 import { auditHomePath } from '#/utils/audit-paths.js';
 
 export interface AuditBackButtonProps {
   locale: WebLocale;
   label: string;
+  href?: string;
   className?: string;
 }
 
 export function AuditBackButton({
   locale,
   label,
+  href,
   className,
 }: AuditBackButtonProps) {
   const router = useRouter();
+
+  if (href) {
+    return (
+      <BackButton
+        className={className}
+        label={label}
+        variant="link"
+        href={href}
+        linkComponent={WebAuditLink}
+      />
+    );
+  }
 
   function goBack() {
     if (window.history.length > 1) {
@@ -28,18 +42,11 @@ export function AuditBackButton({
   }
 
   return (
-    <Button
-      type="button"
-      variant="ghost"
-      size="sm"
-      className={cn(
-        'h-auto gap-2 self-start px-0 py-0 text-primary hover:bg-transparent hover:text-primary/80',
-        className,
-      )}
+    <BackButton
+      className={className}
+      label={label}
+      variant="back"
       onClick={goBack}
-    >
-      <ArrowLeft className="size-4" aria-hidden="true" />
-      {label}
-    </Button>
+    />
   );
 }

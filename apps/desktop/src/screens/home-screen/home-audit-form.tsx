@@ -1,4 +1,5 @@
 import type { LlmProviderId } from '@geo-lens/analysis';
+import { HomeAuditFields } from '@geo-lens/auditor';
 import {
   Button,
   Card,
@@ -6,13 +7,12 @@ import {
   CardHeader,
   CardTitle,
   cn,
-  Input,
-  Label,
   StatusChip,
 } from '@geo-lens/ui';
 import { useEffect, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
+import { useAuditorMessages } from '#/hooks/use-auditor-messages.js';
 import { useSettingsStore } from '#/stores/settings-store.js';
 import {
   listConfiguredLlmProviders,
@@ -45,6 +45,7 @@ export function HomeAuditForm({
   onSubmit,
 }: HomeAuditFormProps) {
   const { t } = useTranslation();
+  const messages = useAuditorMessages();
   const hydrated = useSettingsStore((state) => state.hydrated);
   const openaiApiKey = useSettingsStore((state) => state.openaiApiKey);
   const anthropicApiKey = useSettingsStore((state) => state.anthropicApiKey);
@@ -130,32 +131,16 @@ export function HomeAuditForm({
         <CardTitle>{t('home.title')}</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-6 p-6 pt-0">
-        <div className="grid gap-6 md:grid-cols-2">
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="home-brand">{t('home.brandLabel')}</Label>
-            <Input
-              id="home-brand"
-              value={brand}
-              placeholder={t('home.brandPlaceholder')}
-              autoComplete="organization"
-              onChange={(event) => onBrandChange(event.target.value)}
-            />
-            <p className="text-sm text-muted-foreground">{t('home.brandHint')}</p>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="home-url">{t('home.urlLabel')}</Label>
-            <Input
-              id="home-url"
-              type="url"
-              value={url}
-              placeholder={t('home.urlPlaceholder')}
-              autoComplete="url"
-              onChange={(event) => onUrlChange(event.target.value)}
-            />
-            <p className="text-sm text-muted-foreground">{t('home.urlHint')}</p>
-          </div>
-        </div>
+        <HomeAuditFields
+          messages={messages}
+          brand={brand}
+          url={url}
+          brandInputId="home-brand"
+          urlInputId="home-url"
+          brandHint={t('home.brandHint')}
+          onBrandChange={onBrandChange}
+          onUrlChange={onUrlChange}
+        />
 
         <div className="flex flex-col gap-4 rounded-md border border-border bg-muted/40 p-4">
           <div className="flex flex-wrap items-start justify-between gap-4">

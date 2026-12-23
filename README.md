@@ -48,11 +48,11 @@ flowchart TB
 
 ## Surfaces
 
-| Surface                          | Who                         | What                                                                     |
-| -------------------------------- | --------------------------- | ------------------------------------------------------------------------ |
+| Surface                          | Who                         | What                                                                                                    |
+| -------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------- |
 | **Website** (`apps/web`)         | Anyone discovering Geo Lens | Bilingual landing plus a site-readiness auditor with score, gaps, action plan, and localStorage history |
-| **Desktop app** (`apps/desktop`) | Marketing / SEO / founders  | Visual audits, history, settings, export                                 |
-| **MCP server** (`apps/mcp`)      | Agents in Cursor / Claude   | Same audits via tools (`audit_url`, `list_audits`, `get_audit`)          |
+| **Desktop app** (`apps/desktop`) | Marketing / SEO / founders  | Visual audits, history, settings, export                                                                |
+| **MCP server** (`apps/mcp`)      | Agents in Cursor / Claude   | Same audits via tools (`audit_url`, `list_audits`, `get_audit`)                                         |
 
 `audit_url` accepts optional `category`, `competitors`, and `positioning`. The saved result includes `shareablePrompts` for a person to check in a consumer AI app.
 
@@ -60,16 +60,17 @@ Install the desktop app and you also get **`geo-lens-mcp`**. Cursor launches it 
 
 ## Monorepo map
 
-| Path                | Role                                                                    |
-| ------------------- | ----------------------------------------------------------------------- |
+| Path                | Role                                                                                     |
+| ------------------- | ---------------------------------------------------------------------------------------- |
 | `apps/web`          | Next.js landing and site-readiness auditor (`en` / `es`); GitHub CTA for the desktop app |
-| `apps/desktop`      | Screens, shell, i18n; Tauri 2; secure API keys; bundles MCP binary      |
-| `apps/mcp`          | Local stdio MCP server (`geo-lens-mcp`)                                 |
-| `packages/shared`   | Shared types + dimension ids                                            |
-| `packages/analysis` | Crawl, scorer, LLM probes, `runAudit()`                                 |
-| `packages/db`       | SQLite schema and save/list/get (no secrets)                            |
-| `packages/ui`       | Design system (shadcn + Geo Lens Editorial theme)                       |
-| `packages/report`   | HTML / PDF export from `AuditResult`                                    |
+| `apps/desktop`      | Screens, shell, i18n; Tauri 2; secure API keys; bundles MCP binary                       |
+| `apps/mcp`          | Local stdio MCP server (`geo-lens-mcp`)                                                  |
+| `packages/shared`   | Shared types + dimension ids                                                             |
+| `packages/analysis` | Crawl, scorer, LLM probes, `runAudit()`                                                  |
+| `packages/db`       | SQLite schema and save/list/get (no secrets)                                             |
+| `packages/ui`       | Design system (shadcn + Geo Lens Editorial theme)                                        |
+| `packages/auditor`  | Shared desktop/web auditor views, helpers, and product copy                              |
+| `packages/report`   | HTML / PDF export from `AuditResult`                                                     |
 
 Package manager: **pnpm**. UI design source: Stitch _Geo Lens Editorial_ (tokens land in `packages/ui/DESIGN.md` as the UI is built).
 

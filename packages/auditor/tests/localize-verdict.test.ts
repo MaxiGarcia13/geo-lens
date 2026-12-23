@@ -1,19 +1,7 @@
 import type { AuditResult } from '@geo-lens/shared';
-import i18n from 'i18next';
-import { beforeAll, describe, expect, it } from 'vitest';
-import { en } from '../src/i18n/en.js';
-import { es } from '../src/i18n/es.js';
+import { describe, expect, it } from 'vitest';
+import { es } from '../src/copy/es.js';
 import { localizeVerdict } from '../src/utils/localize-verdict.js';
-
-beforeAll(async () => {
-  await i18n.init({
-    lng: 'es',
-    resources: {
-      en: { translation: en },
-      es: { translation: es },
-    },
-  });
-});
 
 function siteOnlyResult(score: number): AuditResult {
   return {
@@ -34,13 +22,13 @@ function siteOnlyResult(score: number): AuditResult {
 
 describe('localizeVerdict', () => {
   it('returns Spanish strong copy only for scores at or above 80', () => {
-    expect(localizeVerdict(siteOnlyResult(85), i18n.t.bind(i18n))).toBe(
+    expect(localizeVerdict(siteOnlyResult(85), es)).toBe(
       'Buena preparación del sitio para ser citado por IA',
     );
   });
 
   it('returns Spanish needs-work copy for mid-70s site readiness', () => {
-    expect(localizeVerdict(siteOnlyResult(78), i18n.t.bind(i18n))).toBe(
+    expect(localizeVerdict(siteOnlyResult(78), es)).toBe(
       'La preparación del sitio necesita trabajo antes de que la IA te cite con fiabilidad',
     );
   });

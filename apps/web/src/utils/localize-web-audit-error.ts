@@ -1,11 +1,21 @@
-import type { AuditMessages } from '#/i18n/types.js';
+import type { AuditorMessages } from '@geo-lens/auditor';
 import type { WebAuditError } from '#/utils/classify-web-audit-error.js';
-import { formatMessage } from '#/utils/format-message.js';
+import { formatMessage, localizeAuditError } from '@geo-lens/auditor';
 
 export function localizeWebAuditError(
   error: WebAuditError,
-  messages: AuditMessages,
+  messages: AuditorMessages,
+  blockedUrlLabel: string,
 ): string {
-  const template = messages.errors[error.code] ?? messages.errors.generic;
-  return formatMessage(template, { status: error.status ?? '' });
+  if (error.code === 'blocked-url') {
+    return formatMessage(blockedUrlLabel);
+  }
+
+  return localizeAuditError(
+    {
+      code: error.code,
+      status: error.status,
+    },
+    messages,
+  );
 }

@@ -1,8 +1,8 @@
 'use client';
 
+import type { HistoryItem } from '@geo-lens/auditor';
 import type { WebLocale } from '#/i18n/locales.js';
 import type { AuditMessages } from '#/i18n/types.js';
-import type { StoredAudit } from '#/utils/audit-history.js';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { AuditHomeForm } from '#/screens/audit-home-form.js';
@@ -20,7 +20,7 @@ export interface AuditHomeScreenProps {
 export function AuditHomeScreen({ locale, messages }: AuditHomeScreenProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [items, setItems] = useState<StoredAudit[] | null>(null);
+  const [items, setItems] = useState<HistoryItem[] | null>(null);
   const errorCode = searchParams.get('error');
   const errorStatus = searchParams.get('status');
   const errorMessage = errorCode
@@ -34,11 +34,18 @@ export function AuditHomeScreen({ locale, messages }: AuditHomeScreenProps) {
             : undefined,
         },
         messages,
+        messages.errors.blockedUrl,
       )
     : null;
 
   useEffect(() => {
-    setItems(listStoredAudits());
+    setItems(listStoredAudits().map((item) => ({
+      id: item.id,
+      brand: item.result.input.brand,
+      url: item.result.input.url,
+      score: item.result.score,
+      createdAt: item.result.createdAt,
+    })));
   }, []);
 
   function handleSubmit(input: { url: string; brand: string }) {
@@ -69,7 +76,14 @@ export function AuditHomeScreen({ locale, messages }: AuditHomeScreenProps) {
   );
 }
 
-function isErrorCode(value: string): value is keyof AuditMessages['errors'] {
+function isErrorCode(value: string): value is
+  | 'invalid-url'
+  | 'blocked-url'
+  | 'unreachable'
+  | 'timeout'
+  | 'http'
+  | 'not-html'
+  | 'generic' {
   return value === 'invalid-url'
     || value === 'blocked-url'
     || value === 'unreachable'

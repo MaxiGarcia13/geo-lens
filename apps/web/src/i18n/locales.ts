@@ -1,9 +1,6 @@
-export type WebLocale = 'en' | 'es';
-
-export const WEB_LOCALES = ['en', 'es'] as const satisfies readonly WebLocale[];
-
-export const DEFAULT_LOCALE: WebLocale = 'en';
-
-export function isWebLocale(value: unknown): value is WebLocale {
-  return value === 'en' || value === 'es';
-}
+export {
+  DEFAULT_LOCALE,
+  isAppLocale as isWebLocale,
+  APP_LOCALES as WEB_LOCALES,
+  type AppLocale as WebLocale,
+} from '@geo-lens/auditor';

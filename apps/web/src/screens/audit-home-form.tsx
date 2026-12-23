@@ -2,14 +2,13 @@
 
 import type { FormEvent } from 'react';
 import type { AuditMessages } from '#/i18n/types.js';
+import { HomeAuditFields } from '@geo-lens/auditor';
 import {
   Button,
   Card,
   CardContent,
   CardHeader,
   CardTitle,
-  Input,
-  Label,
 } from '@geo-lens/ui';
 import { useState } from 'react';
 
@@ -43,37 +42,20 @@ export function AuditHomeForm({
     <Card>
       <CardHeader className="gap-2 p-6">
         <CardTitle>{messages.home.title}</CardTitle>
-        <p className="text-sm text-muted-foreground">{messages.home.description}</p>
       </CardHeader>
       <CardContent className="flex flex-col gap-6 p-6 pt-0">
         <form className="flex flex-col gap-6" onSubmit={handleSubmit}>
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="flex flex-col gap-2">
-              <Label htmlFor="web-audit-brand">{messages.home.brandLabel}</Label>
-              <Input
-                id="web-audit-brand"
-                value={brand}
-                placeholder={messages.home.brandPlaceholder}
-                autoComplete="organization"
-                onChange={(event) => setBrand(event.target.value)}
-              />
-              <p className="text-sm text-muted-foreground">{messages.home.brandHint}</p>
-            </div>
-            <div className="flex flex-col gap-2">
-              <Label htmlFor="web-audit-url">{messages.home.urlLabel}</Label>
-              <Input
-                id="web-audit-url"
-                type="text"
-                inputMode="url"
-                value={url}
-                placeholder={messages.home.urlPlaceholder}
-                autoComplete="url"
-                required
-                onChange={(event) => setUrl(event.target.value)}
-              />
-              <p className="text-sm text-muted-foreground">{messages.home.urlHint}</p>
-            </div>
-          </div>
+          <HomeAuditFields
+            messages={messages}
+            brand={brand}
+            url={url}
+            brandInputId="web-audit-brand"
+            urlInputId="web-audit-url"
+            urlInputType="text"
+            urlRequired
+            onBrandChange={setBrand}
+            onUrlChange={setUrl}
+          />
 
           {errorMessage
             ? (

@@ -1,38 +1,6 @@
 import type { Finding } from '@geo-lens/shared';
-import type { TFunction } from 'i18next';
-
-type LocalizedFindingId
-  = | 'ai-probe-empty'
-    | 'ai-category-missing'
-    | 'brand-absent-from-category'
-    | 'competitors-outrank-brand'
-    | 'domain-not-cited'
-    | 'page-text-thin'
-    | 'page-brief-missing-info'
-    | 'positioning-mismatch'
-    | 'positioning-partial'
-    | 'missing-title'
-    | 'title-too-short'
-    | 'title-too-long'
-    | 'title'
-    | 'missing-meta-description'
-    | 'meta-description-too-short'
-    | 'meta-description'
-    | 'missing-h1'
-    | 'multiple-h1'
-    | 'h1'
-    | 'missing-robots-txt'
-    | 'robots-txt'
-    | 'ai-bots-unknown'
-    | 'ai-bots-blocked'
-    | 'ai-bots-partially-blocked'
-    | 'ai-bots'
-    | 'missing-json-ld'
-    | 'json-ld-weak-types'
-    | 'json-ld'
-    | 'missing-llms-txt'
-    | 'llms-txt-too-thin'
-    | 'llms-txt';
+import type { AuditorMessages, LocalizedFindingId } from '#/copy/types.js';
+import { formatMessage } from '#/utils/format-message.js';
 
 const LOCALIZED_FINDING_IDS = new Set<string>([
   'ai-probe-empty',
@@ -81,7 +49,7 @@ function catalogFindingId(id: string): string {
 
 export function localizeFinding(
   finding: Finding,
-  t: TFunction,
+  messages: AuditorMessages,
 ): Pick<Finding, 'problem' | 'whatToDo'> {
   const catalogId = catalogFindingId(finding.id);
   if (!isLocalizedFindingId(catalogId)) {
@@ -91,17 +59,19 @@ export function localizeFinding(
     };
   }
 
+  const copy = messages.findings[catalogId];
   if (catalogId === 'ai-bots-blocked' || catalogId === 'ai-bots-partially-blocked') {
-    const names = botNamesFromProblem(finding.problem);
     return {
-      problem: t(`findings.${catalogId}.problem`, { names }),
-      whatToDo: t(`findings.${catalogId}.whatToDo`),
+      problem: formatMessage(copy.problem, {
+        names: botNamesFromProblem(finding.problem),
+      }),
+      whatToDo: copy.whatToDo,
     };
   }
 
   return {
-    problem: t(`findings.${catalogId}.problem`, { detail: finding.detail ?? '' }),
-    whatToDo: t(`findings.${catalogId}.whatToDo`),
+    problem: formatMessage(copy.problem, { detail: finding.detail ?? '' }),
+    whatToDo: copy.whatToDo,
   };
 }
 

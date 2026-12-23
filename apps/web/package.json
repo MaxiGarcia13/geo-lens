@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@geo-lens/analysis": "workspace:*",
+    "@geo-lens/auditor": "workspace:*",
     "@geo-lens/shared": "workspace:*",
     "@geo-lens/ui": "workspace:*",
     "lucide-react": "^1.92.0",
