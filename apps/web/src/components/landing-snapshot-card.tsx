@@ -1,15 +1,17 @@
+import type { WebLocale } from '#/i18n/locales.js';
 import type { LandingMessages } from '#/i18n/types.js';
 import { Card } from '@geo-lens/ui';
 import { CircleAlert, CircleCheck } from 'lucide-react';
-import { GITHUB_REPO_URL } from '#/utils/github-url.js';
+import { auditHomePath } from '#/utils/audit-paths.js';
 
 const SAMPLE_SCORE = 84;
 
 export interface LandingSnapshotCardProps {
+  locale: WebLocale;
   messages: LandingMessages;
 }
 
-export function LandingSnapshotCard({ messages }: LandingSnapshotCardProps) {
+export function LandingSnapshotCard({ locale, messages }: LandingSnapshotCardProps) {
   const preview = messages.preview;
 
   return (
@@ -64,9 +66,7 @@ export function LandingSnapshotCard({ messages }: LandingSnapshotCardProps) {
       <footer className="flex flex-col gap-2 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <p className="text-xs text-muted-foreground">{preview.topAction}</p>
         <a
-          href={GITHUB_REPO_URL}
-          rel="noreferrer"
-          target="_blank"
+          href={auditHomePath(locale)}
           className="shrink-0 text-xs font-semibold text-primary hover:underline"
         >
           {preview.cta}

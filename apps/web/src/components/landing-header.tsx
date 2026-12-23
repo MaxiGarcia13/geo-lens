@@ -4,6 +4,8 @@ import appIcon from '@geo-lens/ui/icons/app-icon.png';
 import { GithubCta } from '#/components/github-cta.js';
 import { LocaleSwitcher } from '#/components/locale-switcher.js';
 import { ThemeSwitcher } from '#/components/theme-switcher.js';
+import { WebCta } from '#/components/web-cta.js';
+import { auditHomePath } from '#/utils/audit-paths.js';
 import { imageSrc } from '#/utils/image-src.js';
 
 export interface LandingHeaderProps {
@@ -42,9 +44,15 @@ export function LandingHeader({ locale, messages }: LandingHeaderProps) {
             >
               {messages.header.navDesktop}
             </a>
+            <a
+              href={auditHomePath(locale)}
+              className="text-sm font-semibold text-muted-foreground transition-colors duration-100 hover:text-primary"
+            >
+              {messages.header.navWeb}
+            </a>
           </nav>
           <div className="md:hidden">
-            <GithubCta label={messages.header.downloadCta} size="sm" />
+            <WebCta href={auditHomePath(locale)} label={messages.header.openWebCta} size="sm" />
           </div>
         </div>
 
@@ -58,8 +66,9 @@ export function LandingHeader({ locale, messages }: LandingHeaderProps) {
             lightLabel={messages.header.themeLight}
             darkLabel={messages.header.themeDark}
           />
-          <div className="hidden md:block">
-            <GithubCta label={messages.header.downloadCta} />
+          <div className="hidden items-center gap-2 md:flex">
+            <GithubCta label={messages.header.downloadCta} variant="outline" />
+            <WebCta href={auditHomePath(locale)} label={messages.header.openWebCta} />
           </div>
         </div>
       </div>

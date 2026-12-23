@@ -38,7 +38,7 @@ interface WebpackConfig {
 
 const nextConfig: NextConfig = {
   agentRules: false,
-  transpilePackages: ['@geo-lens/ui'],
+  transpilePackages: ['@geo-lens/ui', '@geo-lens/analysis', '@geo-lens/shared'],
   webpack: (config) => {
     const webpackConfig = config as WebpackConfig;
     webpackConfig.resolve.extensionAlias = {

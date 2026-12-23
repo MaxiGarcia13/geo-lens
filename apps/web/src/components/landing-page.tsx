@@ -16,11 +16,11 @@ export function LandingPage({ locale, messages }: LandingPageProps) {
     <div className="flex min-h-dvh flex-col">
       <LandingHeader locale={locale} messages={messages} />
       <main className="flex flex-1 flex-col">
-        <LandingHero messages={messages} />
+        <LandingHero locale={locale} messages={messages} />
         <LandingBento messages={messages} />
-        <LandingBanner messages={messages} />
+        <LandingBanner locale={locale} messages={messages} />
       </main>
-      <LandingFooter messages={messages} />
+      <LandingFooter locale={locale} messages={messages} />
     </div>
   );
 }

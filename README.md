@@ -1,6 +1,6 @@
 # Geo Lens
 
-Desktop app, MCP server, and marketing website for GEO/AEO readiness and AI search visibility — clear scores, visual gaps, local history.
+Desktop app, web auditor, MCP server, and marketing website for GEO/AEO readiness and AI search visibility — clear scores, visual gaps, local history.
 
 Geo Lens helps marketing and SEO leads see how ready a site is to be cited by AI search (ChatGPT, Perplexity, Gemini, and more), and whether the brand shows up in AI answers — without crawl dumps or developer jargon.
 
@@ -11,14 +11,14 @@ AI assistants increasingly answer questions instead of sending traffic to your s
 1. **Site readiness** — Can AI bots read and cite your pages? (`robots`, schema, `llms.txt`, clear content)
 2. **Page understanding** — How does a model read your page? Whether buyers find you in ChatGPT or Perplexity is something you check yourself, with prompts Geo Lens prepares.
 
-Geo Lens turns that into a **0–100 score**, plain-English gaps, and an action plan. History stays on your machine (SQLite). The same engine powers a local MCP server for Cursor and other agents.
+Geo Lens turns that into a **0–100 score**, plain-English gaps, and an action plan. Desktop and MCP history stay on your machine (SQLite). The web auditor keeps history in the browser. The same engine powers a local MCP server for Cursor and other agents.
 
 ## How it works
 
 ```mermaid
 flowchart TB
   subgraph surfaces [Surfaces]
-    web[Website landing]
+    web[Website landing + auditor]
     desktop[Desktop app Tauri]
     mcp[geo-lens-mcp stdio]
   end
@@ -26,6 +26,7 @@ flowchart TB
     analysis[packages/analysis]
     db[packages/db SQLite]
   end
+  web --> analysis
   desktop --> analysis
   mcp --> analysis
   desktop --> db
@@ -43,13 +44,13 @@ flowchart TB
 3. If API keys are configured (OpenAI, Anthropic, Gemini, Grok, Groq, OpenRouter) and the page brief is on, one model reads the crawled page text — not its training memory — and reports what the business is, who it serves, which buyer questions the page answers, and what is missing. Missing facts become gaps.
 4. Results show a hero score (site readiness), top gaps, the page brief, and an action plan.
 5. **Try it yourself** — if the page brief inferred a category, the result lists category prompts that never name the brand, with copy buttons and links to ChatGPT, Perplexity, Claude, and Google AI Mode. Those apps search the web, so you see what a buyer would see. Geo Lens does not ask models these questions itself: an API answer depends on training data and on whether that call can search the web.
-6. Runs are saved to a **shared local SQLite** file used by both the desktop app and MCP.
+6. Desktop and MCP runs are saved to a **shared local SQLite** file. The web auditor saves the same readiness result in **browser localStorage**.
 
 ## Surfaces
 
 | Surface                          | Who                         | What                                                                     |
 | -------------------------------- | --------------------------- | ------------------------------------------------------------------------ |
-| **Website** (`apps/web`)         | Anyone discovering Geo Lens | Bilingual landing that explains the product and links to the desktop app |
+| **Website** (`apps/web`)         | Anyone discovering Geo Lens | Bilingual landing plus a site-readiness auditor with score, gaps, action plan, and localStorage history |
 | **Desktop app** (`apps/desktop`) | Marketing / SEO / founders  | Visual audits, history, settings, export                                 |
 | **MCP server** (`apps/mcp`)      | Agents in Cursor / Claude   | Same audits via tools (`audit_url`, `list_audits`, `get_audit`)          |
 
@@ -61,7 +62,7 @@ Install the desktop app and you also get **`geo-lens-mcp`**. Cursor launches it 
 
 | Path                | Role                                                                    |
 | ------------------- | ----------------------------------------------------------------------- |
-| `apps/web`          | Next.js marketing landing (`en` / `es`); GitHub CTA for the desktop app |
+| `apps/web`          | Next.js landing and site-readiness auditor (`en` / `es`); GitHub CTA for the desktop app |
 | `apps/desktop`      | Screens, shell, i18n; Tauri 2; secure API keys; bundles MCP binary      |
 | `apps/mcp`          | Local stdio MCP server (`geo-lens-mcp`)                                 |
 | `packages/shared`   | Shared types + dimension ids                                            |
@@ -102,10 +103,12 @@ pnpm phoenix      # clean + reinstall
 ### Website
 
 ```bash
-pnpm dev:web           # Next.js landing at http://localhost:3000
+pnpm dev:web           # Next.js site at http://localhost:3000
 ```
 
-`/` redirects to `/en`. Spanish is at `/es`. The landing explains Geo Lens and sends people to the GitHub repo for desktop setup.
+`/` redirects to `/en`. Spanish is at `/es`. The landing explains Geo Lens. Primary CTAs open the web auditor at `/en/audit` or `/es/audit`; desktop download still goes to GitHub.
+
+The web auditor runs **site readiness** only (brand + URL, score, gaps, action plan). Crawl and scoring happen on the Next.js server via `runAudit()`; the browser never fetches the target site. History is stored in this browser’s localStorage, not in the desktop SQLite file. Page brief, try-it-yourself, settings, export, and MCP stay on the desktop app.
 
 ### Desktop app
 

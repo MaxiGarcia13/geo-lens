@@ -8,10 +8,10 @@ Humans: product narrative and setup live in [README.md](README.md). Visual token
 
 - Local-first **GEO/AEO** audits: site readiness for AI citation, an optional page brief, and prompts the user checks in consumer AI apps
 - Product surfaces on one core: **Tauri desktop** (`apps/desktop`) and **stdio MCP** (`apps/mcp` / `geo-lens-mcp`)
-- Marketing surface: **Next.js website** (`apps/web`) — bilingual landing that points to the desktop app
+- **Next.js website** (`apps/web`) — bilingual landing plus a site-readiness auditor; desktop GitHub CTAs stay available
 - Non-technical UX: hero score, plain-English gaps, action plan — not crawl dumps
-- Persistence: **one shared SQLite** in the OS app data directory (desktop and MCP resolve the same path)
-- No cloud API, accounts, or remote MCP host in MVP
+- Persistence: **one shared SQLite** in the OS app data directory (desktop and MCP resolve the same path). Web auditor history is **localStorage** in the browser
+- No cloud sync, accounts, or remote MCP host in MVP. The web auditor uses a same-origin Next.js route that calls `runAudit()` on the server
 
 Classic SEO suite (on-page, CWV, backlinks) is **post-MVP**; do not expand MVP scope into that unless asked.
 
@@ -19,7 +19,7 @@ Classic SEO suite (on-page, CWV, backlinks) is **post-MVP**; do not expand MVP s
 
 | Path                | Role                                                                                       |
 | ------------------- | ------------------------------------------------------------------------------------------ |
-| `apps/web`          | Next.js marketing landing; `en` / `es`; GitHub CTA for desktop setup                       |
+| `apps/web`          | Next.js landing + site-readiness auditor; `en` / `es`; localStorage history; GitHub CTA for desktop |
 | `apps/desktop`      | Screens, app shell, i18n; Vite + Tauri 2; secure keys; bundles MCP binary; Copy MCP config |
 | `apps/mcp`          | Stdio MCP: `audit_url`, `list_audits`, `get_audit`                                         |
 | `packages/shared`   | Types (`AuditInput`, `AuditResult`, `Finding`, …), dimension ids                           |
@@ -49,6 +49,7 @@ pnpm phoenix      # clean + reinstall
 - **`packages/analysis`** owns fetch, rubric, probes, and orchestration; apps call it, they do not reimplement scoring.
 - **`packages/db`** stores audit data only. API keys stay in OS secure storage (desktop Settings); never in SQLite, the repo, or client-visible config files.
 - Desktop and MCP share `analysis` + `db` and the **same SQLite file** — do not fork business logic or data paths per surface.
+- The web auditor calls `packages/analysis` from a Next.js server route. Browser screens must not crawl third-party URLs. Do not point web history at the desktop SQLite file.
 - Prefer extending types in `packages/shared` before duplicating shapes across packages.
 - UI follows **Geo Lens Editorial** (Stitch): themed shadcn + Lucide + self-hosted Manrope / Work Sans / Roboto Mono — not default shadcn chrome.
 - Keep modules small; kebab-case files; PascalCase types; camelCase functions.
@@ -63,7 +64,7 @@ pnpm phoenix      # clean + reinstall
 | Persistence / queries                                | `packages/db`              |
 | Design tokens, primitives, shared score/gap chrome   | `packages/ui`              |
 | Screens, app shell, navigation                       | `apps/desktop`             |
-| Marketing landing, website i18n                      | `apps/web`                 |
+| Landing, web auditor screens, website i18n, audit API | `apps/web`                 |
 | PDF/HTML export                                      | `packages/report`          |
 | Tauri commands, secure storage, installer/MCP bundle | `apps/desktop`             |
 | MCP tool handlers                                    | `apps/mcp`                 |

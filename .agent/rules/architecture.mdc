@@ -9,10 +9,10 @@ alwaysApply: true
 
 - TypeScript monorepo: **pnpm workspaces** + **Turborepo**
 - Surfaces: **Tauri 2 desktop** (`apps/desktop`) + **MCP server** (`apps/mcp`) on one analysis core
-- Marketing site: **Next.js** (`apps/web`) landing in `en` | `es`; it does not run audits
+- Website: **Next.js** (`apps/web`) landing plus a site-readiness auditor in `en` | `es`; crawl and scoring run on the Next.js server via `packages/analysis`
 - Local MCP: desktop install **ships `geo-lens-mcp`**; Cursor/Claude spawn it via **stdio** (UI need not be open). No remote MCP host in MVP
-- Persistence: **SQLite** via `packages/db` in a **shared** OS app data directory used by both desktop and MCP (no cloud API / Postgres in MVP)
-- LLM keys: user-supplied in Settings (OS secure storage); on-page audit runs without keys; MCP uses the same key access path
+- Persistence: **SQLite** via `packages/db` in a **shared** OS app data directory used by both desktop and MCP (no cloud sync / Postgres in MVP). Web auditor history is **localStorage**
+- LLM keys: user-supplied in Settings (OS secure storage); on-page audit runs without keys; MCP uses the same key access path. Web readiness does not call a model
 - Code, docs, and MCP tool names/descriptions: **English**
 - UI language (`en` | `es`) via i18n in **`apps/desktop`** and **`apps/web`** — not in `packages/shared` or `packages/ui`
 
@@ -25,7 +25,7 @@ alwaysApply: true
 | `packages/db` | SQLite schema, migrations, save/list/get; no secrets in DB |
 | `packages/ui` | Design system: tokens, fonts, styles, small primitives, UI utilities (`cn`) |
 | `packages/report` | HTML/PDF export from `AuditResult` |
-| `apps/web` | Next.js marketing landing, locale routes, website i18n; compose `@geo-lens/ui` |
+| `apps/web` | Next.js landing + site-readiness auditor, locale routes, website i18n; server `runAudit()`; compose `@geo-lens/ui` |
 | `apps/desktop` | Screens, app shell/chrome, i18n; Tauri wiring to analysis / db / report; MCP binary; Copy MCP config |
 | `apps/mcp` | Stdio tools: `audit_url`, `list_audits`, `get_audit` (same data dir as desktop) |
 
@@ -33,7 +33,7 @@ alwaysApply: true
 
 - **`packages/ui`**: shared look — Button, Card, Input, SegmentedControl, ScoreHero, DimensionBar, GapCard, theme CSS. Props-only; no routing, persistence, or platform APIs
 - **`apps/desktop`**: screens (home, analyzing, result, action plan, history, settings), layout shells, navigation, i18n catalogs, and Tauri wiring
-- **`apps/web`**: marketing landing, locale routing, and website i18n catalogs
+- **`apps/web`**: marketing landing, site-readiness auditor screens, locale routing, website i18n catalogs, and the Next.js audit API
 - Apps compose primitives from `@geo-lens/ui` so product screens stay in the app while buttons/cards/score chrome stay shared
 - Do not put full screens or app-only chrome in `packages/ui`
 
@@ -43,16 +43,17 @@ alwaysApply: true
 - `analysis` owns fetch, rubric, probes, and orchestration; apps call it, they do not reimplement scoring
 - `db` stores audit data only — API keys stay in OS secure storage, never in SQLite
 - Desktop and MCP share `analysis` + `db` and the **same SQLite file**; do not fork business logic or data paths per surface
+- The web auditor reuses `analysis` through a Next.js server route; the browser must not fetch third-party sites. Web history stays in localStorage, not desktop SQLite
 - Keep `packages/analysis` compact for MVP (crawler + scorer + llm-probe + orchestration); split later only when needed
 - Bundle `geo-lens-mcp` with the desktop installer; document Cursor `mcp.json` against the installed binary
 
 ## Pipeline
 
-`URL/brand` → crawl signals → deterministic score + findings → optional LLM probes → composite result → SQLite + UI/MCP
+`URL/brand` → crawl signals → deterministic score + findings → optional LLM probes → composite result → SQLite (desktop/MCP), localStorage (web), UI, or MCP
 
 ## Do not
 
-- Add cloud sync, accounts, Electron, or a remote API for MVP
+- Add cloud sync, accounts, Electron, or a hosted remote API for MVP
 - Put secrets (API keys) in the database, repo, or client-visible config files
 - Put UI language/i18n catalogs in `packages/shared` or `packages/ui` — keep them in the apps (`apps/desktop`, `apps/web`)
 - Put product screens or app shells in `packages/ui`

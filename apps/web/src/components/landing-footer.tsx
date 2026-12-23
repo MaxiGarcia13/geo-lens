@@ -1,13 +1,16 @@
+import type { WebLocale } from '#/i18n/locales.js';
 import type { LandingMessages } from '#/i18n/types.js';
 import appIcon from '@geo-lens/ui/icons/app-icon.png';
+import { auditHomePath } from '#/utils/audit-paths.js';
 import { GITHUB_REPO_URL } from '#/utils/github-url.js';
 import { imageSrc } from '#/utils/image-src.js';
 
 export interface LandingFooterProps {
+  locale: WebLocale;
   messages: LandingMessages;
 }
 
-export function LandingFooter({ messages }: LandingFooterProps) {
+export function LandingFooter({ locale, messages }: LandingFooterProps) {
   return (
     <footer className="border-t border-border bg-card">
       <div className="mx-auto flex w-full max-w-280 flex-wrap items-center justify-between gap-4 px-6 py-6 lg:px-8">
@@ -26,6 +29,12 @@ export function LandingFooter({ messages }: LandingFooterProps) {
             className="text-xs text-muted-foreground hover:text-primary"
           >
             {messages.footer.desktop}
+          </a>
+          <a
+            href={auditHomePath(locale)}
+            className="text-xs text-muted-foreground hover:text-primary"
+          >
+            {messages.footer.web}
           </a>
           <a
             href={GITHUB_REPO_URL}

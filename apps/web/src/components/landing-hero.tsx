@@ -1,12 +1,16 @@
+import type { WebLocale } from '#/i18n/locales.js';
 import type { LandingMessages } from '#/i18n/types.js';
 import { GithubCta } from '#/components/github-cta.js';
 import { LandingSnapshotCard } from '#/components/landing-snapshot-card.js';
+import { WebCta } from '#/components/web-cta.js';
+import { auditHomePath } from '#/utils/audit-paths.js';
 
 export interface LandingHeroProps {
+  locale: WebLocale;
   messages: LandingMessages;
 }
 
-export function LandingHero({ messages }: LandingHeroProps) {
+export function LandingHero({ locale, messages }: LandingHeroProps) {
   return (
     <section className="mx-auto grid w-full max-w-280 grid-cols-1 items-center gap-8 px-6 pt-16 pb-12 lg:grid-cols-12 lg:px-8">
       <div className="flex flex-col gap-6 lg:col-span-7">
@@ -21,7 +25,12 @@ export function LandingHero({ messages }: LandingHeroProps) {
           {messages.hero.description}
         </p>
         <div className="flex flex-wrap items-center gap-4 pt-2">
-          <GithubCta label={messages.hero.primaryCta} size="lg" icon="radar" />
+          <WebCta
+            href={auditHomePath(locale)}
+            label={messages.hero.primaryCta}
+            size="lg"
+            icon
+          />
           <GithubCta
             label={messages.hero.secondaryCta}
             size="lg"
@@ -32,7 +41,7 @@ export function LandingHero({ messages }: LandingHeroProps) {
         <p className="text-xs font-medium text-muted-foreground">{messages.hero.meta}</p>
       </div>
       <div className="lg:col-span-5">
-        <LandingSnapshotCard messages={messages} />
+        <LandingSnapshotCard locale={locale} messages={messages} />
       </div>
     </section>
   );

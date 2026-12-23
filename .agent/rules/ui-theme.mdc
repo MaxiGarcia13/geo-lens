@@ -7,7 +7,7 @@ alwaysApply: true
 
 ## Product surfaces (apps)
 
-The marketing landing lives in **`apps/web`**: brand, purpose, and a GitHub CTA for the desktop app. Product screens live in **`apps/desktop`**, one job each — composed from `@geo-lens/ui` primitives:
+The marketing landing lives in **`apps/web`**: brand, purpose, a primary CTA into the web auditor, and a GitHub CTA for the desktop app. The web auditor covers site readiness only (home, analyzing, result, action plan, history) with localStorage history. Desktop product screens live in **`apps/desktop`**, one job each — composed from `@geo-lens/ui` primitives:
 
 1. **Home** — brand + URL → Analyze
 2. **Analyzing** — plain-language progress steps (localized)
