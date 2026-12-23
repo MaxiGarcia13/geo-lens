@@ -102,7 +102,7 @@ pnpm clean        # clean packages + root artifacts
 pnpm phoenix      # clean + reinstall
 ```
 
-CI on pull requests runs lint, typecheck, and tests. Pushes to `main` bump a lockstep product version from conventional commits (`feat` → minor, `fix`/`refactor` → patch, breaking → major), tag `vX.Y.Z`, build unsigned desktop installers, and publish a GitHub release. The first release from `0.0.0` is `v0.1.0`.
+CI on pull requests runs lint, typecheck, and tests. Pushes to `main` bump a lockstep product version from conventional commits (`feat` → minor, `fix`/`refactor` → patch, breaking → major), tag `vX.Y.Z`, build unsigned desktop installers, and publish a GitHub release. If the latest tag is missing a complete GitHub release, the next `main` push republishes that tag before opening a new version. The first release from `0.0.0` is `v0.1.0`.
 
 ### Website
 
