@@ -7,27 +7,23 @@ on:
         description: Git tag to publish desktop assets to (e.g. v0.1.0)
         required: true
         type: string
-      create_release:
-        description: Create the GitHub release; false only uploads assets
-        required: false
-        type: boolean
-        default: true
 
 permissions:
   contents: write
 
 jobs:
-  build-desktop:
+  publish-desktop:
     strategy:
       fail-fast: false
       matrix:
         include:
           - os: macos-latest
-            artifact: desktop-macos
+            dmg_asset: Geo-Lens-darwin-arm64.dmg
           - os: windows-latest
-            artifact: desktop-windows
+            setup_asset: Geo-Lens-windows-x64-Setup.exe
           - os: ubuntu-latest
-            artifact: desktop-linux
+            appimage_asset: Geo-Lens-linux-amd64.AppImage
+            deb_asset: Geo-Lens-linux-amd64.deb
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -66,91 +62,76 @@ jobs:
         run: pnpm --filter @geo-lens/desktop build:tauri
 
       - name: Stage release assets
+        id: stage
         shell: bash
+        env:
+          DMG_ASSET: ${{ matrix.dmg_asset }}
+          SETUP_ASSET: ${{ matrix.setup_asset }}
+          APPIMAGE_ASSET: ${{ matrix.appimage_asset }}
+          DEB_ASSET: ${{ matrix.deb_asset }}
         run: |
           set -euo pipefail
           mkdir -p dist-desktop
           bundle="apps/desktop/src-tauri/target/release/bundle"
+          uploads=()
 
-          if [ "${{ runner.os }}" = "macOS" ]; then
+          if [ -n "${DMG_ASSET:-}" ]; then
             dmg=$(find "$bundle/dmg" -type f -name '*.dmg' | head -n1)
             if [ -z "${dmg:-}" ]; then
               echo "no dmg artifact found" >&2
               find "$bundle" -type f >&2 || true
               exit 1
             fi
-            cp "$dmg" dist-desktop/Geo-Lens-darwin-arm64.dmg
+            cp "$dmg" "dist-desktop/$DMG_ASSET"
+            uploads+=("dist-desktop/$DMG_ASSET")
           fi
 
-          if [ "${{ runner.os }}" = "Windows" ]; then
+          if [ -n "${SETUP_ASSET:-}" ]; then
             setup=$(find "$bundle" -type f \( -name '*-setup.exe' -o -name '*Setup.exe' \) | head -n1)
             if [ -z "${setup:-}" ]; then
               echo "no Setup.exe artifact found" >&2
               find "$bundle" -type f >&2 || true
               exit 1
             fi
-            cp "$setup" dist-desktop/Geo-Lens-windows-x64-Setup.exe
+            cp "$setup" "dist-desktop/$SETUP_ASSET"
+            uploads+=("dist-desktop/$SETUP_ASSET")
           fi
 
-          if [ "${{ runner.os }}" = "Linux" ]; then
+          if [ -n "${APPIMAGE_ASSET:-}" ]; then
             appimage=$(find "$bundle" -type f -name '*.AppImage' | head -n1)
-            deb=$(find "$bundle" -type f -name '*.deb' | head -n1)
-            if [ -z "${appimage:-}" ] || [ -z "${deb:-}" ]; then
-              echo "linux AppImage or deb artifact missing" >&2
+            if [ -z "${appimage:-}" ]; then
+              echo "no AppImage artifact found" >&2
               find "$bundle" -type f >&2 || true
               exit 1
             fi
-            cp "$appimage" dist-desktop/Geo-Lens-linux-amd64.AppImage
-            cp "$deb" dist-desktop/Geo-Lens-linux-amd64.deb
+            cp "$appimage" "dist-desktop/$APPIMAGE_ASSET"
+            uploads+=("dist-desktop/$APPIMAGE_ASSET")
           fi
 
-      - name: Upload staged assets
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ matrix.artifact }}
-          path: dist-desktop/*
-          if-no-files-found: error
+          if [ -n "${DEB_ASSET:-}" ]; then
+            deb=$(find "$bundle" -type f -name '*.deb' | head -n1)
+            if [ -z "${deb:-}" ]; then
+              echo "no deb artifact found" >&2
+              find "$bundle" -type f >&2 || true
+              exit 1
+            fi
+            cp "$deb" "dist-desktop/$DEB_ASSET"
+            uploads+=("dist-desktop/$DEB_ASSET")
+          fi
 
-  publish-release:
-    needs: build-desktop
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.tag_name }}
-          fetch-depth: 0
+          {
+            echo "uploads<<EOF"
+            printf '%s\n' "${uploads[@]}"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '26'
-
-      - name: Download desktop assets
-        uses: actions/download-artifact@v4
-        with:
-          path: dist-desktop
-          merge-multiple: true
-
-      - name: Release notes
-        if: ${{ inputs.create_release }}
-        env:
-          TAG_NAME: ${{ inputs.tag_name }}
-        run: node .github/scripts/write-release-notes.mjs "$TAG_NAME"
-
-      - name: Create release
-        if: ${{ inputs.create_release }}
+      - name: Upload desktop assets
         env:
           GH_TOKEN: ${{ github.token }}
           TAG_NAME: ${{ inputs.tag_name }}
+          UPLOADS: ${{ steps.stage.outputs.uploads }}
+        shell: bash
         run: |
           set -euo pipefail
-          title="${TAG_NAME#v}"
-          gh release create "$TAG_NAME" dist-desktop/* \
-            --title "$title" \
-            --notes-file release-notes.md
-
-      - name: Upload assets
-        if: ${{ !inputs.create_release }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG_NAME: ${{ inputs.tag_name }}
-        run: gh release upload "$TAG_NAME" dist-desktop/* --clobber
+          # shellcheck disable=SC2086
+          gh release upload "$TAG_NAME" $UPLOADS --clobber
