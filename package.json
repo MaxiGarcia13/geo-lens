@@ -1,7 +1,7 @@
 {
   "name": "geo-lens",
   "type": "module",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "packageManager": "pnpm@12.29.0",
   "description": "Desktop app, MCP server, and marketing website to audit GEO/AEO readiness and AI search visibility — clear scores, visual gaps, local history.",

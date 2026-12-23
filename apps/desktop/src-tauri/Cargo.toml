@@ -1,6 +1,6 @@
 [package]
 name = "geo-lens-desktop"
-version = "0.0.0"
+version = "0.1.0"
 description = "Geo Lens desktop app"
 authors = ["Geo Lens"]
 edition = "2021"

@@ -1,7 +1,7 @@
 {
   "name": "@geo-lens/analysis",
   "type": "module",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "exports": {
     ".": "./src/index.ts"
@@ -12,7 +12,6 @@
     "clean": "rm -rf node_modules dist .turbo *.tsbuildinfo",
     "test": "vitest run"
   },
-
   "dependencies": {
     "@geo-lens/shared": "workspace:*",
     "cheerio": "^1.2.0",
