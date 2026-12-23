@@ -9,11 +9,12 @@ alwaysApply: true
 
 - TypeScript monorepo: **pnpm workspaces** + **Turborepo**
 - Surfaces: **Tauri 2 desktop** (`apps/desktop`) + **MCP server** (`apps/mcp`) on one analysis core
+- Marketing site: **Next.js** (`apps/web`) landing in `en` | `es`; it does not run audits
 - Local MCP: desktop install **ships `geo-lens-mcp`**; Cursor/Claude spawn it via **stdio** (UI need not be open). No remote MCP host in MVP
 - Persistence: **SQLite** via `packages/db` in a **shared** OS app data directory used by both desktop and MCP (no cloud API / Postgres in MVP)
 - LLM keys: user-supplied in Settings (OS secure storage); on-page audit runs without keys; MCP uses the same key access path
 - Code, docs, and MCP tool names/descriptions: **English**
-- Desktop UI language (`en` | `es`) via i18n in **`apps/desktop`** — not in `packages/shared` or `packages/ui`
+- UI language (`en` | `es`) via i18n in **`apps/desktop`** and **`apps/web`** — not in `packages/shared` or `packages/ui`
 
 ## Packages
 
@@ -24,6 +25,7 @@ alwaysApply: true
 | `packages/db` | SQLite schema, migrations, save/list/get; no secrets in DB |
 | `packages/ui` | Design system: tokens, fonts, styles, small primitives, UI utilities (`cn`) |
 | `packages/report` | HTML/PDF export from `AuditResult` |
+| `apps/web` | Next.js marketing landing, locale routes, website i18n; compose `@geo-lens/ui` |
 | `apps/desktop` | Screens, app shell/chrome, i18n; Tauri wiring to analysis / db / report; MCP binary; Copy MCP config |
 | `apps/mcp` | Stdio tools: `audit_url`, `list_audits`, `get_audit` (same data dir as desktop) |
 
@@ -31,7 +33,8 @@ alwaysApply: true
 
 - **`packages/ui`**: shared look — Button, Card, Input, SegmentedControl, ScoreHero, DimensionBar, GapCard, theme CSS. Props-only; no routing, persistence, or platform APIs
 - **`apps/desktop`**: screens (home, analyzing, result, action plan, history, settings), layout shells, navigation, i18n catalogs, and Tauri wiring
-- Desktop composes primitives from `@geo-lens/ui` so product screens stay in the app while buttons/cards/score chrome stay shared
+- **`apps/web`**: marketing landing, locale routing, and website i18n catalogs
+- Apps compose primitives from `@geo-lens/ui` so product screens stay in the app while buttons/cards/score chrome stay shared
 - Do not put full screens or app-only chrome in `packages/ui`
 
 ## Boundaries
@@ -51,7 +54,7 @@ alwaysApply: true
 
 - Add cloud sync, accounts, Electron, or a remote API for MVP
 - Put secrets (API keys) in the database, repo, or client-visible config files
-- Put UI language/i18n catalogs in `packages/shared` or `packages/ui` — keep them in `apps/desktop`
+- Put UI language/i18n catalogs in `packages/shared` or `packages/ui` — keep them in the apps (`apps/desktop`, `apps/web`)
 - Put product screens or app shells in `packages/ui`
 - Let UI components scrape HTML or compute rubric scores themselves
 - Invent multi-engine fleets or full classic SEO (CWV/backlinks) in MVP

@@ -57,7 +57,7 @@ components/gap-card/
   index.ts           → export * from public modules only
 ```
 
-`packages/ui` is the **design system** only — primitives, variants, and styles. Product screens, app shells, and i18n catalogs belong in **`apps/desktop`** (see architecture / monorepo-layout).
+`packages/ui` is the **design system** only — primitives, variants, and styles. Product screens, app shells, landing pages, and i18n catalogs belong in the apps (`apps/desktop`, `apps/web`) (see architecture / monorepo-layout).
 
 Prefer shared primitives (`Button`, `SegmentedControl`, …) over one-off styled controls duplicated in the app.
 

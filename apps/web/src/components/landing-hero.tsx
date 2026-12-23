@@ -1,0 +1,39 @@
+import type { LandingMessages } from '#/i18n/types.js';
+import { GithubCta } from '#/components/github-cta.js';
+import { LandingSnapshotCard } from '#/components/landing-snapshot-card.js';
+
+export interface LandingHeroProps {
+  messages: LandingMessages;
+}
+
+export function LandingHero({ messages }: LandingHeroProps) {
+  return (
+    <section className="mx-auto grid w-full max-w-280 grid-cols-1 items-center gap-8 px-6 pt-16 pb-12 lg:grid-cols-12 lg:px-8">
+      <div className="flex flex-col gap-6 lg:col-span-7">
+        <p className="inline-flex items-center gap-2 self-start rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium text-primary">
+          <span className="size-2 rounded-full bg-primary" aria-hidden="true" />
+          {messages.hero.tag}
+        </p>
+        <h1 className="font-display text-4xl font-extrabold tracking-tight text-balance text-foreground md:text-5xl">
+          {messages.hero.title}
+        </h1>
+        <p className="max-w-prose text-base text-muted-foreground md:text-lg">
+          {messages.hero.description}
+        </p>
+        <div className="flex flex-wrap items-center gap-4 pt-2">
+          <GithubCta label={messages.hero.primaryCta} size="lg" icon="radar" />
+          <GithubCta
+            label={messages.hero.secondaryCta}
+            size="lg"
+            variant="outline"
+            icon="download"
+          />
+        </div>
+        <p className="text-xs font-medium text-muted-foreground">{messages.hero.meta}</p>
+      </div>
+      <div className="lg:col-span-5">
+        <LandingSnapshotCard messages={messages} />
+      </div>
+    </section>
+  );
+}

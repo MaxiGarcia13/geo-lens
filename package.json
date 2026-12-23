@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "private": true,
   "packageManager": "pnpm@12.29.0",
-  "description": "Desktop app and MCP server to audit GEO/AEO readiness and AI search visibility — clear scores, visual gaps, local history.",
+  "description": "Desktop app, MCP server, and marketing website to audit GEO/AEO readiness and AI search visibility — clear scores, visual gaps, local history.",
   "engines": {
     "node": ">=26"
   },
@@ -12,6 +12,7 @@
     "build": "turbo run build",
     "dev:desktop": "turbo run dev --filter=@geo-lens/desktop",
     "dev:desktop:tauri": "turbo run dev:tauri --filter=@geo-lens/desktop",
+    "dev:web": "turbo run dev --filter=@geo-lens/web",
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
     "test": "turbo run test",

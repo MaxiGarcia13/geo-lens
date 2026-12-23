@@ -1,0 +1,68 @@
+import type { WebLocale } from '#/i18n/locales.js';
+import type { LandingMessages } from '#/i18n/types.js';
+import appIcon from '@geo-lens/ui/icons/app-icon.png';
+import { GithubCta } from '#/components/github-cta.js';
+import { LocaleSwitcher } from '#/components/locale-switcher.js';
+import { ThemeSwitcher } from '#/components/theme-switcher.js';
+import { imageSrc } from '#/utils/image-src.js';
+
+export interface LandingHeaderProps {
+  locale: WebLocale;
+  messages: LandingMessages;
+}
+
+export function LandingHeader({ locale, messages }: LandingHeaderProps) {
+  return (
+    <header className="sticky top-0 z-20 border-b border-border bg-card">
+      <div className="mx-auto flex w-full max-w-280 flex-col gap-4 px-6 py-4 md:min-h-16 md:flex-row md:flex-wrap md:items-center md:justify-between md:py-2 lg:px-8">
+        <div className="flex items-center justify-between gap-4 md:justify-start md:gap-8">
+          <a href={`/${locale}`} className="flex items-center gap-2">
+            <img
+              src={imageSrc(appIcon)}
+              alt=""
+              className="size-8 rounded-md"
+            />
+            <span className="font-display text-base font-semibold text-foreground">
+              Geo Lens
+            </span>
+          </a>
+          <nav
+            aria-label={messages.header.navLabel}
+            className="hidden items-center gap-6 md:flex"
+          >
+            <a
+              href="#how-it-works"
+              className="text-sm font-semibold text-muted-foreground transition-colors duration-100 hover:text-primary"
+            >
+              {messages.header.navHow}
+            </a>
+            <a
+              href="#desktop-mcp"
+              className="text-sm font-semibold text-muted-foreground transition-colors duration-100 hover:text-primary"
+            >
+              {messages.header.navDesktop}
+            </a>
+          </nav>
+          <div className="md:hidden">
+            <GithubCta label={messages.header.downloadCta} size="sm" />
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-4">
+          <LocaleSwitcher
+            locale={locale}
+            groupLabel={messages.header.localeGroup}
+          />
+          <ThemeSwitcher
+            groupLabel={messages.header.themeGroup}
+            lightLabel={messages.header.themeLight}
+            darkLabel={messages.header.themeDark}
+          />
+          <div className="hidden md:block">
+            <GithubCta label={messages.header.downloadCta} />
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}

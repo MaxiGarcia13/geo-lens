@@ -7,7 +7,7 @@ alwaysApply: true
 
 ## Product surfaces (apps)
 
-MVP screens live in **`apps/desktop`**, one job each — composed from `@geo-lens/ui` primitives:
+The marketing landing lives in **`apps/web`**: brand, purpose, and a GitHub CTA for the desktop app. Product screens live in **`apps/desktop`**, one job each — composed from `@geo-lens/ui` primitives:
 
 1. **Home** — brand + URL → Analyze
 2. **Analyzing** — plain-language progress steps (localized)
@@ -41,7 +41,7 @@ Export (HTML/PDF) lives in `packages/report`, triggered from result/history — 
 ## Brand and copy
 
 - Product name: **Geo Lens**
-- Desktop UI supports **English** and **Spanish** via i18n in `apps/desktop` (not in `packages/ui`)
+- Desktop and website UI support **English** and **Spanish** via i18n in `apps/desktop` and `apps/web` (not in `packages/ui`)
 - First viewport of a screen: brand/context, primary action or score, short supporting text — no promo strips or stat-cluster clutter
 
 ## Do not

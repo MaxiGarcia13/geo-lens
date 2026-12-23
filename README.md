@@ -1,6 +1,6 @@
 # Geo Lens
 
-Desktop app and MCP server to audit GEO/AEO readiness and AI search visibility — clear scores, visual gaps, local history.
+Desktop app, MCP server, and marketing website for GEO/AEO readiness and AI search visibility — clear scores, visual gaps, local history.
 
 Geo Lens helps marketing and SEO leads see how ready a site is to be cited by AI search (ChatGPT, Perplexity, Gemini, and more), and whether the brand shows up in AI answers — without crawl dumps or developer jargon.
 
@@ -18,6 +18,7 @@ Geo Lens turns that into a **0–100 score**, plain-English gaps, and an action 
 ```mermaid
 flowchart TB
   subgraph surfaces [Surfaces]
+    web[Website landing]
     desktop[Desktop app Tauri]
     mcp[geo-lens-mcp stdio]
   end
@@ -44,12 +45,13 @@ flowchart TB
 5. **Try it yourself** — if the page brief inferred a category, the result lists category prompts that never name the brand, with copy buttons and links to ChatGPT, Perplexity, Claude, and Google AI Mode. Those apps search the web, so you see what a buyer would see. Geo Lens does not ask models these questions itself: an API answer depends on training data and on whether that call can search the web.
 6. Runs are saved to a **shared local SQLite** file used by both the desktop app and MCP.
 
-## Two surfaces
+## Surfaces
 
-| Surface                          | Who                        | What                                                                           |
-| -------------------------------- | -------------------------- | ------------------------------------------------------------------------------ |
-| **Desktop app** (`apps/desktop`) | Marketing / SEO / founders | Visual audits, history, settings, export                                       |
-| **MCP server** (`apps/mcp`)      | Agents in Cursor / Claude  | Same audits via tools (`audit_url`, `list_audits`, `get_audit`) |
+| Surface                          | Who                         | What                                                                     |
+| -------------------------------- | --------------------------- | ------------------------------------------------------------------------ |
+| **Website** (`apps/web`)         | Anyone discovering Geo Lens | Bilingual landing that explains the product and links to the desktop app |
+| **Desktop app** (`apps/desktop`) | Marketing / SEO / founders  | Visual audits, history, settings, export                                 |
+| **MCP server** (`apps/mcp`)      | Agents in Cursor / Claude   | Same audits via tools (`audit_url`, `list_audits`, `get_audit`)          |
 
 `audit_url` accepts optional `category`, `competitors`, and `positioning`. The saved result includes `shareablePrompts` for a person to check in a consumer AI app.
 
@@ -57,15 +59,16 @@ Install the desktop app and you also get **`geo-lens-mcp`**. Cursor launches it 
 
 ## Monorepo map
 
-| Path                | Role                                                               |
-| ------------------- | ------------------------------------------------------------------ |
-| `apps/desktop`      | Screens, shell, i18n; Tauri 2; secure API keys; bundles MCP binary |
-| `apps/mcp`          | Local stdio MCP server (`geo-lens-mcp`)                            |
-| `packages/shared`   | Shared types + dimension ids                                       |
-| `packages/analysis` | Crawl, scorer, LLM probes, `runAudit()`                            |
-| `packages/db`       | SQLite schema and save/list/get (no secrets)                       |
-| `packages/ui`       | Design system (shadcn + Geo Lens Editorial theme)                  |
-| `packages/report`   | HTML / PDF export from `AuditResult`                               |
+| Path                | Role                                                                    |
+| ------------------- | ----------------------------------------------------------------------- |
+| `apps/web`          | Next.js marketing landing (`en` / `es`); GitHub CTA for the desktop app |
+| `apps/desktop`      | Screens, shell, i18n; Tauri 2; secure API keys; bundles MCP binary      |
+| `apps/mcp`          | Local stdio MCP server (`geo-lens-mcp`)                                 |
+| `packages/shared`   | Shared types + dimension ids                                            |
+| `packages/analysis` | Crawl, scorer, LLM probes, `runAudit()`                                 |
+| `packages/db`       | SQLite schema and save/list/get (no secrets)                            |
+| `packages/ui`       | Design system (shadcn + Geo Lens Editorial theme)                       |
+| `packages/report`   | HTML / PDF export from `AuditResult`                                    |
 
 Package manager: **pnpm**. UI design source: Stitch _Geo Lens Editorial_ (tokens land in `packages/ui/DESIGN.md` as the UI is built).
 
@@ -95,6 +98,14 @@ pnpm lint:fix    # eslint --fix .
 pnpm clean        # clean packages + root artifacts
 pnpm phoenix      # clean + reinstall
 ```
+
+### Website
+
+```bash
+pnpm dev:web           # Next.js landing at http://localhost:3000
+```
+
+`/` redirects to `/en`. Spanish is at `/es`. The landing explains Geo Lens and sends people to the GitHub repo for desktop setup.
 
 ### Desktop app
 
